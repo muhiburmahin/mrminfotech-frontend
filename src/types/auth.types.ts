@@ -52,6 +52,12 @@ export interface ResetPasswordInput {
   newPassword: string;
 }
 
+export interface ResetPasswordWithOtpInput {
+  email: string;
+  otp: string;
+  newPassword: string;
+}
+
 export interface ChangePasswordInput {
   currentPassword: string;
   newPassword: string;

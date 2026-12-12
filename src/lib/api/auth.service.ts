@@ -6,6 +6,7 @@ import type {
   ForgotPasswordInput,
   LoginInput,
   ResetPasswordInput,
+  ResetPasswordWithOtpInput,
   TwoFactorEnableResponse,
   TwoFactorSetupResponse,
   TwoFactorStatusResponse,
@@ -272,6 +273,17 @@ export const AuthApiService = {
     options?: RequestOptions
   ): Promise<ApiResponse<void>> {
     return authRequest<void>('/auth/reset-password', {
+      ...options,
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
+  },
+
+  async resetPasswordWithOtp(
+    input: ResetPasswordWithOtpInput,
+    options?: RequestOptions
+  ): Promise<ApiResponse<void>> {
+    return authRequest<void>('/auth/reset-password-otp', {
       ...options,
       method: 'POST',
       body: JSON.stringify(input),

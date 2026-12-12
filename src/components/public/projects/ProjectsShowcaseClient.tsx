@@ -322,8 +322,6 @@ export default function ProjectsShowcaseClient({ initialProjects }: ProjectsShow
               badge="Portfolio Filters"
               title="No projects match these filters"
               description="Try a different category or technology, or clear the search."
-              adminHref="/admin/dashboard/projects"
-              adminLabel="Manage Projects in CMS"
               publicHref="/start-project"
               publicLabel="Start a Project"
             />

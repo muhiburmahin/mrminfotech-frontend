@@ -33,7 +33,7 @@ export default function CookiePolicyPage() {
           <h2 className="text-xl font-bold text-[var(--theme-text-primary)] pt-4">1. Essential Security Cookies</h2>
           <p>
             Our backend utilizes secure, encrypted <code className="px-1.5 py-0.5 rounded bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] text-[var(--theme-accent)]">HttpOnly</code>, <code className="px-1.5 py-0.5 rounded bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] text-[var(--theme-accent)]">SameSite=Lax</code>{' '}
-            session cookies (such as <code className="px-1.5 py-0.5 rounded bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] text-[var(--theme-accent)]">mrm_session</code>) to safeguard administrative logins
+            session cookies to safeguard administrative logins
             and prevent cross-site request forgery attacks.
           </p>
 

@@ -162,8 +162,6 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
               badge="Insights Filter"
               title="No Articles Found"
               description="No articles matched your selected filters. Please try another keyword or select All Publications."
-              adminHref="/admin/dashboard/blog"
-              adminLabel="Write in CMS"
               publicHref="/blog"
               publicLabel="All Articles"
             />

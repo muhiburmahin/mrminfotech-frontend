@@ -14,6 +14,7 @@ import type {
   ForgotPasswordInput,
   LoginInput,
   ResetPasswordInput,
+  ResetPasswordWithOtpInput,
   TwoFactorEnableResponse,
   TwoFactorSetupResponse,
   TwoFactorStatusResponse,
@@ -251,6 +252,27 @@ export async function resetPasswordAction(
     return {
       success: false,
       error: err.message || 'Password reset token is invalid or has expired',
+    };
+  }
+}
+
+export async function resetPasswordOtpAction(
+  input: ResetPasswordWithOtpInput
+): Promise<ActionState<void>> {
+  try {
+    await AuthApiService.resetPasswordWithOtp(input);
+    return { success: true };
+  } catch (error: unknown) {
+    const err = error as ApiClientError & {
+      problems?: string[];
+      response?: { data?: { problems?: string[] } };
+    };
+    const problems = err.problems ?? err.response?.data?.problems;
+    return {
+      success: false,
+      error: problems?.length
+        ? `Fix these password problems: ${problems.join('. ')}.`
+        : err.message || 'OTP is invalid, expired, or already used. Press Send OTP again.',
     };
   }
 }

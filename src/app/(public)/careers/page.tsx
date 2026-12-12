@@ -209,8 +209,6 @@ export default async function CareersPage() {
               badge="Recruitment Pipeline Active"
               title="No Open Positions Right Now"
               description="We are not actively hiring for published roles at this moment, but our engineering directors are always eager to meet exceptional full-stack architects, product creators, and distributed systems engineers."
-              adminHref="/admin/dashboard"
-              adminLabel="View Admin CMS"
               publicHref="/contact"
               publicLabel="Submit General Application"
             />
