@@ -1,10 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
+import Image from 'next/image';
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, ShieldCheck, CheckCircle2, FileText, Layers, Globe, HelpCircle, ChevronDown, Cpu, Smartphone, Palette, Search, Megaphone, Code2 } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import type { ServiceRecord } from '@/types/service.types';
 import { ClientTestimonials } from '@/components/home/ClientTestimonials';
 import type { TestimonialItem } from '@/lib/api/types';
@@ -42,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function ServiceDetailPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
@@ -50,8 +53,18 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
   const isPreview = preview === 'true';
   const cleanSlug = decodeURIComponent(slug).trim().replace(/\s+/g, '-').replace(/-+/g, '-');
 
+  let cookieHeader: string | undefined;
+  if (isPreview) {
+    const cookieStore = await cookies();
+    const serialized = cookieStore
+      .getAll()
+      .map((c) => `${c.name}=${c.value}`)
+      .join('; ');
+    if (serialized) cookieHeader = serialized;
+  }
+
   const [service, allServices, rawTestimonials] = await Promise.all([
-    PublicApiService.getServiceBySlug<ServiceRecord>(cleanSlug, 'en', isPreview),
+    PublicApiService.getServiceBySlug<ServiceRecord>(cleanSlug, 'en', isPreview, cookieHeader),
     PublicApiService.getServices<ServiceRecord[]>({ placement: 'catalog' }),
     PublicApiService.getTestimonials<TestimonialItem[]>({ locale: 'en', serviceSlug: cleanSlug }),
   ]);
@@ -407,11 +420,12 @@ export default async function ServiceDetailPage({ params, searchParams }: PagePr
                   className="rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] overflow-hidden shadow-xl group"
                 >
                   <div className="aspect-video overflow-hidden bg-slate-900 relative">
-                    <img
-                      src={item.url}
+                    <Image
+                      src={optimizeCloudinaryUrl(item.url, 1200)}
                       alt={item.title || `${title} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 800px"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
                     />
                   </div>
                   {item.title && (

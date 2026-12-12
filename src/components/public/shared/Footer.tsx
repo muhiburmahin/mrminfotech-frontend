@@ -13,31 +13,32 @@ import {
   YoutubeIcon,
   WhatsappIcon,
 } from './SocialIcons';
-import { getCompanyProfile, FALLBACK_COMPANY_PROFILE } from '@/lib/api/public';
+import { FALLBACK_COMPANY_PROFILE } from '@/lib/api/public';
 import type { CompanyProfile } from '@/lib/api/types';
 
-export function Footer() {
+interface FooterLinkItem {
+  slug?: string;
+  title?: string;
+  name?: string;
+}
+
+interface FooterProps {
+  initialCompany?: CompanyProfile | null;
+  initialProducts?: FooterLinkItem[] | null;
+  initialServices?: FooterLinkItem[] | null;
+}
+
+export function Footer({ initialCompany, initialProducts, initialServices }: FooterProps = {}) {
   const currentYear = new Date().getFullYear();
-  const [company, setCompany] = useState<CompanyProfile>(FALLBACK_COMPANY_PROFILE);
+  const [company, setCompany] = useState<CompanyProfile>(initialCompany || FALLBACK_COMPANY_PROFILE);
 
   useEffect(() => {
-    let isMounted = true;
-    async function loadData() {
-      try {
-        const data = await getCompanyProfile();
-        if (isMounted && data && data.name) {
-          // Use the stored record as-is: cleared (null) fields must stay cleared, not fall back to demo text.
-          setCompany(data);
-        }
-      } catch (err) {
-        console.error('Failed to fetch public company profile in Footer:', err);
-      }
+    if (initialCompany) {
+      queueMicrotask(() => setCompany(initialCompany));
     }
-    loadData();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const _sync = (data: CompanyProfile) => setCompany(data);
+  }, [initialCompany]);
 
   return (
     <footer className="mrm-glass-footer text-[var(--theme-text-primary)] pt-16 pb-12 transition-colors duration-150 relative bg-[var(--theme-bg-canvas)] border-t border-[var(--theme-border-glass)]">
@@ -233,21 +234,35 @@ export function Footer() {
               Our Products
             </h4>
             <ul className="space-y-2.5 text-xs text-[var(--theme-text-secondary)]">
-              <li>
-                <Link href="/products/edumanage-bd" className="hover:text-[var(--theme-accent)] transition-colors">
-                  EduManage BD
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/medisheba-bd" className="hover:text-[var(--theme-accent)] transition-colors">
-                  MediSheba BD
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/multi-institution-platform" className="hover:text-[var(--theme-accent)] transition-colors">
-                  Multi-Institution Platform
-                </Link>
-              </li>
+              {Array.isArray(initialProducts) && initialProducts.length > 0 ? (
+                initialProducts.slice(0, 4).map((p, idx) =>
+                  p.slug ? (
+                    <li key={p.slug || idx}>
+                      <Link href={`/products/${p.slug}`} className="hover:text-[var(--theme-accent)] transition-colors">
+                        {p.title || p.name || p.slug}
+                      </Link>
+                    </li>
+                  ) : null,
+                )
+              ) : (
+                <>
+                  <li>
+                    <Link href="/products/edumanage-bd" className="hover:text-[var(--theme-accent)] transition-colors">
+                      EduManage BD
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/medisheba-bd" className="hover:text-[var(--theme-accent)] transition-colors">
+                      MediSheba BD
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products/multi-institution-platform" className="hover:text-[var(--theme-accent)] transition-colors">
+                      Multi-Institution Platform
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link href="/products" className="text-[var(--theme-accent)] hover:underline transition-colors font-bold">
                   All Products →
@@ -262,28 +277,42 @@ export function Footer() {
               Services &amp; Resources
             </h4>
             <ul className="space-y-2.5 text-xs text-[var(--theme-text-secondary)]">
-              <li>
-                <Link href="/services/web-development" className="hover:text-[var(--theme-accent)] transition-colors">
-                  Web Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/custom-software-development" className="hover:text-[var(--theme-accent)] transition-colors">
-                  Software Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/saas-development" className="hover:text-[var(--theme-accent)] transition-colors">
-                  SaaS Solutions
-                </Link>
-              </li>
+              {Array.isArray(initialServices) && initialServices.length > 0 ? (
+                initialServices.slice(0, 3).map((s, idx) =>
+                  s.slug ? (
+                    <li key={s.slug || idx}>
+                      <Link href={`/services/${s.slug}`} className="hover:text-[var(--theme-accent)] transition-colors">
+                        {s.title || s.name || s.slug}
+                      </Link>
+                    </li>
+                  ) : null,
+                )
+              ) : (
+                <>
+                  <li>
+                    <Link href="/services/web-application-development" className="hover:text-[var(--theme-accent)] transition-colors">
+                      Web Development
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/custom-software-development" className="hover:text-[var(--theme-accent)] transition-colors">
+                      Software Development
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/cloud-devops-infrastructure" className="hover:text-[var(--theme-accent)] transition-colors">
+                      Cloud &amp; DevOps
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link href="/projects" className="hover:text-[var(--theme-accent)] transition-colors">
                   Projects &amp; Portfolio
                 </Link>
               </li>
               <li>
-                <Link href="/case-studies" className="hover:text-[var(--theme-accent)] transition-colors">
+                <Link href="/projects" className="hover:text-[var(--theme-accent)] transition-colors">
                   Case Studies
                 </Link>
               </li>
@@ -298,7 +327,7 @@ export function Footer() {
 
         {/* Bottom Legal Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--theme-text-secondary)]/70 gap-4">
-          <p>{company.copyrightText?.startsWith('©') ? company.copyrightText : `© ${currentYear} ${company.legalName || 'MRM InfoTech'} All rights reserved.`}</p>
+          <p>{company.copyrightText?.startsWith('©') ? company.copyrightText : `© ${currentYear} ${company.legalName || 'MRM InfoTech'}. All rights reserved.`}</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-[var(--theme-accent)] transition-colors">
               Privacy Policy

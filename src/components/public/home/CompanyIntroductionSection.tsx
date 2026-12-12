@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Compass, Target, ArrowRight, ShieldCheck, Layers, Cpu } from 'lucide-react';
+import { CorporateReveal, CorporateStaggerGrid, CorporateStaggerItem } from '@/components/ui/animations';
 
 export function CompanyIntroductionSection() {
   return (
@@ -17,7 +18,7 @@ export function CompanyIntroductionSection() {
         {/* Asymmetric Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Asymmetric Statement & Brand Definition */}
-          <div className="lg:col-span-7 space-y-6">
+          <CorporateReveal direction="up" delay={0.05} className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
               <span>COMPANY INTRODUCTION</span>
@@ -25,7 +26,7 @@ export function CompanyIntroductionSection() {
 
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[var(--theme-text-primary)] tracking-tight leading-[1.12]">
               Engineering With Purpose.{' '}
-              <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+              <span className="corporate-gradient-text">
                 Built For Real-World Impact.
               </span>
             </h2>
@@ -72,11 +73,11 @@ export function CompanyIntroductionSection() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </div>
+          </CorporateReveal>
 
           {/* Right Column: Architectural Visual Cockpit */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] p-7 sm:p-8 shadow-2xl space-y-6 overflow-hidden">
+            <CorporateReveal direction="up" delay={0.12} className="relative rounded-3xl mrm-glass-card p-7 sm:p-8 space-y-6 overflow-hidden">
               {/* Radial Top Glow */}
               <div
                 aria-hidden="true"
@@ -97,8 +98,8 @@ export function CompanyIntroductionSection() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
+              <CorporateStaggerGrid className="space-y-4">
+                <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
                   <div className="p-2 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
                     <Layers className="w-4 h-4" />
                   </div>
@@ -110,9 +111,9 @@ export function CompanyIntroductionSection() {
                       Real feedback from EduManage BD and MediSheba BD directly enhances our bespoke client solutions.
                     </p>
                   </div>
-                </div>
+                </CorporateStaggerItem>
 
-                <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
+                <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
                   <div className="p-2 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
                     <Cpu className="w-4 h-4" />
                   </div>
@@ -124,9 +125,9 @@ export function CompanyIntroductionSection() {
                       Our software is designed and peer-reviewed by our own engineers.
                     </p>
                   </div>
-                </div>
+                </CorporateStaggerItem>
 
-                <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
+                <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] flex items-start gap-3.5">
                   <div className="p-2 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
@@ -138,8 +139,8 @@ export function CompanyIntroductionSection() {
                       Encrypted database storage, localized edge routing, and automated disaster recovery protocols.
                     </p>
                   </div>
-                </div>
-              </div>
+                </CorporateStaggerItem>
+              </CorporateStaggerGrid>
 
               {/* Bottom Quick Metric Bar */}
               <div className="pt-3 border-t border-[var(--theme-border-glass)] flex items-center justify-between text-xs font-mono text-[var(--theme-text-muted)]">
@@ -149,7 +150,7 @@ export function CompanyIntroductionSection() {
                 </span>
                 <span className="text-[var(--theme-accent)] font-bold">24/7 Monitored</span>
               </div>
-            </div>
+            </CorporateReveal>
           </div>
         </div>
       </div>

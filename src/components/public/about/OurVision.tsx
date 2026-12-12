@@ -27,7 +27,7 @@ export default function OurVision() {
       />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="p-8 sm:p-12 lg:p-16 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-center shadow-[0_30px_70px_-20px_rgba(0,0,0,0.65)]">
+        <div className="p-8 sm:p-12 lg:p-16 rounded-3xl mrm-glass-card relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Ambient Inner Gradient Accent */}
           <div
             aria-hidden="true"

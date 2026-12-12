@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import { FileText, Clock, Globe2, Database, TrendingUp, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface ProblemSolutionItem {
@@ -133,13 +133,10 @@ export function HorizontalWhatWeSolveSection() {
           {PROBLEMS_DATA.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <CorporateReveal
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="group relative rounded-2xl sm:rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] p-6 sm:p-7 hover:border-[var(--theme-accent)]/70 hover:shadow-xl hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.1),0_0_20px_var(--theme-accent-glow)] transition-all duration-300"
+                delay={Math.min(idx * 0.06, 0.18)}
+                className="group relative rounded-2xl sm:rounded-3xl mrm-glass-card p-6 sm:p-7 transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   {/* Left Column: Problem Definition */}
@@ -171,7 +168,7 @@ export function HorizontalWhatWeSolveSection() {
                   </div>
 
                   {/* Right Column: Solution Value & Direct Action */}
-                  <div className="lg:col-span-6 rounded-2xl bg-[var(--theme-bg-canvas)]/80 p-4 sm:p-5 border border-[var(--theme-border-glass)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="lg:col-span-6 rounded-2xl mrm-glass-card no-lift p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1 max-w-md">
                       <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-500">
                         <CheckCircle2 className="w-3 h-3 text-emerald-400" />
@@ -194,7 +191,7 @@ export function HorizontalWhatWeSolveSection() {
                     </Link>
                   </div>
                 </div>
-              </motion.div>
+              </CorporateReveal>
             );
           })}
         </div>

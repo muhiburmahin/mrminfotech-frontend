@@ -2,6 +2,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import {
   ChevronLeft,
   ChevronRight,
@@ -82,9 +84,11 @@ export default function ProductInteractiveGallery({
     <div className="w-full space-y-4">
       {/* Main Showcase Frame */}
       <div className="relative rounded-3xl overflow-hidden border border-[var(--theme-border-glass)] bg-black/80 shadow-2xl group/gallery aspect-[16/10] sm:aspect-[16/9]">
-        <img
-          src={currentItem.url}
+        <Image
+          src={optimizeCloudinaryUrl(currentItem.url, 1200)}
           alt={currentItem.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 1200px"
           className="w-full h-full object-cover object-top transition-all duration-500 group-hover/gallery:scale-[1.01]"
         />
 
@@ -166,7 +170,7 @@ export default function ProductInteractiveGallery({
                     : 'border-[var(--theme-border-glass)] opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                <Image src={optimizeCloudinaryUrl(item.url, 320)} alt={item.title} width={192} height={120} className="w-full h-full object-cover" />
               </button>
             );
           })}
@@ -192,9 +196,11 @@ export default function ProductInteractiveGallery({
             className="relative max-w-6xl max-h-[85vh] w-full flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={currentItem.url}
+            <Image
+              src={optimizeCloudinaryUrl(currentItem.url, 1600)}
               alt={currentItem.title}
+              width={1600}
+              height={900}
               className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl"
             />
             <div className="mt-4 text-center text-white space-y-1">

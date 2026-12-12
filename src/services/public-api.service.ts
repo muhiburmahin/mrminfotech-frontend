@@ -8,13 +8,20 @@ const APP_ORIGIN =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
   'http://localhost:3000';
 
+function deriveTags(normalizedEndpoint: string): string[] {
+  const segment = normalizedEndpoint.split('?')[0].split('/').filter(Boolean)[0];
+  return segment ? [segment, 'public-api'] : ['public-api'];
+}
+
 async function fetchBackend<T = any>(
   endpoint: string,
   fallback: T,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  preview = false
 ): Promise<T> {
   const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   const url = `${API_BASE_URL}${normalizedEndpoint}`;
+  const tags = deriveTags(normalizedEndpoint);
 
   try {
     const res = await fetch(url, {
@@ -24,7 +31,10 @@ async function fetchBackend<T = any>(
         Origin: APP_ORIGIN,
         ...(options.headers || {}),
       },
-      next: { revalidate: 30 },
+      ...(preview
+        ? { cache: 'no-store' }
+        : { next: { revalidate: 3600, tags } }),
+      signal: AbortSignal.timeout(6000),
     });
 
     if (!res.ok) return fallback;
@@ -82,11 +92,21 @@ export const PublicApiService = {
   getProductCategories<T = any>(): Promise<T> {
     return fetchBackend<T>('/products/categories', [] as unknown as T);
   },
-  getProductBySlug<T = any>(slug: string, locale = 'en', preview = false): Promise<T> {
+  getProductBySlug<T = any>(slug: string, locale = 'en', preview = false, cookieHeader?: string): Promise<T> {
+    if (preview && cookieHeader) {
+      return fetchBackend<T>(
+        `/admin/products/preview/${encodeURIComponent(slug)}?locale=${locale}`,
+        null as unknown as T,
+        { headers: { Cookie: cookieHeader } },
+        true,
+      );
+    }
     const previewParam = preview ? '&preview=true' : '';
     return fetchBackend<T>(
       `/products/${encodeURIComponent(slug)}?locale=${locale}${previewParam}`,
-      null as unknown as T
+      null as unknown as T,
+      {},
+      preview
     );
   },
   getServices<T = any>(
@@ -114,11 +134,21 @@ export const PublicApiService = {
   getServiceCategories<T = any>(): Promise<T> {
     return fetchBackend<T>('/services/categories', [] as unknown as T);
   },
-  getServiceBySlug<T = any>(slug: string, locale = 'en', preview = false): Promise<T> {
+  getServiceBySlug<T = any>(slug: string, locale = 'en', preview = false, cookieHeader?: string): Promise<T> {
+    if (preview && cookieHeader) {
+      return fetchBackend<T>(
+        `/admin/services/preview/${encodeURIComponent(slug)}?locale=${locale}`,
+        null as unknown as T,
+        { headers: { Cookie: cookieHeader } },
+        true,
+      );
+    }
     const previewParam = preview ? '&preview=true' : '';
     return fetchBackend<T>(
       `/services/${encodeURIComponent(slug)}?locale=${locale}${previewParam}`,
-      null as unknown as T
+      null as unknown as T,
+      {},
+      preview
     );
   },
   getProjects<T = any>(locale = 'en'): Promise<T> {
@@ -142,8 +172,8 @@ export const PublicApiService = {
   getCareerBySlug<T = any>(slug: string, locale = 'en'): Promise<T> {
     return fetchBackend<T>(`/careers/${encodeURIComponent(slug)}?locale=${locale}`, null as unknown as T);
   },
-  getBlogPosts<T = any>(locale = 'en'): Promise<T> {
-    return fetchBackend<T>(`/blog?locale=${locale}`, [] as unknown as T);
+  getBlogPosts<T = any>(locale = 'en', limit = 50): Promise<T> {
+    return fetchBackend<T>(`/blog?locale=${encodeURIComponent(locale)}&limit=${limit}`, [] as unknown as T);
   },
   getBlogPostBySlug<T = any>(slug: string, locale = 'en'): Promise<T> {
     return fetchBackend<T>(`/blog/${encodeURIComponent(slug)}?locale=${locale}`, null as unknown as T);

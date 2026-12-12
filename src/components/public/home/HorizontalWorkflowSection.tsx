@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import {
   Search,
   Compass,
@@ -11,6 +11,7 @@ import {
   Rocket,
   Workflow,
 } from 'lucide-react';
+import { ScrollTimelineTrack } from '@/components/ui/animations';
 
 const WORKFLOW_STEPS = [
   {
@@ -91,25 +92,15 @@ export function HorizontalWorkflowSection() {
         </div>
 
         {/* Horizontal Timeline Container */}
-        <div className="relative">
-          {/* Subtle Horizontal Desktop Connecting Line */}
-          <div
-            aria-hidden="true"
-            className="hidden xl:block absolute top-12 left-8 right-8 h-0.5 bg-gradient-to-r from-[var(--theme-accent)]/20 via-[var(--theme-accent)]/60 to-[var(--theme-accent)]/20 pointer-events-none z-0"
-          />
-
+        <ScrollTimelineTrack>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5 sm:gap-6 relative z-10">
             {WORKFLOW_STEPS.map((step, idx) => {
               const Icon = step.icon;
               return (
-                <motion.div
+                <CorporateReveal
                   key={step.number}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  className="rounded-2xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/70 bg-[var(--theme-bg-surface)] p-5 sm:p-6 flex flex-col justify-between shadow-md hover:border-[var(--theme-accent)] hover:shadow-xl hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.1),0_0_20px_var(--theme-accent-glow)] transition-all duration-300 group"
+                  delay={Math.min(idx * 0.06, 0.18)}
+                  className="rounded-2xl border-t-2 border-t-[var(--theme-accent)]/70 mrm-glass-card p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5"
                 >
                   <div className="space-y-3">
                     {/* Step Number & Indicator */}
@@ -137,11 +128,11 @@ export function HorizontalWorkflowSection() {
 
                   {/* Bottom Accent Bar */}
                   <div className="mt-5 h-1 w-8 rounded-full bg-[var(--theme-accent)]/30 group-hover:w-full group-hover:bg-[var(--theme-accent)] transition-all duration-500" />
-                </motion.div>
+                </CorporateReveal>
               );
             })}
           </div>
-        </div>
+        </ScrollTimelineTrack>
       </div>
     </section>
   );

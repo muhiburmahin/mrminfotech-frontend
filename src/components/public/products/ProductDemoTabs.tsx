@@ -2,6 +2,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import { PlayCircle, Monitor, Smartphone, Workflow, Layers } from 'lucide-react';
 import type { ProductDemoItem } from '@/types/product.types';
 
@@ -96,9 +98,11 @@ export default function ProductDemoTabs({ demos, productTitle }: ProductDemoTabs
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-[var(--theme-border-glass)] bg-black/60 overflow-hidden shadow-xl aspect-[16/10] relative flex items-center justify-center">
               {currentDemo.mediaUrl ? (
-                <img
-                  src={currentDemo.mediaUrl}
+                <Image
+                  src={optimizeCloudinaryUrl(currentDemo.mediaUrl, 1200)}
                   alt={currentDemo.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   className="w-full h-full object-cover object-top"
                 />
               ) : (

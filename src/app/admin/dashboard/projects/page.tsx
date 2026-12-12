@@ -108,6 +108,8 @@ export default function AdminProjectsPage() {
   const [completionDate, setCompletionDate] = useState('');
   const [isFeatured, setIsFeatured] = useState(false);
   const [sortOrder, setSortOrder] = useState<number>(1);
+  const [isVerified, setIsVerified] = useState<boolean>(true);
+  const [evidenceNote, setEvidenceNote] = useState<string>('Verified production deployment by MRM InfoTech');
 
   // Tab 3: External Links & Repositories
   const [liveUrl, setLiveUrl] = useState('');
@@ -214,6 +216,8 @@ export default function AdminProjectsPage() {
     setCompletionDate('');
     setIsFeatured(false);
     setSortOrder(projects.length + 1);
+    setIsVerified(true);
+    setEvidenceNote('Verified production deployment by MRM InfoTech');
 
     setLiveUrl('');
     setDemoVideoUrl('');
@@ -279,6 +283,13 @@ export default function AdminProjectsPage() {
       setCompletionDate(bodyData.completionDate || '');
       setIsFeatured(Boolean(fullProj.isFeatured));
       setSortOrder(typeof fullProj.sortOrder === 'number' ? fullProj.sortOrder : 1);
+      const projAny = fullProj as unknown as Record<string, unknown>;
+      setIsVerified(projAny.isVerified !== false);
+      setEvidenceNote(
+        typeof projAny.evidenceNote === 'string'
+          ? (projAny.evidenceNote as string)
+          : 'Verified production deployment by MRM InfoTech'
+      );
 
       setLiveUrl(fullProj.liveUrl || '');
       setDemoVideoUrl(fullProj.demoVideoUrl || '');
@@ -583,6 +594,9 @@ export default function AdminProjectsPage() {
       dbToolsSummary: dbToolsTech.length > 0 ? dbToolsTech : undefined,
       metrics: validMetrics.length > 0 ? validMetrics : undefined,
       status: publicationStatus,
+      isVerified,
+      evidenceNote: evidenceNote.trim() || 'Verified production deployment by MRM InfoTech',
+      publishedAt: publicationStatus === 'PUBLISHED' ? new Date().toISOString() : undefined,
       translations: [
         {
           locale: 'en',
@@ -1961,6 +1975,36 @@ export default function AdminProjectsPage() {
           {/* ════════════════════════ TAB 7: SEO & PUBLISHING ════════════════════════ */}
           {activeTab === 7 && (
             <div className="space-y-6 animate-in fade-in duration-200">
+              {/* Internal Deployment & Verification */}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] space-y-4">
+                <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    id="isVerified"
+                    checked={isVerified}
+                    onChange={(e) => setIsVerified(e.target.checked)}
+                    className="w-4 h-4 rounded text-[#087FC4] focus:ring-[#087FC4]"
+                  />
+                  <label htmlFor="isVerified" className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
+                    Verified Deployment (Required for public portfolio visibility)
+                  </label>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                    Internal Verification / Evidence Note (min 10 chars) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={evidenceNote}
+                    onChange={(e) => setEvidenceNote(e.target.value)}
+                    placeholder="e.g. Verified production deployment by MRM InfoTech"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B1E3B] border border-slate-200 dark:border-[#1E3557] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-[#087FC4]"
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <div className="flex items-center justify-between mb-1.5">

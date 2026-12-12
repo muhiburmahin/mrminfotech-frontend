@@ -114,13 +114,22 @@ export default function AdminTestimonialsPage() {
     setIsUpdatingStatus(item.id);
     setError(null);
 
+    // Publish শুধু তখনই, যখন আগে থেকে verified + evidence + consent আছে।
+    // এখানে কিছু বানানো যাবে না — evidence/consent আগে আলাদাভাবে দিতে হবে।
+    if (
+      nextStatus &&
+      (!item.isVerified || !item.evidenceNote?.trim() || !item.consentAt)
+    ) {
+      setError(
+        'Cannot publish: this testimonial needs verified status, written evidence, and consent date first. Fill those in, then publish.',
+      );
+      setIsUpdatingStatus(null);
+      return;
+    }
+
     try {
-      await updateAdminTestimonial(item.id, {
-        showOnSite: nextStatus,
-        isVerified: nextStatus ? true : item.isVerified,
-        evidenceNote: item.evidenceNote || (nextStatus ? 'Verified direct client testimonial' : null),
-        consentAt: nextStatus ? (item.consentAt || new Date().toISOString()) : item.consentAt,
-      });
+      // শুধু showOnSite পাঠান — isVerified / evidenceNote / consentAt এখানে পাঠাবেন না।
+      await updateAdminTestimonial(item.id, { showOnSite: nextStatus });
       setSuccessMsg(
         `Testimonial "${item.authorName}" is now ${nextStatus ? 'PUBLISHED' : 'UNPUBLISHED (Draft)'}.`
       );

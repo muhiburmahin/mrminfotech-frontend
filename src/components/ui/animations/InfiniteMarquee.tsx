@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 interface InfiniteMarqueeProps {
   children: React.ReactNode;
@@ -18,6 +19,7 @@ export function InfiniteMarquee({
   className = '',
 }: InfiniteMarqueeProps) {
   const animDirection = direction === 'left' ? 'normal' : 'reverse';
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div
@@ -29,17 +31,23 @@ export function InfiniteMarquee({
     >
       <div
         className={`flex w-fit items-center ${pauseOnHover ? 'hover:[animation-play-state:paused]' : ''}`}
-        style={{
-          animation: `mrmMarquee ${speed}s linear infinite ${animDirection}`,
-          willChange: 'transform',
-        }}
+        style={
+          shouldReduceMotion
+            ? { willChange: 'auto' }
+            : {
+                animation: `mrmMarquee ${speed}s linear infinite ${animDirection}`,
+                willChange: 'transform',
+              }
+        }
       >
         <div className="flex shrink-0 items-center gap-8 sm:gap-12 pr-8 sm:pr-12">
           {children}
         </div>
-        <div className="flex shrink-0 items-center gap-8 sm:gap-12 pr-8 sm:pr-12" aria-hidden="true">
-          {children}
-        </div>
+        {!shouldReduceMotion && (
+          <div className="flex shrink-0 items-center gap-8 sm:gap-12 pr-8 sm:pr-12" aria-hidden="true">
+            {children}
+          </div>
+        )}
       </div>
 
       <style jsx global>{`

@@ -23,6 +23,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/careers",
 });
 
+export const revalidate = 3600;
+
 export default async function CareersPage() {
   const jobs = await PublicApiService.getCareers('en');
   const hasJobs = Boolean(jobs && jobs.length > 0);
@@ -192,7 +194,7 @@ export default async function CareersPage() {
                     </div>
 
                     <Link
-                      href={`/contact?subject=Application+for+${encodeURIComponent(title)}`}
+                      href={`/careers/${job.slug}`}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black text-[var(--theme-accent-text)] bg-[var(--theme-accent)] hover:brightness-110 shadow-lg shadow-[var(--theme-accent-glow)] transition-all self-start sm:self-auto shrink-0"
                     >
                       <span>Apply for Role</span>

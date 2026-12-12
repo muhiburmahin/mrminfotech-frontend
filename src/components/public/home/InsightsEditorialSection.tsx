@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import { BookOpen, ArrowRight, Clock, Calendar } from 'lucide-react';
 
 export interface EditorialBlogPostItem {
@@ -77,14 +77,10 @@ export function InsightsEditorialSection({ posts }: InsightsEditorialSectionProp
               : 'Recent';
 
             return (
-              <motion.article
+              <CorporateReveal
                 key={post.id || post.slug || idx}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/70 bg-[var(--theme-bg-surface)] p-7 flex flex-col justify-between shadow-md hover:border-[var(--theme-accent)] hover:shadow-xl hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.1),0_0_20px_var(--theme-accent-glow)] transition-all duration-300 group"
+                delay={Math.min(idx * 0.06, 0.18)}
+                className="rounded-3xl border-t-2 border-t-[var(--theme-accent)]/70 mrm-glass-card p-7 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5"
               >
                 <div className="space-y-4">
                   {/* Meta Bar */}
@@ -122,7 +118,7 @@ export function InsightsEditorialSection({ posts }: InsightsEditorialSectionProp
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              </motion.article>
+              </CorporateReveal>
             );
           })}
         </div>

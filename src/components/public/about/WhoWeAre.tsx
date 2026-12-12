@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Sparkles, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import { CorporateReveal, CorporateStaggerGrid, CorporateStaggerItem } from '@/components/ui/animations';
 
 export default function WhoWeAre() {
   return (
@@ -18,7 +19,7 @@ export default function WhoWeAre() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Editorial Headline, Story & Metrics */}
-          <div className="lg:col-span-7 space-y-6">
+          <CorporateReveal direction="up" delay={0.05} className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/80 text-[var(--theme-accent)] text-xs font-bold tracking-widest uppercase shadow-sm">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span>ABOUT MRM INFOTECH • DUAL-ENGINE ARCHITECTURE</span>
@@ -26,7 +27,7 @@ export default function WhoWeAre() {
 
             <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12]">
               Technology With Purpose. <br />
-              <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+              <span className="corporate-gradient-text">
                 Innovation With Impact.
               </span>
             </h1>
@@ -90,18 +91,18 @@ export default function WhoWeAre() {
                 Discover Our Products
               </Link>
             </div>
-          </div>
+          </CorporateReveal>
 
           {/* Right Column: Layered Visual Composition & Core Philosophy Cards */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
+            <CorporateReveal direction="up" delay={0.12} className="relative mx-auto max-w-md lg:max-w-none">
               {/* Outer Decorative Glow Border */}
               <div
                 aria-hidden="true"
                 className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[var(--theme-accent)]/20 to-transparent blur-xl opacity-70"
               />
 
-              <div className="p-7 sm:p-9 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl shadow-2xl relative z-10 space-y-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)]">
+              <div className="p-7 sm:p-9 rounded-3xl mrm-glass-card relative z-10 space-y-6">
                 <div className="flex items-center justify-between border-b border-[var(--theme-border-glass)] pb-4">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
@@ -114,9 +115,9 @@ export default function WhoWeAre() {
                   </span>
                 </div>
 
-                <div className="space-y-4">
+                <CorporateStaggerGrid className="space-y-4">
                   {/* Philosophy 1 */}
-                  <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
+                  <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-lg bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center">
@@ -133,10 +134,10 @@ export default function WhoWeAre() {
                     <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed pl-9">
                       Creating scalable cloud platforms like EduManage BD and MediSheba BD that eliminate daily operational chaos.
                     </p>
-                  </div>
+                  </CorporateStaggerItem>
 
                   {/* Philosophy 2 */}
-                  <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
+                  <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-lg bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center">
@@ -153,10 +154,10 @@ export default function WhoWeAre() {
                     <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed pl-9">
                       Clean architecture, automated testing, scalable database schemas, and future-proof enterprise tech stacks.
                     </p>
-                  </div>
+                  </CorporateStaggerItem>
 
                   {/* Philosophy 3 */}
-                  <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
+                  <CorporateStaggerItem className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)]/70 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 transition-colors group">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-lg bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center">
@@ -173,15 +174,15 @@ export default function WhoWeAre() {
                     <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed pl-9">
                       Taking full technical ownership with transparent communication, predictable delivery, and continuous support.
                     </p>
-                  </div>
-                </div>
+                  </CorporateStaggerItem>
+                </CorporateStaggerGrid>
 
                 <div className="pt-3 border-t border-[var(--theme-border-glass)] flex items-center justify-between text-xs font-mono text-[var(--theme-text-muted)]">
                   <span>IDEAS • PRODUCTS • IMPACT</span>
                   <span className="text-[var(--theme-accent)] font-bold">MRM ECOSYSTEM</span>
                 </div>
               </div>
-            </div>
+            </CorporateReveal>
           </div>
         </div>
       </div>

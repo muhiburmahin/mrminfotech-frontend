@@ -40,16 +40,16 @@ export function AmbientSection({
     >
       {/* Background Volumetric Ambient Lighting Effects (Always strictly clipped) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        {/* 1. Variant: Hero Rays (Intense vertical volumetric light rays + center aurora) */}
+        {/* 1. Variant: Hero Rays (Volumetric surface lighting) */}
         {variant === 'hero-rays' && (
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] h-[550px] bg-[var(--theme-accent-glow)] rounded-full blur-[140px] opacity-80"
+              className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] h-[550px] bg-[var(--theme-accent-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-25"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent,transparent_32px,var(--theme-accent-subtle)_32px,var(--theme-accent-subtle)_33px)] [mask-image:radial-gradient(ellipse_at_bottom,black_40%,transparent_80%)] opacity-75"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--theme-border)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_at_bottom,black_40%,transparent_80%)] opacity-40"
             />
           </>
         )}
@@ -59,11 +59,11 @@ export function AmbientSection({
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[var(--theme-accent-glow)] rounded-full blur-[140px] opacity-50"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[var(--theme-accent-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--theme-border)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] opacity-40"
             />
           </>
         )}
@@ -73,11 +73,11 @@ export function AmbientSection({
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[850px] h-[280px] bg-[var(--theme-aurora-glow)] rounded-full blur-[130px] opacity-85"
+              className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[850px] h-[280px] bg-[var(--theme-aurora-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-25"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_bottom,black_25%,transparent_75%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--theme-border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_bottom,black_25%,transparent_75%)] opacity-40"
             />
           </>
         )}
@@ -87,15 +87,15 @@ export function AmbientSection({
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/4 -left-28 w-[500px] h-[500px] bg-[var(--theme-accent-glow)] rounded-full blur-[140px] opacity-40"
+              className="pointer-events-none absolute top-1/4 -left-28 w-[500px] h-[500px] bg-[var(--theme-accent-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1/4 -right-28 w-[500px] h-[500px] bg-[var(--theme-aurora-glow)] rounded-full blur-[140px] opacity-40"
+              className="pointer-events-none absolute bottom-1/4 -right-28 w-[500px] h-[500px] bg-[var(--theme-aurora-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--theme-border)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)] opacity-40"
             />
           </>
         )}
@@ -105,25 +105,25 @@ export function AmbientSection({
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[var(--theme-accent-glow)] rounded-full blur-[130px] opacity-60"
+              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[var(--theme-accent-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-25"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--theme-border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] opacity-40"
             />
           </>
         )}
 
-        {/* 6. Variant: Bento Grid (Subtle cyber grid with radial mask) */}
+        {/* 6. Variant: Bento Grid (Subtle corporate grid with radial mask) */}
         {variant === 'bento-grid' && (
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[750px] h-[400px] bg-[var(--theme-accent-glow)] rounded-full blur-[150px] opacity-40"
+              className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[750px] h-[400px] bg-[var(--theme-accent-glow)] rounded-full blur-[64px] md:blur-[100px] transform-gpu opacity-20"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--theme-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--theme-border)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30"
             />
           </>
         )}

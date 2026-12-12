@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/blog",
 });
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function BlogPage() {
   const rawPosts = await PublicApiService.getBlogPosts<ListResponse<BlogPostItem>>('en');

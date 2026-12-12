@@ -53,7 +53,7 @@ export function AdminHeader({ onToggleMobileMenu }: { onToggleMobileMenu?: () =>
   const userInitial = userName.charAt(0).toUpperCase();
 
   return (
-    <header className="h-16 bg-white dark:bg-[#071A35] border-b border-slate-200 dark:border-[#1E3557] px-4 sm:px-6 flex items-center justify-between transition-colors duration-150 shrink-0 select-none z-10">
+    <header className="h-16 bg-white/80 dark:bg-[#071A35]/80 backdrop-blur-md border-b border-slate-200 dark:border-[#1E3557] px-4 sm:px-6 flex items-center justify-between transition-colors duration-150 shrink-0 select-none z-10">
       {/* Left Section: Mobile Menu Toggle & Search Bar */}
       <div className="flex items-center gap-3 flex-1 max-w-md">
         {onToggleMobileMenu && (

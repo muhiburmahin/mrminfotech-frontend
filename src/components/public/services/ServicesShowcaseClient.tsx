@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Code2, Cpu, ArrowRight, Globe, Smartphone, Palette, Search, Megaphone } from 'lucide-react';
 import type { ServiceRecord, ServiceCategory } from '@/types/service.types';
+import { AnimatedTabPill } from '@/components/ui/animations';
 
 interface ServicesShowcaseClientProps {
   initialServices: ServiceRecord[];
@@ -44,32 +45,37 @@ export function ServicesShowcaseClient({
         <button
           type="button"
           onClick={() => setSelectedCategory('ALL')}
-          className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+          className={`relative px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             selectedCategory === 'ALL'
-              ? 'bg-[var(--theme-accent)] text-[var(--theme-accent-text)] shadow-lg shadow-[var(--theme-accent-glow)]'
+              ? 'text-[var(--theme-accent-text)]'
               : 'bg-[var(--theme-bg-surface)] text-[var(--theme-text-secondary)] border border-[var(--theme-border-glass)] hover:text-[var(--theme-text-primary)] hover:border-[var(--theme-accent)]/40'
           }`}
         >
-          All Services ({initialServices.length})
+          <AnimatedTabPill isActive={selectedCategory === 'ALL'} layoutId="servicesCategoryPill" />
+          <span className="relative z-10">All Services ({initialServices.length})</span>
         </button>
 
         {categories.map((cat) => {
           const count = initialServices.filter(
             (s) => s.categoryId === cat.id || s.category?.slug === cat.slug
           ).length;
+          const isSelected = selectedCategory === cat.id;
 
           return (
             <button
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                selectedCategory === cat.id
-                  ? 'bg-[var(--theme-accent)] text-[var(--theme-accent-text)] shadow-lg shadow-[var(--theme-accent-glow)]'
+              className={`relative px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                isSelected
+                  ? 'text-[var(--theme-accent-text)]'
                   : 'bg-[var(--theme-bg-surface)] text-[var(--theme-text-secondary)] border border-[var(--theme-border-glass)] hover:text-[var(--theme-text-primary)] hover:border-[var(--theme-accent)]/40'
               }`}
             >
-              {cat.name} {count > 0 ? `(${count})` : ''}
+              <AnimatedTabPill isActive={isSelected} layoutId="servicesCategoryPill" />
+              <span className="relative z-10">
+                {cat.name} {count > 0 ? `(${count})` : ''}
+              </span>
             </button>
           );
         })}
@@ -91,7 +97,7 @@ export function ServicesShowcaseClient({
           return (
             <div
               key={service.id || service.slug}
-              className={`p-7 sm:p-8 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)] shadow-xl hover:border-[var(--theme-accent)]/60 hover:shadow-[0_0_35px_var(--theme-accent-subtle)] transition-all flex flex-col justify-between group relative overflow-hidden ${
+              className={`p-7 sm:p-8 rounded-3xl mrm-glass-card border-t-2 border-t-[var(--theme-accent)] transition-all flex flex-col justify-between group relative overflow-hidden ${
                 isFeaturedSpan ? 'lg:col-span-8' : 'lg:col-span-4'
               }`}
             >

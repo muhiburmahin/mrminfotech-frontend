@@ -27,7 +27,7 @@ export default function ProductsCaseStudiesSection({ caseStudies }: ProductsCase
           </div>
 
           <Link
-            href="/case-studies"
+            href="/projects"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/50 transition-all self-start md:self-auto"
           >
             <span>View All Case Studies</span>
@@ -42,7 +42,7 @@ export default function ProductsCaseStudiesSection({ caseStudies }: ProductsCase
             return (
               <div
                 key={study.id || study.slug || idx}
-                className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] p-6 sm:p-7 flex flex-col justify-between shadow-lg hover:shadow-2xl hover:border-[var(--theme-accent)]/50 transition-all group"
+                className="rounded-3xl mrm-glass-card p-6 sm:p-7 flex flex-col justify-between transition-all group"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -82,7 +82,7 @@ export default function ProductsCaseStudiesSection({ caseStudies }: ProductsCase
 
                 <div className="pt-5 mt-4 border-t border-[var(--theme-border-glass)]">
                   <Link
-                    href={`/case-studies/${study.slug}`}
+                    href={`/projects/${study.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--theme-text-primary)] group-hover:text-[var(--theme-accent)] transition-colors"
                   >
                     <span>Read Full Case Study</span>

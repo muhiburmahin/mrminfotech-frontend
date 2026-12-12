@@ -12,6 +12,26 @@ import type {
   LaunchStage,
 } from '@/types/product.types';
 
+export function triggerRevalidate(tags: string[] = ['homepage']): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const token =
+      window.localStorage?.getItem('mrm_access_token') ||
+      window.sessionStorage?.getItem('mrm_access_token');
+    fetch('/api/revalidate', {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ tags }),
+    }).catch(() => {});
+  } catch {
+    // Non-blocking fire-and-forget
+  }
+}
+
 export async function adminLogin(credentials: { email: string; password: string }) {
   return fetchApi<{ user: { id: string; email: string; role: string } }>('/auth/login', {
     method: 'POST',
@@ -100,6 +120,7 @@ export async function createAdminProduct(payload: Partial<ProductRecord>): Promi
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as ProductRecord;
 }
 
@@ -108,6 +129,7 @@ export async function updateAdminProduct(id: string, payload: Partial<ProductRec
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as ProductRecord;
 }
 
@@ -120,6 +142,7 @@ export async function updateAdminProductSection(
     method: 'PATCH',
     body: JSON.stringify({ section, data }),
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as ProductRecord;
 }
 
@@ -131,6 +154,7 @@ export async function reorderAdminProducts(
     method: 'PATCH',
     body: JSON.stringify({ context, items }),
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as { success: boolean; count: number };
 }
 
@@ -138,6 +162,7 @@ export async function duplicateAdminProduct(id: string): Promise<ProductRecord> 
   const res = await authRequest<ProductRecord>(`/admin/products/${encodeURIComponent(id)}/duplicate`, {
     method: 'POST',
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as ProductRecord;
 }
 
@@ -153,6 +178,7 @@ export async function updateAdminProductStatus(
       body: JSON.stringify({ status, stage }),
     }
   );
+  triggerRevalidate(['products', 'homepage']);
   return res.data as { success: boolean; status: ProductStatus; stage?: LaunchStage };
 }
 
@@ -160,6 +186,7 @@ export async function deleteAdminProduct(id: string): Promise<{ message: string 
   const res = await authRequest<{ message: string }>('/admin/products/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['products', 'homepage']);
   return res.data as { message: string };
 }
 
@@ -201,6 +228,9 @@ export interface AdminProjectPayload {
   dbToolsSummary?: string[];
   metrics?: Array<{ label: string; value: string }>;
   status?: string;
+  isVerified?: boolean;
+  evidenceNote?: string;
+  publishedAt?: string;
   translations?: Array<{
     locale: string;
     title?: string;
@@ -230,6 +260,7 @@ export async function createAdminProject(payload: AdminProjectPayload) {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['projects', 'homepage']);
   return res.data;
 }
 
@@ -238,6 +269,7 @@ export async function updateAdminProject(id: string, payload: Partial<AdminProje
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['projects', 'homepage']);
   return res.data;
 }
 
@@ -245,6 +277,7 @@ export async function deleteAdminProject(id: string) {
   const res = await authRequest('/admin/projects/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['projects', 'homepage']);
   return res.data;
 }
 
@@ -313,6 +346,7 @@ export async function createAdminService(payload: Partial<ServiceRecord>): Promi
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as ServiceRecord;
 }
 
@@ -321,6 +355,7 @@ export async function updateAdminService(id: string, payload: Partial<ServiceRec
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as ServiceRecord;
 }
 
@@ -333,6 +368,7 @@ export async function updateAdminServiceSection(
     method: 'PATCH',
     body: JSON.stringify({ section, data }),
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as ServiceRecord;
 }
 
@@ -344,6 +380,7 @@ export async function reorderAdminServices(
     method: 'PATCH',
     body: JSON.stringify({ placement, items }),
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as { success: boolean; count: number };
 }
 
@@ -351,6 +388,7 @@ export async function duplicateAdminService(id: string): Promise<ServiceRecord> 
   const res = await authRequest<ServiceRecord>(`/admin/services/${encodeURIComponent(id)}/duplicate`, {
     method: 'POST',
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as ServiceRecord;
 }
 
@@ -359,6 +397,7 @@ export async function updateAdminServiceStatus(id: string, status: string): Prom
     method: 'PATCH',
     body: JSON.stringify({ status }),
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data as ServiceRecord;
 }
 
@@ -366,6 +405,7 @@ export async function deleteAdminService(id: string) {
   const res = await authRequest('/admin/services/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['services', 'homepage']);
   return res.data;
 }
 
@@ -430,6 +470,7 @@ export async function createAdminTeamMember(payload: AdminTeamPayload) {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['team', 'homepage']);
   return res.data;
 }
 
@@ -438,6 +479,7 @@ export async function updateAdminTeamMember(id: string, payload: Partial<AdminTe
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['team', 'homepage']);
   return res.data;
 }
 
@@ -445,6 +487,7 @@ export async function deleteAdminTeamMember(id: string) {
   const res = await authRequest('/admin/team/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['team', 'homepage']);
   return res.data;
 }
 
@@ -495,6 +538,7 @@ export async function createAdminBlogPost(payload: AdminBlogPostPayload) {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['blog', 'homepage']);
   return res.data;
 }
 
@@ -503,6 +547,7 @@ export async function updateAdminBlogPost(id: string, payload: Partial<AdminBlog
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['blog', 'homepage']);
   return res.data;
 }
 
@@ -510,6 +555,7 @@ export async function deleteAdminBlogPost(id: string) {
   const res = await authRequest('/admin/blog/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['blog', 'homepage']);
   return res.data;
 }
 
@@ -794,6 +840,7 @@ export async function createAdminTestimonial(payload: AdminTestimonialPayload): 
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['testimonials', 'homepage']);
   return res.data;
 }
 
@@ -805,6 +852,7 @@ export async function updateAdminTestimonial(
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
+  triggerRevalidate(['testimonials', 'homepage']);
   return res.data;
 }
 
@@ -812,5 +860,6 @@ export async function deleteAdminTestimonial(id: string): Promise<{ message: str
   const res = await authRequest<{ message: string }>('/admin/testimonials/' + encodeURIComponent(id), {
     method: 'DELETE',
   });
+  triggerRevalidate(['testimonials', 'homepage']);
   return res.data;
 }

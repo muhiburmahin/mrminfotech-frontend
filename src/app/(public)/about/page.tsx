@@ -11,6 +11,7 @@ import WhatWeDo from '@/components/public/about/WhatWeDo';
 import OurMission from '@/components/public/about/OurMission';
 import OurVision from '@/components/public/about/OurVision';
 import CoreValues from '@/components/public/about/CoreValues';
+import { TechnologyLogoWallSection } from '@/components/public/home/TechnologyLogoWallSection';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
@@ -19,6 +20,8 @@ export const metadata: Metadata = buildMetadata({
     "Learn about MRM InfoTech: our story, engineering culture and how we build resilient enterprise software and cloud platforms for clients worldwide.",
   path: "/about",
 });
+
+export const revalidate = 3600;
 
 export default async function AboutPage() {
   const team = await PublicApiService.getTeamMembers('en');
@@ -206,6 +209,13 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          7.5 TECHNOLOGY WALL ANCHOR
+          ===================================================================== */}
+      <div id="technology">
+        <TechnologyLogoWallSection />
+      </div>
 
       {/* =====================================================================
           8. LEADERSHIP & TALENT TEAM

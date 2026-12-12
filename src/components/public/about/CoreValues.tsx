@@ -9,20 +9,21 @@ import {
   CheckCircle2,
   Sparkles,
 } from 'lucide-react';
+import { CorporateReveal, CorporateStaggerGrid, CorporateStaggerItem } from '@/components/ui/animations';
 
 export default function CoreValues() {
   return (
     <section className="py-20 lg:py-28 bg-[var(--theme-bg-canvas)] text-[var(--theme-text-primary)] border-t border-[var(--theme-border-glass)] transition-colors duration-200 relative overflow-hidden">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 space-y-4">
+        <CorporateReveal direction="up" delay={0.05} className="max-w-3xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
             <Sparkles className="w-3.5 h-3.5" />
             <span>OUR GUIDING PRINCIPLES</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             The Core Values That <br />
-            <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+            <span className="corporate-gradient-text">
               Drive Everything
             </span>{' '}
             We Build.
@@ -31,14 +32,14 @@ export default function CoreValues() {
             These are not marketing slogans. They are the non-negotiable architectural standards
             governing our code, our database design, and our client partnerships.
           </p>
-        </div>
+        </CorporateReveal>
 
         {/* Asymmetric Bento Showcase Grid (7+5, 4+8, 6+6) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <CorporateStaggerGrid className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* =================================================================
               VALUE 01 — INNOVATION (Spotlight Hero Plate: lg:col-span-7)
               ================================================================= */}
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)] bg-[var(--theme-bg-surface)] shadow-2xl relative overflow-hidden group hover:border-[var(--theme-accent)]/60 hover:shadow-[0_0_35px_var(--theme-accent-glow)] transition-all duration-300 flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-7 p-8 sm:p-10 rounded-3xl border-t-2 border-t-[var(--theme-accent)] mrm-glass-card relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[var(--theme-accent)]/10 blur-3xl group-hover:bg-[var(--theme-accent)]/20 transition-all"
@@ -84,12 +85,12 @@ export default function CoreValues() {
               <span>PROBLEM-FIRST THINKING</span>
               <span className="text-[var(--theme-accent)] font-bold">CORE VALUE #1</span>
             </div>
-          </div>
+          </CorporateStaggerItem>
 
           {/* =================================================================
               VALUE 02 — QUALITY (Spotlight Complementary: lg:col-span-5)
               ================================================================= */}
-          <div className="lg:col-span-5 p-8 rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/70 bg-[var(--theme-bg-surface)] shadow-xl relative overflow-hidden group hover:border-[var(--theme-accent)]/60 hover:shadow-[0_0_30px_var(--theme-accent-subtle)] transition-all duration-300 flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-5 p-8 rounded-3xl border-t-2 border-t-[var(--theme-accent)]/70 mrm-glass-card relative overflow-hidden group transition-all duration-300 flex flex-col justify-between">
             <div className="space-y-5 relative z-10">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30 flex items-center justify-center group-hover:scale-110 transition-all">
@@ -117,12 +118,12 @@ export default function CoreValues() {
               <span>ZERO TECHNICAL DEBT</span>
               <span className="text-[var(--theme-accent)] font-bold">PEER REVIEWED</span>
             </div>
-          </div>
+          </CorporateStaggerItem>
 
           {/* =================================================================
               VALUE 03 — INTEGRITY (lg:col-span-4)
               ================================================================= */}
-          <div className="lg:col-span-4 p-7 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-4 p-7 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -147,12 +148,12 @@ export default function CoreValues() {
             <div className="pt-4 mt-4 border-t border-[var(--theme-border-glass)] text-[11px] font-mono text-[var(--theme-text-muted)]">
               TRANSPARENT PARTNERSHIP
             </div>
-          </div>
+          </CorporateStaggerItem>
 
           {/* =================================================================
               VALUE 04 — USER-CENTRIC THINKING (Wide Feature: lg:col-span-8)
               ================================================================= */}
-          <div className="lg:col-span-8 p-8 rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/60 bg-[var(--theme-bg-surface)] shadow-xl hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-8 p-8 rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/60 bg-[var(--theme-bg-surface)] shadow-xl hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -180,12 +181,12 @@ export default function CoreValues() {
               <span>FRICTIONLESS EXPERIENCES</span>
               <span className="text-[var(--theme-accent)] font-bold">HUMAN-FIRST</span>
             </div>
-          </div>
+          </CorporateStaggerItem>
 
           {/* =================================================================
               VALUE 05 — SCALABILITY (lg:col-span-6)
               ================================================================= */}
-          <div className="lg:col-span-6 p-7 sm:p-8 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-6 p-7 sm:p-8 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-2xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -210,12 +211,12 @@ export default function CoreValues() {
             <div className="pt-4 mt-4 border-t border-[var(--theme-border-glass)] text-[11px] font-mono text-[var(--theme-text-muted)]">
               ELASTIC ARCHITECTURE
             </div>
-          </div>
+          </CorporateStaggerItem>
 
           {/* =================================================================
               VALUE 06 — COLLABORATION (lg:col-span-6)
               ================================================================= */}
-          <div className="lg:col-span-6 p-7 sm:p-8 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
+          <CorporateStaggerItem className="lg:col-span-6 p-7 sm:p-8 rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/50 transition-all group flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-2xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -240,8 +241,8 @@ export default function CoreValues() {
             <div className="pt-4 mt-4 border-t border-[var(--theme-border-glass)] text-[11px] font-mono text-[var(--theme-text-muted)]">
               COLLECTIVE EXCELLENCE
             </div>
-          </div>
-        </div>
+          </CorporateStaggerItem>
+        </CorporateStaggerGrid>
       </div>
     </section>
   );

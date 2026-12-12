@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Mail, Phone, MapPin, Clock, Globe } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
@@ -12,12 +12,14 @@ export const metadata: Metadata = buildMetadata({
   path: "/contact",
 });
 
+export const revalidate = 3600;
+
 export default async function ContactPage() {
   const company = await PublicApiService.getCompanyProfile();
 
   const officialEmail = company?.email || 'contact.mrminfotech@gmail.com';
-  const officialPhone = company?.phone || '+8801700000000';
-  const officialLocation = company?.headquarters || 'Dhaka, Bangladesh';
+  const officialPhone = company?.phone;
+  const officialLocation = company?.address || company?.headquarters || 'Dhaka, Bangladesh';
   const officialWebsite = company?.website || 'https://mrminfotech.com';
 
   return (
@@ -53,7 +55,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
-                <div className="rounded-2xl p-5 flex items-start gap-4 bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-md">
+                <div className="rounded-2xl p-5 flex items-start gap-4 mrm-glass-card">
                   <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30 shrink-0 mt-0.5">
                     <MapPin className="w-5 h-5" />
                   </div>
@@ -63,7 +65,7 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl p-5 flex items-start gap-4 bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-md">
+                <div className="rounded-2xl p-5 flex items-start gap-4 mrm-glass-card">
                   <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0 mt-0.5">
                     <Mail className="w-5 h-5" />
                   </div>
@@ -78,22 +80,24 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl p-5 flex items-start gap-4 bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-md">
-                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0 mt-0.5">
-                    <Phone className="w-5 h-5" />
+                {officialPhone && (
+                  <div className="rounded-2xl p-5 flex items-start gap-4 mrm-glass-card">
+                    <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0 mt-0.5">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-[var(--theme-text-primary)]">Direct Line</h3>
+                      <a
+                        href={`tel:${officialPhone}`}
+                        className="text-[var(--theme-text-secondary)] hover:text-[var(--theme-accent)] mt-0.5 block font-medium transition-colors"
+                      >
+                        {officialPhone}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-[var(--theme-text-primary)]">Direct Line</h3>
-                    <a
-                      href={`tel:${officialPhone}`}
-                      className="text-[var(--theme-text-secondary)] hover:text-[var(--theme-accent)] mt-0.5 block font-medium transition-colors"
-                    >
-                      {officialPhone}
-                    </a>
-                  </div>
-                </div>
+                )}
 
-                <div className="rounded-2xl p-5 flex items-start gap-4 bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-md">
+                <div className="rounded-2xl p-5 flex items-start gap-4 mrm-glass-card">
                   <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 shrink-0 mt-0.5">
                     <Globe className="w-5 h-5" />
                   </div>
@@ -110,7 +114,7 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl p-5 flex items-start gap-4 bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-md">
+                <div className="rounded-2xl p-5 flex items-start gap-4 mrm-glass-card">
                   <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0 mt-0.5">
                     <Clock className="w-5 h-5" />
                   </div>
@@ -126,7 +130,9 @@ export default async function ContactPage() {
 
             {/* Live Contact Form */}
             <div className="lg:col-span-7">
-              <ContactInquiryForm />
+              <Suspense fallback={<div className="h-96 rounded-2xl bg-[var(--theme-bg-surface)] animate-pulse" />}>
+                <ContactInquiryForm />
+              </Suspense>
             </div>
           </div>
         </div>

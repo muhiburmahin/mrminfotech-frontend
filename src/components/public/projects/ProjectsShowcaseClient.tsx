@@ -1,10 +1,14 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
+import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { FolderGit2, ExternalLink, ArrowRight, Search, X } from 'lucide-react';
 import { GithubIcon } from '@/components/public/shared/SocialIcons';
 import GlassEmptyState from '@/components/ui/GlassEmptyState';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
+import { AnimatedTabPill } from '@/components/ui/animations';
 
 export interface ProjectItem {
   slug: string;
@@ -54,14 +58,12 @@ function ProjectVisual({ project, priority = false }: { project: ProjectItem; pr
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--theme-border-glass)] bg-[var(--theme-bg-canvas)]">
       {cover ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={cover.url}
+        <Image
+          src={optimizeCloudinaryUrl(cover.url, 1200)}
           alt={cover.alt}
           width={1200}
           height={750}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
+          priority={priority}
           decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
@@ -164,13 +166,14 @@ function FilterGroup({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(opt)}
-            className={`shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)] ${
+            className={`relative shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)] cursor-pointer ${
               active
-                ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)] text-[var(--theme-accent-text)]'
-                : 'border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)]'
+                ? 'text-[var(--theme-accent-text)]'
+                : 'border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-secondary)] hover:text-[var(--theme-text-primary)]'
             }`}
           >
-            {opt === 'all' ? allLabel : opt}
+            <AnimatedTabPill isActive={active} layoutId={`projectsFilter_${label}`} className="absolute inset-0 rounded-xl bg-[var(--theme-accent)] shadow-md shadow-[var(--theme-accent-glow)]" />
+            <span className="relative z-10">{opt === 'all' ? allLabel : opt}</span>
           </button>
         );
       })}
@@ -179,6 +182,8 @@ function FilterGroup({
 }
 
 export default function ProjectsShowcaseClient({ initialProjects }: ProjectsShowcaseClientProps) {
+  const searchParams = useSearchParams();
+  const paramCategory = searchParams.get('category');
   const [category, setCategory] = useState('all');
   const [technology, setTechnology] = useState('all');
   const [query, setQuery] = useState('');
@@ -187,6 +192,25 @@ export default function ProjectsShowcaseClient({ initialProjects }: ProjectsShow
     () => Array.from(new Set(initialProjects.map(projectCategory))).sort(),
     [initialProjects],
   );
+
+  useEffect(() => {
+    if (!paramCategory) {
+      queueMicrotask(() => setCategory('all'));
+      return;
+    }
+    const normalized = paramCategory.trim().toLowerCase();
+    const toSlug = (val: string) =>
+      val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+    const match =
+      categories.find((c) => c.toLowerCase() === normalized) ||
+      categories.find((c) => toSlug(c) === normalized) ||
+      categories.find((c) => c.toLowerCase().includes(normalized));
+
+    if (match) {
+      queueMicrotask(() => setCategory(match));
+    }
+  }, [paramCategory, categories]);
 
   // Most-used technologies first, capped so the filter row stays one tidy line.
   const technologies = useMemo(() => {
@@ -306,7 +330,7 @@ export default function ProjectsShowcaseClient({ initialProjects }: ProjectsShow
           ) : (
             <>
               {spotlight && (
-                <article className="group overflow-hidden rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-xl transition-colors hover:border-[var(--theme-accent)]/50">
+                <article className="group overflow-hidden rounded-3xl mrm-glass-card">
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     <div className="space-y-5 p-8 sm:p-10 lg:col-span-6">
                       <div className="flex flex-wrap items-center gap-2">
@@ -349,7 +373,7 @@ export default function ProjectsShowcaseClient({ initialProjects }: ProjectsShow
                     const tech = projectTech(project);
                     return (
                       <li key={project.slug} className="flex">
-                        <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg transition-colors hover:border-[var(--theme-accent)]/50">
+                        <article className="group flex w-full flex-col overflow-hidden rounded-3xl mrm-glass-card">
                           <ProjectVisual project={project} priority={i < 2 && !spotlight} />
                           <div className="flex flex-1 flex-col gap-4 p-6">
                             <span className="w-fit rounded-full border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--theme-accent)]">

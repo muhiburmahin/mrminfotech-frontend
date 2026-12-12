@@ -2,9 +2,12 @@
 'use client';
 
 import React, { useCallback, useRef } from 'react';
+import Image from 'next/image';
 import { Star, ShieldCheck, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { TestimonialItem } from '@/lib/api/types';
 import { AmbientSection } from '@/components/ui/AmbientSection';
+import { CorporateReveal } from '@/components/ui/animations';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 
 interface ClientTestimonialsProps {
   testimonials: TestimonialItem[];
@@ -42,7 +45,7 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function TestimonialCard({ t, carousel }: { t: TestimonialItem; carousel: boolean }) {
+function TestimonialCard({ t, carousel, delay = 0 }: { t: TestimonialItem; carousel: boolean; delay?: number }) {
   const rating = clampRating(t.rating);
   const meta = [t.source, formatReviewDate(t.reviewDate)].filter(Boolean).join(' · ');
   const initials = t.authorName
@@ -54,13 +57,15 @@ function TestimonialCard({ t, carousel }: { t: TestimonialItem; carousel: boolea
     .toUpperCase();
 
   return (
-    <figure
-      role={carousel ? 'group' : undefined}
-      aria-roledescription={carousel ? 'slide' : undefined}
-      className={`group relative flex h-full flex-col justify-between rounded-2xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/70 p-7 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-[var(--theme-accent)]/60 hover:shadow-lg ${
-        carousel ? 'w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]' : ''
-      }`}
+    <CorporateReveal
+      delay={delay}
+      className={carousel ? 'w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]' : ''}
     >
+      <figure
+        role={carousel ? 'group' : undefined}
+        aria-roledescription={carousel ? 'slide' : undefined}
+        className="group relative flex h-full flex-col justify-between rounded-2xl mrm-glass-card p-7 shadow-sm transition-all duration-300 hover:shadow-lg"
+      >
       <div>
         <div className="mb-5 flex items-center justify-between">
           {rating ? <Stars rating={rating} /> : <span />}
@@ -75,7 +80,7 @@ function TestimonialCard({ t, carousel }: { t: TestimonialItem; carousel: boolea
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--theme-accent)] bg-[var(--theme-bg-canvas)]">
             {t.avatarUrl ? (
-              <img src={t.avatarUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <Image src={optimizeCloudinaryUrl(t.avatarUrl, 96)} alt="" width={44} height={44} className="h-full w-full object-cover" />
             ) : (
               <span aria-hidden="true" className="text-xs font-bold text-[var(--theme-accent)]">
                 {initials}
@@ -103,6 +108,7 @@ function TestimonialCard({ t, carousel }: { t: TestimonialItem; carousel: boolea
         )}
       </figcaption>
     </figure>
+    </CorporateReveal>
   );
 }
 
@@ -162,7 +168,7 @@ export function ClientTestimonials({
                 type="button"
                 onClick={() => scrollByPage(-1)}
                 aria-label="Previous testimonials"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] transition-colors hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full mrm-glass-pill text-[var(--theme-text-primary)] transition-colors hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)]"
               >
                 <ChevronLeft aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -170,7 +176,7 @@ export function ClientTestimonials({
                 type="button"
                 onClick={() => scrollByPage(1)}
                 aria-label="Next testimonials"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] transition-colors hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full mrm-glass-pill text-[var(--theme-text-primary)] transition-colors hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--theme-accent)]"
               >
                 <ChevronRight aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -192,14 +198,14 @@ export function ClientTestimonials({
           }}
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
         >
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.id} t={t} carousel />
+          {testimonials.map((t, idx) => (
+            <TestimonialCard key={t.id} t={t} carousel delay={Math.min(idx * 0.06, 0.18)} />
           ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.id} t={t} carousel={false} />
+          {testimonials.map((t, idx) => (
+            <TestimonialCard key={t.id} t={t} carousel={false} delay={Math.min(idx * 0.06, 0.18)} />
           ))}
         </div>
       )}

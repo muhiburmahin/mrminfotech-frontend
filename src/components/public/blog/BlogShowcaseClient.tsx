@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { BookOpen, Clock, ArrowRight, Search, Mail, CheckCircle2 } from 'lucide-react';
+import { BookOpen, Clock, ArrowRight, Search, Mail } from 'lucide-react';
 import GlassEmptyState from '@/components/ui/GlassEmptyState';
 
 export interface BlogPostItem {
@@ -25,8 +25,7 @@ interface BlogShowcaseClientProps {
 export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [subscriberEmail, setSubscriberEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<number>(9);
 
   // Extract unique category names
   const categories = useMemo(() => {
@@ -74,11 +73,8 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
     return filteredPosts.filter((p) => p.slug !== featuredPost.slug);
   }, [filteredPosts, featuredPost]);
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!subscriberEmail.trim()) return;
-    setIsSubscribed(true);
-  };
+  const visibleRegularPosts = regularPosts.slice(0, visibleCount);
+  const hasMorePosts = regularPosts.length > visibleCount;
 
   return (
     <div className="w-full flex flex-col bg-[var(--theme-bg-canvas)] text-[var(--theme-text-primary)] transition-colors duration-200">
@@ -228,6 +224,19 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
                       </Link>
                     </div>
                   </div>
+
+                  {hasMorePosts && (
+                    <div className="flex justify-center pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((prev) => prev + 9)}
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold border border-[var(--theme-border)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
+                      >
+                        <span>Load More Articles</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -239,7 +248,7 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {regularPosts.map((post) => (
+                    {visibleRegularPosts.map((post) => (
                       <div
                         key={post.slug}
                         className="p-7 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/50 shadow-xl transition-all duration-200 flex flex-col justify-between group"
@@ -288,12 +297,25 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
                       </div>
                     ))}
                   </div>
+
+                  {hasMorePosts && (
+                    <div className="flex justify-center pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((prev) => prev + 9)}
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold border border-[var(--theme-border)] bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] hover:border-[var(--theme-accent)] transition-colors cursor-pointer"
+                      >
+                        <span>Load More Articles</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </>
           )}
 
-          {/* ──────────────── Tech Bulletin Newsletter Box ──────────────── */}
+          {/* ──────────────── Engineering Consultation CTA Card ──────────────── */}
           <div className="rounded-3xl bg-linear-to-br from-[var(--theme-bg-surface)] to-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] p-8 sm:p-12 relative overflow-hidden">
             <div
               aria-hidden="true"
@@ -303,40 +325,32 @@ export default function BlogShowcaseClient({ initialPosts }: BlogShowcaseClientP
             <div className="max-w-2xl mx-auto text-center space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-[var(--theme-accent)] bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30">
                 <Mail className="w-3.5 h-3.5" />
-                <span>MRM ENGINEERING BULLETIN</span>
+                <span>TECHNICAL CONSULTATION &amp; ADVISORY</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-black text-[var(--theme-text-primary)] tracking-tight">
-                Get Architecture Breakdowns Directly in Your Inbox
+                Architecting Mission-Critical Platforms?
               </h3>
 
               <p className="text-xs sm:text-sm text-[var(--theme-text-secondary)] leading-relaxed">
-                Zero spam. Only high-caliber architectural case studies, performance benchmarks, and SaaS system engineering lessons.
+                Connect directly with our principal engineers to discuss system architecture, scalability roadmaps, or custom cloud software deployments.
               </p>
 
-              {isSubscribed ? (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center gap-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Thank you! You are now subscribed to MRM Engineering Insights.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="pt-2 flex flex-col sm:flex-row items-center gap-2 max-w-md mx-auto">
-                  <input
-                    type="email"
-                    required
-                    value={subscriberEmail}
-                    onChange={(e) => setSubscriberEmail(e.target.value)}
-                    placeholder="engineer@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] text-xs text-[var(--theme-text-primary)] placeholder-[var(--theme-text-muted)] focus:outline-hidden focus:border-[var(--theme-accent)] transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full sm:w-auto shrink-0 px-6 py-2.5 rounded-xl font-bold text-xs bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:shadow-lg hover:shadow-[var(--theme-accent-glow)] transition-all cursor-pointer"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              )}
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link
+                  href="/contact?subject=Engineering%20Updates%20%26%20Consultation"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:shadow-lg hover:shadow-[var(--theme-accent-glow)] transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span>Request Architectural Consultation</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/start-project"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)] transition-all inline-flex items-center justify-center"
+                >
+                  <span>Start a Project</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

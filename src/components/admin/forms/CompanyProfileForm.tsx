@@ -82,7 +82,7 @@ export function CompanyProfileForm() {
       try {
         await fetch('/api/revalidate', { method: 'POST' });
       } catch {
-        /* non-fatal: public cache expires on its own within 60s */
+        /* non-fatal: public cache expires on its own within 24h (revalidate 86400) — or purge now from AdminHeader */
       }
       setSuccessMessage('Company profile and footer information successfully saved to live database!');
       setTimeout(() => setSuccessMessage(null), 5000);

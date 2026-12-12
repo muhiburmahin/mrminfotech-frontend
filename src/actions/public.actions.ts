@@ -91,6 +91,7 @@ export interface ContactInquiryInput {
   phone?: string;
   subject?: string;
   message: string;
+  website?: string;
   consentGiven: boolean;
 }
 
@@ -122,6 +123,7 @@ export interface StartProjectInput {
   budgetRange?: string;
   timeline?: string;
   message: string;
+  website?: string;
   consentGiven: boolean;
 }
 

@@ -8,6 +8,8 @@ import {
   createAdminTestimonial,
   updateAdminTestimonial,
   uploadHeroMedia,
+  getAdminServices,
+  getAdminProjects,
   AdminTestimonialItem,
   AdminTestimonialPayload,
 } from '@/lib/api/admin';
@@ -67,7 +69,37 @@ export function TestimonialForm({ initialData, onSaved, onCancel }: TestimonialF
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  const [servicesList, setServicesList] = useState<Array<{ slug: string; title: string }>>([]);
+  const [projectsList, setProjectsList] = useState<Array<{ slug: string; title: string }>>([]);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useDeferredEffect(() => {
+    const active = true;
+    getAdminServices({ limit: 100 })
+      .then((res) => {
+        if (!active) return;
+        const items = res?.data || [];
+        if (items.length > 0) {
+          setServicesList(items.map((s) => ({ slug: s.slug, title: s.title || s.name || s.slug })));
+        }
+      })
+      .catch(() => {});
+
+    getAdminProjects()
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res)
+          ? res
+          : ((res as unknown as { data?: Array<{ slug?: string; title?: string }> })?.data || []);
+        if (list.length > 0) {
+          setProjectsList(
+            list.map((p) => ({ slug: (p as { slug: string }).slug, title: (p as { title?: string }).title || (p as { slug: string }).slug }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useDeferredEffect(() => {
     if (initialData) {
@@ -476,7 +508,7 @@ export function TestimonialForm({ initialData, onSaved, onCancel }: TestimonialF
               className="w-full rounded-xl border border-[#E1EAF3] dark:border-white/10 bg-[#F7FAFE] dark:bg-[#071321] px-3.5 py-2.5 text-xs text-[#10243B] dark:text-white focus:border-[#087FC4] focus:outline-none cursor-pointer"
             >
               <option value="">None / General Review</option>
-              {COMMON_SERVICES.map((s) => (
+              {(servicesList.length > 0 ? servicesList : COMMON_SERVICES).map((s) => (
                 <option key={s.slug} value={s.slug}>
                   {s.title}
                 </option>
@@ -495,7 +527,7 @@ export function TestimonialForm({ initialData, onSaved, onCancel }: TestimonialF
               className="w-full rounded-xl border border-[#E1EAF3] dark:border-white/10 bg-[#F7FAFE] dark:bg-[#071321] px-3.5 py-2.5 text-xs text-[#10243B] dark:text-white focus:border-[#087FC4] focus:outline-none cursor-pointer"
             >
               <option value="">None / General Review</option>
-              {COMMON_PROJECTS.map((p) => (
+              {(projectsList.length > 0 ? projectsList : COMMON_PROJECTS).map((p) => (
                 <option key={p.slug} value={p.slug}>
                   {p.title}
                 </option>

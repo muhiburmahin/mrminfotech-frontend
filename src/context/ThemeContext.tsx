@@ -12,6 +12,7 @@ import type { BrandAppearanceConfig } from '@/types/homepage';
 import { DEFAULT_BRAND_APPEARANCE } from '@/types/homepage';
 import { ThemeId, ThemeDefinition, DEFAULT_THEME_ID, getTheme, isValidThemeId } from '@/lib/theme/themes';
 import { authRequest } from '@/lib/api/auth.service';
+import { triggerRevalidate } from '@/lib/api/admin';
 
 export type Theme = 'light' | 'dark';
 
@@ -120,6 +121,39 @@ export function ThemeProvider({
     };
   }, []);
 
+  // Phase 8: DB-তে active custom theme থাকলে তার রং CSS var হিসেবে বসান।
+  // Built-in ৫টি থিমের ক্ষেত্রে কিছু করবেন না — আগের আচরণই থাকবে।
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/v1/themes/active');
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        if (!data || !data.colors || typeof data.colors !== 'object') return;
+        if (data.id && isValidThemeId(data.id)) return;
+        const map: Record<string, string> = {
+          accent: '--theme-accent',
+          background: '--theme-bg-canvas',
+          surface: '--theme-bg-surface',
+          text: '--theme-text-primary',
+          muted: '--theme-text-muted',
+          border: '--theme-border',
+        };
+        Object.entries(map).forEach(([key, cssVar]) => {
+          if (typeof data.colors[key] === 'string') {
+            document.documentElement.style.setProperty(cssVar, data.colors[key]);
+          }
+        });
+      } catch {
+        // DB theme না পেলে built-in থিমই থাকবে — কিছু করবেন না।
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const setPreviewThemeId = useCallback((id: ThemeId | null) => {
     setPreviewThemeIdState(id);
     if (typeof document !== 'undefined') {
@@ -168,6 +202,8 @@ export function ThemeProvider({
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', newId);
       }
+
+      triggerRevalidate(['site-settings', 'homepage']);
 
       return true;
     } catch (err) {

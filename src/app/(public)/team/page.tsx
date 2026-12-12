@@ -12,6 +12,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/team",
 });
 
+export const revalidate = 3600;
+
 export default async function TeamPage() {
   const rawTeam = await PublicApiService.getTeamMembers('en');
   const teamMembers: PublicTeamMemberItem[] = Array.isArray(rawTeam)

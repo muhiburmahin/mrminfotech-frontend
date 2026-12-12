@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import { Briefcase, ArrowRight, ExternalLink } from 'lucide-react';
 
 export interface PortfolioProjectItem {
@@ -80,14 +80,10 @@ export function FeaturedProjectsPortfolioSection({
             const category = project.service?.name || project.product?.name || 'Custom Engineering';
 
             return (
-              <motion.div
+              <CorporateReveal
                 key={project.id || project.slug || idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className="group relative rounded-3xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/80 bg-[var(--theme-bg-surface)] p-7 sm:p-8 flex flex-col justify-between shadow-lg hover:border-[var(--theme-accent)] hover:shadow-2xl hover:shadow-[0_20px_45px_-12px_rgba(0,0,0,0.15),0_0_25px_var(--theme-accent-glow)] transition-all duration-300"
+                delay={Math.min(idx * 0.06, 0.18)}
+                className="group relative rounded-3xl border-t-2 border-t-[var(--theme-accent)]/80 mrm-glass-card p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5"
               >
                 <div className="space-y-5">
                   {/* Mockup Header Bar with Status Pill */}
@@ -171,7 +167,7 @@ export function FeaturedProjectsPortfolioSection({
                     Production Verified
                   </span>
                 </div>
-              </motion.div>
+              </CorporateReveal>
             );
           })}
         </div>

@@ -1,10 +1,12 @@
 import React from 'react';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ExternalLink, CheckCircle2, ArrowLeft, ArrowRight, Layers, Cpu, Database, Sparkles, Server, Building2, Monitor } from 'lucide-react';
 import { GithubIcon } from '@/components/public/shared/SocialIcons';
 import { PublicApiService } from '@/services/public-api.service';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import { ClientTestimonials } from '@/components/home/ClientTestimonials';
 import type { TestimonialItem } from '@/lib/api/types';
 import type { LegacyCaseStudy, PublicProjectDetail } from '@/types/public-content';
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
@@ -268,9 +270,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               <div className="relative aspect-[21/9] w-full overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={primaryCover}
+                <Image
+                  src={optimizeCloudinaryUrl(primaryCover, 1200)}
                   alt={title}
+                  fill
+                  sizes="100vw"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -377,19 +381,110 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             )}
 
             {/* In-Depth Architectural Narrative */}
-            {project.body && (
-              <div className="space-y-4">
-                <h2 className="text-2xl font-black text-[var(--theme-text-primary)] tracking-tight">
-                  Architecture &amp; Implementation Details
-                </h2>
+            {(() => {
+              const bodyObj =
+                project.body && typeof project.body === 'object' && !Array.isArray(project.body)
+                  ? (project.body as {
+                      architecture?: string;
+                      keyFeatures?: string[];
+                      projectType?: string;
+                      startDate?: string;
+                      completionDate?: string;
+                    })
+                  : null;
 
-                <div className="p-8 sm:p-10 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] max-w-none text-xs sm:text-sm text-[var(--theme-text-secondary)] leading-relaxed whitespace-pre-line space-y-4 shadow-xl">
-                  {typeof project.body === 'string'
-                    ? project.body
-                    : JSON.stringify(project.body, null, 2)}
+              const hasStructured =
+                bodyObj &&
+                (bodyObj.architecture ||
+                  (Array.isArray(bodyObj.keyFeatures) && bodyObj.keyFeatures.length > 0) ||
+                  bodyObj.startDate ||
+                  bodyObj.completionDate);
+
+              const rawBody: unknown = project.body;
+              if (typeof rawBody === 'string' && rawBody.trim()) {
+                return (
+                  <div className="space-y-4">
+                    <h2 className="text-2xl font-bold text-[var(--theme-text-primary)] tracking-tight">
+                      Architecture &amp; Implementation Details
+                    </h2>
+                    <div className="p-8 rounded-2xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] text-sm text-[var(--theme-text-secondary)] leading-relaxed whitespace-pre-line">
+                      {rawBody}
+                    </div>
+                  </div>
+                );
+              }
+
+              if (!hasStructured) return null;
+
+              return (
+                <div className="space-y-8">
+                  {(bodyObj.projectType || bodyObj.startDate || bodyObj.completionDate) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {bodyObj.projectType && (
+                        <div className="p-5 rounded-xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--theme-text-muted)] block">
+                            Engagement Type
+                          </span>
+                          <span className="text-sm font-bold text-[var(--theme-text-primary)] mt-1 block">
+                            {bodyObj.projectType}
+                          </span>
+                        </div>
+                      )}
+                      {bodyObj.startDate && (
+                        <div className="p-5 rounded-xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--theme-text-muted)] block">
+                            Initiated
+                          </span>
+                          <span className="text-sm font-bold text-[var(--theme-text-primary)] mt-1 block">
+                            {bodyObj.startDate}
+                          </span>
+                        </div>
+                      )}
+                      {bodyObj.completionDate && (
+                        <div className="p-5 rounded-xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--theme-text-muted)] block">
+                            Delivered
+                          </span>
+                          <span className="text-sm font-bold text-[var(--theme-text-primary)] mt-1 block">
+                            {bodyObj.completionDate}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {bodyObj.architecture && (
+                    <div className="space-y-3">
+                      <h2 className="text-2xl font-bold text-[var(--theme-text-primary)] tracking-tight">
+                        System Architecture &amp; Security Protocols
+                      </h2>
+                      <div className="p-7 rounded-2xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] text-sm text-[var(--theme-text-secondary)] leading-relaxed whitespace-pre-line">
+                        {bodyObj.architecture}
+                      </div>
+                    </div>
+                  )}
+
+                  {Array.isArray(bodyObj.keyFeatures) && bodyObj.keyFeatures.length > 0 && (
+                    <div className="space-y-4">
+                      <h2 className="text-2xl font-bold text-[var(--theme-text-primary)] tracking-tight">
+                        Key Capabilities Delivered
+                      </h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        {bodyObj.keyFeatures.map((feat, idx) => (
+                          <div
+                            key={idx}
+                            className="p-4 rounded-xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] flex items-start gap-3"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-[var(--theme-accent)] shrink-0 mt-0.5" />
+                            <span className="text-sm text-[var(--theme-text-primary)] leading-snug">{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
 
           {/* Sidebar Column: Tech Stack & System Specifications */}

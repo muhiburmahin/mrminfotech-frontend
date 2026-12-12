@@ -46,9 +46,12 @@ export default function BlogPostReadingView({ post, recentPosts }: BlogPostReadi
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mrminfotech.com').replace(/\/$/, '');
+  const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
+
   const handleCopyLink = () => {
     if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(canonicalUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
@@ -163,7 +166,7 @@ export default function BlogPostReadingView({ post, recentPosts }: BlogPostReadi
 
               <a
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-                  typeof window !== 'undefined' ? window.location.href : ''
+                  canonicalUrl
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -176,7 +179,7 @@ export default function BlogPostReadingView({ post, recentPosts }: BlogPostReadi
               <a
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
                   title
-                )}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                )}&url=${encodeURIComponent(canonicalUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-xl text-[var(--theme-text-muted)] hover:text-[var(--theme-text-primary)] bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] transition-colors"
@@ -193,8 +196,132 @@ export default function BlogPostReadingView({ post, recentPosts }: BlogPostReadi
       <section className="py-16 md:py-24 bg-[var(--theme-bg-canvas)] transition-colors duration-200">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Main Article Content Container */}
-          <article className="p-8 sm:p-12 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-xl prose prose-invert max-w-none text-xs sm:text-sm text-[var(--theme-text-secondary)] leading-relaxed whitespace-pre-line space-y-6">
-            {body}
+          <article className="p-8 sm:p-12 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] shadow-xl max-w-none text-xs sm:text-sm text-[var(--theme-text-secondary)] leading-relaxed space-y-5">
+            {(() => {
+              // Safe Markdown block renderer (Headings, Code blocks, Lists, Paragraphs)
+              const raw = body;
+              const lines = raw.split('\n');
+              const elements: React.ReactNode[] = [];
+              let codeBlock: string[] | null = null;
+              let listItems: string[] = [];
+
+              const flushList = () => {
+                if (listItems.length > 0) {
+                  elements.push(
+                    <ul key={`ul-${elements.length}`} className="space-y-2 my-4 pl-4">
+                      {listItems.map((li, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] mt-2 shrink-0" />
+                          <span>{renderInline(li)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                  listItems = [];
+                }
+              };
+
+              const renderInline = (text: string) => {
+                // Inline bold **bold** and inline code `code`
+                const parts: React.ReactNode[] = [];
+                const regex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+                let lastIdx = 0;
+                let match;
+                while ((match = regex.exec(text)) !== null) {
+                  if (match.index > lastIdx) {
+                    parts.push(text.slice(lastIdx, match.index));
+                  }
+                  const token = match[0];
+                  if (token.startsWith('**') && token.endsWith('**')) {
+                    parts.push(
+                      <strong key={match.index} className="font-bold text-[var(--theme-text-primary)]">
+                        {token.slice(2, -2)}
+                      </strong>
+                    );
+                  } else if (token.startsWith('`') && token.endsWith('`')) {
+                    parts.push(
+                      <code
+                        key={match.index}
+                        className="px-1.5 py-0.5 rounded text-xs font-mono bg-[var(--theme-bg-canvas)] text-[var(--theme-accent)] border border-[var(--theme-border)]"
+                      >
+                        {token.slice(1, -1)}
+                      </code>
+                    );
+                  }
+                  lastIdx = match.index + token.length;
+                }
+                if (lastIdx < text.length) {
+                  parts.push(text.slice(lastIdx));
+                }
+                return parts.length > 0 ? parts : text;
+              };
+
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+
+                if (line.trim().startsWith('```')) {
+                  flushList();
+                  if (codeBlock === null) {
+                    codeBlock = [];
+                  } else {
+                    elements.push(
+                      <pre
+                        key={`code-${elements.length}`}
+                        className="p-5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-400 overflow-x-auto my-4"
+                      >
+                        <code>{codeBlock.join('\n')}</code>
+                      </pre>
+                    );
+                    codeBlock = null;
+                  }
+                  continue;
+                }
+
+                if (codeBlock !== null) {
+                  codeBlock.push(line);
+                  continue;
+                }
+
+                const trimmed = line.trim();
+                if (!trimmed) {
+                  flushList();
+                  continue;
+                }
+
+                if (trimmed.startsWith('### ')) {
+                  flushList();
+                  elements.push(
+                    <h3
+                      key={`h3-${elements.length}`}
+                      className="text-lg sm:text-xl font-bold text-[var(--theme-text-primary)] tracking-tight pt-4"
+                    >
+                      {trimmed.slice(4)}
+                    </h3>
+                  );
+                } else if (trimmed.startsWith('## ')) {
+                  flushList();
+                  elements.push(
+                    <h2
+                      key={`h2-${elements.length}`}
+                      className="text-xl sm:text-2xl font-black text-[var(--theme-text-primary)] tracking-tight pt-6 border-t border-[var(--theme-border-glass)]"
+                    >
+                      {trimmed.slice(3)}
+                    </h2>
+                  );
+                } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+                  listItems.push(trimmed.slice(2));
+                } else {
+                  flushList();
+                  elements.push(
+                    <p key={`p-${elements.length}`} className="text-sm leading-relaxed">
+                      {renderInline(line)}
+                    </p>
+                  );
+                }
+              }
+              flushList();
+              return elements;
+            })()}
           </article>
 
           {/* Author Bio Box */}

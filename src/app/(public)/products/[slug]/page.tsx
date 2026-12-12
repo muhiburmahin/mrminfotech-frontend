@@ -1,10 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
+import Image from 'next/image';
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, ChevronRight, CheckCircle2, Users, Target, Compass, Layers, GraduationCap, HeartPulse, Building2, BookOpen, Smartphone, Globe, Sparkles } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import type { ProductRecord } from '@/types/product.types';
 import ProductInteractiveGallery from '@/components/public/products/ProductInteractiveGallery';
 import ProductFeaturesView from '@/components/public/products/ProductFeaturesView';
@@ -27,19 +30,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return buildMetadata({ title: 'Product Not Found', description: 'The requested software product could not be found.', path: `/products/${cleanSlug}`, noIndex: true });
   }
 
-  const ogImg = product.ogImage || product.thumbnailUrl || product.images?.[0];
+  const ogImg = product.seo?.ogImage || product.ogImage || product.thumbnailUrl || product.images?.[0];
 
   return buildMetadata({
-    title: product.seoTitle || `${product.title} — Cloud SaaS Platform`,
-    description: product.seoDescription || product.shortDescription || product.description || 'A cloud software platform by MRM InfoTech.',
+    title: product.seo?.seoTitle || product.seoTitle || `${product.title} — Cloud SaaS Platform`,
+    description:
+      product.seo?.seoDescription ||
+      product.seoDescription ||
+      product.shortDescription ||
+      product.description ||
+      'A cloud software platform by MRM InfoTech.',
     path: `/products/${cleanSlug}`,
-    canonical: product.canonicalUrl || undefined,
-    noIndex: Boolean(product.noIndex),
+    canonical: product.seo?.canonicalUrl || product.canonicalUrl || undefined,
+    noIndex: Boolean(product.seo?.noIndex ?? product.noIndex),
     image: ogImg ? { url: ogImg, alt: product.title } : undefined,
   });
 }
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function ProductDetailPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
@@ -52,8 +60,18 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
     redirect(`/products/${cleanSlug}`);
   }
 
+  let cookieHeader: string | undefined;
+  if (isPreview) {
+    const cookieStore = await cookies();
+    const serialized = cookieStore
+      .getAll()
+      .map((c) => `${c.name}=${c.value}`)
+      .join('; ');
+    if (serialized) cookieHeader = serialized;
+  }
+
   const [product, allProducts] = await Promise.all([
-    PublicApiService.getProductBySlug<ProductRecord>(cleanSlug, 'en', isPreview),
+    PublicApiService.getProductBySlug<ProductRecord>(cleanSlug, 'en', isPreview, cookieHeader),
     PublicApiService.getProducts<ProductRecord[]>({ placement: 'catalog' }),
   ]);
 
@@ -220,9 +238,11 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
 
                 <div className="rounded-2xl overflow-hidden aspect-[16/11] bg-black/50 border border-[var(--theme-border-glass)]">
                   {primaryImage ? (
-                    <img
-                      src={primaryImage}
+                    <Image
+                      src={optimizeCloudinaryUrl(primaryImage, 1200)}
                       alt={product.title}
+                      width={1200}
+                      height={825}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (

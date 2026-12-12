@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/services",
 });
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function ServicesPage() {
   const [rawServices, rawCategories] = await Promise.all([

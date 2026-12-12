@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { CorporateReveal } from '@/components/ui/animations';
 import {
   GraduationCap,
   HeartPulse,
@@ -68,7 +69,7 @@ export function MrmHeroShowcaseTriad() {
       {/* 3 Interactive Radiant Glass Cards (Sitting directly inside the aurora beam) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Card 1: Live Products & Platforms */}
-        <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/85 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:border-[var(--theme-accent)]/50 hover:scale-[1.02] neon-card-glow">
+        <CorporateReveal delay={0} className="mrm-glass-card rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] neon-card-glow">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--theme-text-primary)]">
@@ -88,12 +89,12 @@ export function MrmHeroShowcaseTriad() {
                     onClick={() => setActiveItem(item.id)}
                     className={`flex items-center justify-between gap-3 p-2.5 rounded-2xl border transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-white/10 border-[var(--theme-accent)]/40 shadow-lg'
-                        : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:border-white/20'
+                        ? 'bg-[var(--theme-bg-surface-elevated)] border-[var(--theme-accent)]/40 shadow-sm'
+                        : 'bg-[var(--theme-bg-canvas)]/50 border-[var(--theme-border)] hover:bg-[var(--theme-bg-surface-hover)] hover:border-[var(--theme-border-strong)]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]">
                         {item.icon}
                       </div>
                       <div className="min-w-0 text-left">
@@ -117,12 +118,12 @@ export function MrmHeroShowcaseTriad() {
                       </span>
                     )}
                     {item.badgeStyle === 'enterprise' && (
-                      <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-[var(--theme-text-primary)]/80 bg-white/10 border border-white/15">
+                      <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-[var(--theme-text-primary)]/80 bg-[var(--theme-bg-canvas)] border border-[var(--theme-border)]">
                         {item.badge}
                       </span>
                     )}
                     {item.badgeStyle === 'active' && (
-                      <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-medium text-[var(--theme-text-secondary)] bg-white/5">
+                      <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-medium text-[var(--theme-text-secondary)] bg-[var(--theme-bg-canvas)]/60 border border-[var(--theme-border)]">
                         {item.badge}
                       </span>
                     )}
@@ -136,10 +137,10 @@ export function MrmHeroShowcaseTriad() {
             <span>Multi-tenant cloud</span>
             <span className="text-[var(--theme-accent)] font-semibold">Instant provisioning</span>
           </div>
-        </div>
+        </CorporateReveal>
 
         {/* Card 2: System Velocity & Health Score (Upward Glowing Chart) */}
-        <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/85 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:border-[var(--theme-accent)]/50 hover:scale-[1.02] neon-card-glow">
+        <CorporateReveal delay={0.06} className="mrm-glass-card rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] neon-card-glow">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--theme-text-primary)]">
@@ -151,10 +152,10 @@ export function MrmHeroShowcaseTriad() {
 
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-4xl sm:text-5xl font-black text-[var(--theme-text-primary)] font-mono tracking-tight">
-                  99.4
+                <span className="text-2xl sm:text-3xl font-black text-[var(--theme-text-primary)] font-mono tracking-tight">
+                  Strict Mode
                 </span>
-                <span className="text-xs text-[var(--theme-text-secondary)]">/ 100 sample health score</span>
+                <span className="text-xs text-[var(--theme-text-secondary)]">/ Type-Safe CI</span>
               </div>
 
               <button
@@ -163,7 +164,7 @@ export function MrmHeroShowcaseTriad() {
                 className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all border cursor-pointer ${
                   autoSyncEnabled
                     ? 'border-[var(--theme-accent)] text-[var(--theme-accent)] bg-[var(--theme-accent)]/15 shadow-[0_0_14px_var(--theme-accent-glow)]'
-                    : 'border-white/20 text-white/50 bg-white/5'
+                    : 'border-[var(--theme-border)] text-[var(--theme-text-muted)] bg-[var(--theme-bg-canvas)]'
                 }`}
               >
                 {autoSyncEnabled ? 'Auto-sync on' : 'Auto-sync off'}
@@ -171,7 +172,7 @@ export function MrmHeroShowcaseTriad() {
             </div>
 
             {/* Glowing Trend Chart with Luminous Gradient Fill */}
-            <div className="relative h-28 w-full overflow-hidden rounded-2xl bg-white/[0.02] border border-white/10 p-2">
+            <div className="relative h-28 w-full overflow-hidden rounded-2xl bg-[var(--theme-bg-canvas)]/40 border border-[var(--theme-border)] p-2">
               <svg
                 className="w-full h-full overflow-visible"
                 viewBox="0 0 240 80"
@@ -204,12 +205,12 @@ export function MrmHeroShowcaseTriad() {
 
           <div className="mt-4 pt-3 border-t border-[var(--theme-border)]/50 flex items-center justify-between text-[11px] text-[var(--theme-text-secondary)]">
             <span>Execution velocity</span>
-            <span className="text-[var(--theme-accent)] font-mono font-bold">Sample data</span>
+            <span className="text-[var(--theme-accent)] font-mono font-bold">Automated Checks</span>
           </div>
-        </div>
+        </CorporateReveal>
 
         {/* Card 3: Cloud Deployment Timeline */}
-        <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/85 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:border-[var(--theme-accent)]/50 hover:scale-[1.02] neon-card-glow">
+        <CorporateReveal delay={0.12} className="mrm-glass-card rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] neon-card-glow">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--theme-text-primary)]">
@@ -228,7 +229,7 @@ export function MrmHeroShowcaseTriad() {
             </div>
 
             {/* Gantt Bars Composition */}
-            <div className="relative h-28 w-full rounded-2xl bg-white/[0.02] border border-white/10 p-3 flex flex-col justify-around overflow-hidden">
+            <div className="relative h-28 w-full rounded-2xl bg-[var(--theme-bg-canvas)]/40 border border-[var(--theme-border)] p-3 flex flex-col justify-around overflow-hidden">
               {/* Vertical Neon Tracker Needle */}
               <div
                 className="absolute top-0 bottom-0 left-[58%] w-[1.5px] bg-[var(--theme-accent)] z-20"
@@ -236,7 +237,7 @@ export function MrmHeroShowcaseTriad() {
               />
 
               {/* Track 1: Next.js Edge Pod */}
-              <div className="relative h-4 w-full rounded-md bg-white/5 flex items-center">
+              <div className="relative h-4 w-full rounded-md bg-[var(--theme-border)]/40 flex items-center">
                 <div
                   className="absolute left-[35%] w-[42%] h-3.5 rounded bg-[var(--theme-accent)] flex items-center px-2"
                   style={{ boxShadow: '0 0 12px var(--theme-accent-glow)' }}
@@ -248,9 +249,9 @@ export function MrmHeroShowcaseTriad() {
               </div>
 
               {/* Track 2: NestJS Modular API */}
-              <div className="relative h-4 w-full rounded-md bg-white/5 flex items-center">
-                <div className="absolute left-[8%] w-[35%] h-3.5 rounded bg-white/20 flex items-center px-2">
-                  <span className="text-[8px] font-bold text-white/90 truncate">
+              <div className="relative h-4 w-full rounded-md bg-[var(--theme-border)]/40 flex items-center">
+                <div className="absolute left-[8%] w-[35%] h-3.5 rounded bg-[var(--theme-border-strong)]/40 flex items-center px-2">
+                  <span className="text-[8px] font-bold text-[var(--theme-text-primary)] truncate">
                     NestJS API
                   </span>
                 </div>
@@ -262,7 +263,7 @@ export function MrmHeroShowcaseTriad() {
               </div>
 
               {/* Track 3: PostgreSQL ACID DB */}
-              <div className="relative h-4 w-full rounded-md bg-white/5 flex items-center">
+              <div className="relative h-4 w-full rounded-md bg-[var(--theme-border)]/40 flex items-center">
                 <div
                   className="absolute left-[44%] w-[48%] h-3.5 rounded bg-[var(--theme-accent)] flex items-center px-2"
                   style={{ boxShadow: '0 0 12px var(--theme-accent-glow)' }}
@@ -279,7 +280,7 @@ export function MrmHeroShowcaseTriad() {
             <span>Deploy pipeline</span>
             <span className="text-[var(--theme-accent)] font-semibold">Rolling deploys</span>
           </div>
-        </div>
+        </CorporateReveal>
       </div>
     </div>
   );

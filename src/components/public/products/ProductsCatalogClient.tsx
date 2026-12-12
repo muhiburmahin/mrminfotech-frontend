@@ -2,7 +2,9 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import {
   Search,
   X,
@@ -18,6 +20,7 @@ import {
   Filter,
 } from 'lucide-react';
 import type { ProductRecord, ProductCategory } from '@/types/product.types';
+import { AnimatedTabPill } from '@/components/ui/animations';
 
 interface ProductsCatalogClientProps {
   initialProducts: ProductRecord[];
@@ -132,14 +135,17 @@ export default function ProductsCatalogClient({
                 <button
                   key={cat.value}
                   onClick={() => setSelectedCategory(cat.value)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-[var(--theme-accent)] text-[var(--theme-accent-text)] shadow-[0_0_15px_var(--theme-accent-glow)]'
+                      ? 'text-[var(--theme-accent-text)]'
                       : 'bg-[var(--theme-bg-surface)] text-[var(--theme-text-secondary)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 hover:text-[var(--theme-text-primary)]'
                   }`}
                 >
-                  {cat.label}
-                  {cat.value === 'ALL' && ` (${initialProducts.length})`}
+                  <AnimatedTabPill isActive={isActive} layoutId="productsCategoryPill" className="absolute inset-0 rounded-xl bg-[var(--theme-accent)] shadow-md shadow-[var(--theme-accent-glow)]" />
+                  <span className="relative z-10">
+                    {cat.label}
+                    {cat.value === 'ALL' && ` (${initialProducts.length})`}
+                  </span>
                 </button>
               );
             })}
@@ -212,14 +218,16 @@ export default function ProductsCatalogClient({
               return (
                 <div
                   key={product.slug || product.id || idx}
-                  className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-2xl hover:border-[var(--theme-accent)]/50 transition-all duration-300 group"
+                  className="rounded-3xl mrm-glass-card overflow-hidden flex flex-col justify-between transition-all duration-300 group"
                 >
                   {/* Top Card Visual: Screenshot Carousel */}
                   <div className="relative aspect-[16/10] bg-black/40 overflow-hidden border-b border-[var(--theme-border-glass)]">
                     {currentImage?.url ? (
-                      <img
-                        src={currentImage.url}
+                      <Image
+                        src={optimizeCloudinaryUrl(currentImage.url, 1200)}
                         alt={currentImage.title || `${product.title} interface`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (

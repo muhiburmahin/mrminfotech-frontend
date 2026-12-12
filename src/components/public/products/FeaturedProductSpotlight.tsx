@@ -2,7 +2,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import {
   ArrowRight,
   ExternalLink,
@@ -79,7 +81,7 @@ export default function FeaturedProductSpotlight({ product }: FeaturedProductSpo
         </div>
 
         {/* 2-Column Spotlight Container */}
-        <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="rounded-3xl mrm-glass-card p-6 sm:p-10 lg:p-12 relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Subtle Ambient Background Flare */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--theme-accent)]/10 rounded-full blur-[100px] pointer-events-none" />
 
@@ -199,9 +201,11 @@ export default function FeaturedProductSpotlight({ product }: FeaturedProductSpo
               {/* Main Screenshot Container */}
               <div className="relative rounded-xl overflow-hidden aspect-[16/10] bg-black/40 border border-[var(--theme-border-glass)]">
                 {currentMedia?.url ? (
-                  <img
-                    src={currentMedia.url}
+                  <Image
+                    src={optimizeCloudinaryUrl(currentMedia.url, 1200)}
                     alt={currentMedia.altText || `${product.title} screenshot`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 1200px"
                     className="w-full h-full object-cover object-top transition-all duration-300"
                   />
                 ) : (

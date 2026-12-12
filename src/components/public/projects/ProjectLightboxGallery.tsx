@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import {
   Maximize2,
   X,
@@ -174,11 +176,12 @@ export function ProjectLightboxGallery({
               {/* Screenshot Image Container */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/40">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.url}
+                <Image
+                  src={optimizeCloudinaryUrl(item.url, 1200)}
                   alt={item.alt || item.title || `${projectTitle} Screenshot`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
                 />
 
                 {/* Subtle Hover Action Pill */}
@@ -264,9 +267,11 @@ export function ProjectLightboxGallery({
 
             {/* Lightbox Main Image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={currentScreenshot.url}
+            <Image
+              src={optimizeCloudinaryUrl(currentScreenshot.url, 1600)}
               alt={currentScreenshot.alt || currentScreenshot.title}
+              width={1600}
+              height={900}
               className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl ring-1 ring-white/15"
             />
 

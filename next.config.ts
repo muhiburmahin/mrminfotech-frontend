@@ -82,6 +82,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const apiOrigin = (() => {
+      try {
+        return new URL(process.env.NEXT_PUBLIC_API_URL || '').origin;
+      } catch {
+        return '';
+      }
+    })();
+    const connectSrc = ["'self'", apiOrigin].filter(Boolean).join(' ');
+
     return [
       {
         source: '/(favicon.ico|favicon-32x32.png|logo.png|logo-icon.png|logo.svg)',
@@ -102,6 +111,32 @@ const nextConfig: NextConfig = {
           {
             key: 'X-Robots-Tag',
             value: 'index, follow',
+          },
+        ],
+      },
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline'",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: https://res.cloudinary.com",
+              "font-src 'self' data:",
+              `connect-src ${connectSrc}`,
+              "frame-ancestors 'none'",
+              "base-uri 'self'",
+              "form-action 'self'",
+            ].join('; '),
           },
         ],
       },

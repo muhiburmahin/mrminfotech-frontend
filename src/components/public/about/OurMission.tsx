@@ -87,7 +87,7 @@ export default function OurMission() {
           {missionPillars.map((pillar) => (
             <div
               key={pillar.num}
-              className="p-6 rounded-2xl bg-[var(--theme-bg-surface)]/80 backdrop-blur-xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/70 hover:border-[var(--theme-accent)] hover:shadow-[0_0_25px_var(--theme-accent-subtle)] transition-all group"
+              className="p-6 rounded-2xl mrm-glass-card border-t-2 border-t-[var(--theme-accent)]/70 transition-all group"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-mono font-black text-[var(--theme-accent)]">

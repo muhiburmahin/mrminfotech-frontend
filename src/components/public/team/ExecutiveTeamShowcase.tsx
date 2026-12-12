@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, Mail, Users } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '@/components/public/shared/SocialIcons';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
+import { AnimatedTabPill } from '@/components/ui/animations';
 
 export interface TeamMemberData {
   id?: string;
@@ -131,13 +134,14 @@ export function ExecutiveTeamShowcase({ members, variant = 'home' }: ExecutiveTe
                 <button
                   key={dept.id}
                   onClick={() => setSelectedDept(dept.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all relative cursor-pointer ${
+                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     isActive
-                      ? 'text-[var(--theme-accent-text)] bg-[var(--theme-accent)] shadow-[0_0_16px_var(--theme-accent-glow)]'
+                      ? 'text-[var(--theme-accent-text)]'
                       : 'text-[var(--theme-text-secondary)] bg-[var(--theme-bg-surface)] hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-bg-surface)]/80 border border-[var(--theme-border-glass)]'
                   }`}
                 >
-                  <span>{dept.label}</span>
+                  <AnimatedTabPill isActive={isActive} layoutId="teamDeptFilterPill" className="absolute inset-0 rounded-xl bg-[var(--theme-accent)] shadow-md shadow-[var(--theme-accent-glow)]" />
+                  <span className="relative z-10">{dept.label}</span>
                 </button>
               );
             })}
@@ -178,7 +182,7 @@ export function ExecutiveTeamShowcase({ members, variant = 'home' }: ExecutiveTe
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="group relative rounded-2xl border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/80 bg-[var(--theme-bg-surface)] overflow-hidden shadow-md hover:border-[var(--theme-accent)] hover:shadow-xl hover:shadow-[0_15px_35px_-10px_rgba(0,0,0,0.12),0_0_25px_var(--theme-accent-glow)] transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl border-t-2 border-t-[var(--theme-accent)]/80 mrm-glass-card overflow-hidden transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="pt-6 pb-4 px-5 flex flex-col items-center text-center">
                   {/* Circular Avatar Frame with Expanded Radiant Glow & Precision Border */}
@@ -190,12 +194,12 @@ export function ExecutiveTeamShowcase({ members, variant = 'home' }: ExecutiveTe
 
                     <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden p-1.5 bg-[var(--theme-bg-canvas)] ring-2 ring-[var(--theme-accent)]/80 shadow-lg shadow-[var(--theme-accent-glow)]/20">
                       {photo ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={photo}
+                        <Image
+                          src={optimizeCloudinaryUrl(photo, 320)}
                           alt={memberName}
+                          fill
+                          sizes="144px"
                           className="w-full h-full object-cover object-center rounded-full"
-                          loading="lazy"
                         />
                       ) : (
                         <div className="w-full h-full rounded-full flex flex-col items-center justify-center bg-gradient-to-br from-[var(--theme-accent)]/20 via-[var(--theme-bg-surface)] to-[var(--theme-bg-canvas)] text-[var(--theme-accent)] font-black text-3xl">

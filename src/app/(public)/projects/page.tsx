@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { PublicApiService } from '@/services/public-api.service';
 import ProjectsShowcaseClient, { type ProjectItem } from '@/components/public/projects/ProjectsShowcaseClient';
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/projects',
 });
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function ProjectsPage() {
   const raw = await PublicApiService.getProjects<unknown>('en');
@@ -45,7 +45,9 @@ export default async function ProjectsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <ProjectsShowcaseClient initialProjects={projects} />
+      <Suspense fallback={<div className="h-96 rounded-2xl bg-[var(--theme-bg-surface)] animate-pulse" />}>
+        <ProjectsShowcaseClient initialProjects={projects} />
+      </Suspense>
     </>
   );
 }

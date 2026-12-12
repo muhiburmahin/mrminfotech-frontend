@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import { ShieldCheck, Zap, ArrowRight, CheckCircle2, Terminal, Lock } from 'lucide-react';
 import { CTAButton } from '@/components/ui/design-system/CTAButton';
 
@@ -56,7 +56,7 @@ export function WhyChooseMrmSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Visual Architectural Cockpit */}
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] p-7 sm:p-8 shadow-2xl relative overflow-hidden space-y-6">
+            <div className="rounded-3xl mrm-glass-card p-7 sm:p-8 relative overflow-hidden space-y-6">
               {/* Radial Top Glow */}
               <div
                 aria-hidden="true"
@@ -84,7 +84,7 @@ export function WhyChooseMrmSection() {
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] space-y-1">
-                  <span className="text-[10px] font-mono text-[var(--theme-text-muted)] uppercase">Median API Latency</span>
+                  <span className="text-[10px] font-mono text-[var(--theme-text-muted)] uppercase">Edge Caching</span>
                   <p className="text-2xl sm:text-3xl font-black font-mono text-[var(--theme-accent)]">&lt; 42ms</p>
                   <p className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
                     <Zap className="w-3 h-3" /> Global Edge CDN
@@ -148,13 +148,10 @@ export function WhyChooseMrmSection() {
             {/* Features Accordion/List */}
             <div className="space-y-4">
               {WHY_CHOOSE_FEATURES.map((item, idx) => (
-                <motion.div
+                <CorporateReveal
                   key={item.serial}
-                  initial={{ opacity: 0, x: 16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.35, delay: idx * 0.07 }}
-                  className="p-5 rounded-2xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/60 transition-all duration-300 group"
+                  delay={Math.min(idx * 0.06, 0.18)}
+                  className="p-5 rounded-2xl mrm-glass-card transition-all duration-300 group"
                 >
                   <div className="flex items-start gap-4">
                     <span className="font-mono text-xs font-bold text-[var(--theme-accent)] bg-[var(--theme-accent)]/10 px-2 py-1 rounded-md shrink-0">
@@ -174,7 +171,7 @@ export function WhyChooseMrmSection() {
                       </p>
                     </div>
                   </div>
-                </motion.div>
+                </CorporateReveal>
               ))}
             </div>
           </div>

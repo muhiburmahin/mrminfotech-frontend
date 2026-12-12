@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Cpu, Smartphone, Layers, Cloud, Sparkles, ArrowRight, ArrowUpRight, CheckCircle2, Lock, Zap, Activity, Terminal, ShieldCheck, Check, Globe2 } from 'lucide-react';
 import { CTAButton } from '@/components/ui/design-system/CTAButton';
 
@@ -55,7 +54,7 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-[var(--theme-text-secondary)]">Edge Latency:</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <Zap className="w-3 h-3" /> 14ms (Singapore Edge)
+                  <Zap className="w-3 h-3" /> Global Edge CDN
                 </span>
               </div>
               <div className="w-full bg-[var(--theme-border-glass)] h-1.5 rounded-full overflow-hidden">
@@ -89,16 +88,16 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
               <div className="text-[11px] space-y-1 text-[var(--theme-text-secondary)]">
                 <div className="flex items-center justify-between">
                   <span className="text-blue-400">POST /api/v1/dispatch</span>
-                  <span className="text-[10px] text-[var(--theme-text-muted)]">12ms</span>
+                  <span className="text-[10px] text-[var(--theme-text-muted)]">Validated</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-emerald-400">GET /api/v1/telemetry</span>
-                  <span className="text-[10px] text-[var(--theme-text-muted)]">8ms</span>
+                  <span className="text-[10px] text-[var(--theme-text-muted)]">Cached</span>
                 </div>
               </div>
               <div className="pt-1 flex items-center gap-1.5 text-[10px] text-[var(--theme-text-muted)] border-t border-[var(--theme-border-glass)]">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Pool: 32 Connections Active</span>
+                <span>Pooled ACID Transactions</span>
               </div>
             </div>
           ),
@@ -159,7 +158,7 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
               <div className="grid grid-cols-2 gap-2 text-[10px]">
                 <div className="p-1.5 rounded bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)]">
                   <span className="text-[var(--theme-text-muted)] block">Branches</span>
-                  <span className="font-bold text-[var(--theme-text-primary)]">12 Online</span>
+                  <span className="font-bold text-[var(--theme-text-primary)]">Multi-Branch</span>
                 </div>
                 <div className="p-1.5 rounded bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)]">
                   <span className="text-[var(--theme-text-muted)] block">Daily Sync</span>
@@ -187,7 +186,7 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
             <div className="rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-canvas)]/80 p-3.5 space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between pb-1.5 border-b border-[var(--theme-border-glass)] text-[10px] text-[var(--theme-text-muted)]">
                 <span>Pipeline Stage</span>
-                <span className="text-emerald-400 font-bold">Passed (42s)</span>
+                <span className="text-emerald-400 font-bold">Automated</span>
               </div>
               <div className="flex items-center justify-between gap-1 text-[10px]">
                 <span className="px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/25">Build</span>
@@ -222,7 +221,7 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
             <div className="rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-canvas)]/80 p-3.5 space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between pb-1.5 border-b border-[var(--theme-border-glass)] text-[10px] text-[var(--theme-text-muted)]">
                 <span>Inference Stream</span>
-                <span className="text-emerald-400 font-bold">0.18s Latency</span>
+                <span className="text-emerald-400 font-bold">Streaming</span>
               </div>
               <div className="text-[11px] text-[var(--theme-text-secondary)] bg-[var(--theme-bg-surface)] p-2 rounded-lg border border-[var(--theme-border-glass)] flex items-center justify-between">
                 <span className="truncate">Embedding Vector: 1,536 Dim</span>
@@ -256,10 +255,9 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
           const Icon = meta.icon;
 
           return (
-            <motion.div
+            <div
               key={service.slug}
-              whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="group relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/80 bg-[var(--theme-bg-surface)] shadow-[0_15px_35px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_45px_-12px_rgba(0,0,0,0.65)] hover:border-[var(--theme-accent)] hover:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.15),0_0_35px_var(--theme-accent-glow)] transition-all duration-300 overflow-hidden"
+              className="group relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-t-2 border-t-[var(--theme-accent)]/80 mrm-glass-card transition-all duration-300 overflow-hidden hover:-translate-y-1.5"
             >
               {/* Subtle Ambient Radial Glow on Hover */}
               <div
@@ -338,13 +336,13 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
                 </Link>
                 <ArrowUpRight className="w-4 h-4 text-[var(--theme-text-muted)] group-hover:text-[var(--theme-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
 
       {/* Prominent High-Visibility Services CTA Banner */}
-      <div className="p-8 sm:p-10 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="p-8 sm:p-10 rounded-3xl mrm-glass-card flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-1.5 text-center md:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] text-xs font-extrabold uppercase tracking-widest border border-[var(--theme-accent)]/20">
             <span>LOOKING FOR BESPOKE ENGINEERING?</span>
@@ -358,7 +356,7 @@ export function ModernServicesSection({ services }: ModernServicesSectionProps) 
         </div>
         <div className="shrink-0">
           <CTAButton href="/services" size="lg" className="shadow-[0_0_24px_var(--theme-accent-glow)]">
-            View All Services (12+ Solutions) <ArrowRight className="w-4 h-4 ml-1 inline-block" />
+            Explore All Services <ArrowRight className="w-4 h-4 ml-1 inline-block" />
           </CTAButton>
         </div>
       </div>

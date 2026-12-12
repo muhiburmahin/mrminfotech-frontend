@@ -15,6 +15,7 @@ import {
   Cpu,
   CheckCircle2,
 } from 'lucide-react';
+import { CorporateReveal } from '@/components/ui/animations';
 
 export default function WhatWeDo() {
   const proprietaryProducts = [
@@ -57,14 +58,14 @@ export default function WhatWeDo() {
     <section className="py-20 lg:py-28 bg-[var(--theme-bg-surface)]/40 text-[var(--theme-text-primary)] border-t border-[var(--theme-border-glass)] transition-colors duration-200 relative overflow-hidden">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 space-y-4">
+        <CorporateReveal direction="up" delay={0.05} className="max-w-3xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
             WHAT WE DO
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             Two Areas of Expertise. <br />
-            <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+            <span className="corporate-gradient-text">
               One Technology Vision.
             </span>
           </h2>
@@ -72,7 +73,7 @@ export default function WhatWeDo() {
             We bridge the gap between in-house proprietary software incubation and bespoke enterprise
             engineering—delivering technology solutions engineered for real-world impact.
           </p>
-        </div>
+        </CorporateReveal>
 
         {/* Dual Asymmetric Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -80,7 +81,7 @@ export default function WhatWeDo() {
               COLUMN A — OUR OWN PROPRIETARY SAAS PRODUCTS (lg:col-span-6)
               Deep surface treatment, glowing edge highlight, product interface cards
               ================================================================= */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)] shadow-2xl flex flex-col justify-between relative overflow-hidden group">
+          <CorporateReveal direction="up" delay={0.08} className="lg:col-span-6 p-7 sm:p-10 rounded-3xl mrm-glass-card border-t-2 border-t-[var(--theme-accent)] flex flex-col justify-between relative overflow-hidden group">
             {/* Ambient Corner Accent Glow */}
             <div
               aria-hidden="true"
@@ -156,13 +157,13 @@ export default function WhatWeDo() {
                 <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </div>
+          </CorporateReveal>
 
           {/* =================================================================
               COLUMN B — CLIENT DIGITAL SOLUTIONS (lg:col-span-6)
               Architectural glass card, rich capability badges, full-stack spectrum
               ================================================================= */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/60 shadow-2xl flex flex-col justify-between relative overflow-hidden group">
+          <CorporateReveal direction="up" delay={0.14} className="lg:col-span-6 p-7 sm:p-10 rounded-3xl mrm-glass-card border-t-2 border-t-[var(--theme-accent)]/60 flex flex-col justify-between relative overflow-hidden group">
             {/* Ambient Secondary Glow */}
             <div
               aria-hidden="true"
@@ -235,7 +236,7 @@ export default function WhatWeDo() {
                 <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </div>
+          </CorporateReveal>
         </div>
       </div>
     </section>

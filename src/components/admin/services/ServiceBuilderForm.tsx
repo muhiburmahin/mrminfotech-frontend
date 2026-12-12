@@ -63,7 +63,7 @@ export function ServiceBuilderForm({
     initialData?.coverImage || initialData?.heroImage || ''
   );
   const [primaryColor, setPrimaryColor] = useState<string>(
-    initialData?.primaryColor || '#2563EB'
+    initialData?.brandColor || initialData?.primaryColor || '#2563EB'
   );
 
   // Tab 2: Offerings
@@ -91,12 +91,12 @@ export function ServiceBuilderForm({
 
   // Tab 6: Media Gallery
   const [mediaItems, setMediaItems] = useState<ServiceMediaItem[]>(
-    initialData?.mediaItems || []
+    initialData?.mediaGallery || initialData?.mediaItems || []
   );
 
   // Tab 7: FAQs
   const [faqs, setFaqs] = useState<ServiceFaqItem[]>(
-    initialData?.faqs || []
+    initialData?.serviceFaqs || initialData?.faqs || []
   );
 
   // Tab 8: Visibility, Priorities & SEO
@@ -188,15 +188,28 @@ export function ServiceBuilderForm({
   };
 
   const sanitizeForApi = (snapshot: Partial<ServiceRecord>) => {
-    const rest = omitKeys(snapshot, ['id', 'categoryName', 'category', 'createdAt', 'updatedAt']);
+    const rest = omitKeys(snapshot, [
+      'id',
+      'categoryName',
+      'category',
+      'createdAt',
+      'updatedAt',
+      'displayOrder',
+      'primaryColor',
+      'mediaItems',
+      'faqs',
+      'heroImage',
+      'seo',
+    ]);
 
     return {
       ...rest,
+      brandColor: primaryColor,
       offerings: sanitizeSubList(snapshot.offerings),
       benefits: sanitizeSubList(snapshot.benefits),
       processSteps: sanitizeSubList(snapshot.processSteps),
-      mediaItems: sanitizeSubList(snapshot.mediaItems),
-      faqs: sanitizeSubList(snapshot.faqs),
+      mediaGallery: sanitizeSubList(mediaItems),
+      serviceFaqs: sanitizeSubList(faqs),
     };
   };
 
@@ -279,7 +292,7 @@ export function ServiceBuilderForm({
           status,
           icon,
           coverImage,
-          primaryColor,
+          brandColor: primaryColor,
           categoryId: categoryId || undefined,
         };
       } else if (section === 'offerings') {
@@ -291,9 +304,9 @@ export function ServiceBuilderForm({
       } else if (section === 'technologies') {
         sectionPayload = { technologies };
       } else if (section === 'media') {
-        sectionPayload = { mediaItems: sanitizeSubList(mediaItems) };
+        sectionPayload = { mediaGallery: sanitizeSubList(mediaItems) };
       } else if (section === 'faqs') {
-        sectionPayload = { faqs: sanitizeSubList(faqs) };
+        sectionPayload = { serviceFaqs: sanitizeSubList(faqs) };
       } else if (section === 'visibility') {
         sectionPayload = {
           status,
@@ -1516,7 +1529,10 @@ export function ServiceBuilderForm({
               <button
                 type="button"
                 disabled={isSavingSection}
-                onClick={() => handleSaveSection('seo')}
+                onClick={async () => {
+                  await handleSaveSection('visibility');
+                  await handleSaveSection('seo');
+                }}
                 className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center gap-2"
               >
                 <Save className="w-3.5 h-3.5 text-blue-400" />

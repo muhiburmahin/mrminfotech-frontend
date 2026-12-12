@@ -2,8 +2,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight, GraduationCap, HeartPulse, Building2, CheckCircle2, ShieldCheck, Maximize2, Lock } from 'lucide-react';
 import { CTAButton } from '@/components/ui/design-system/CTAButton';
 
@@ -46,6 +48,7 @@ function ProductCardImageCarousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   // Auto-rotate every 2.8 seconds unless hovered
   useEffect(() => {
@@ -120,24 +123,38 @@ function ProductCardImageCarousel({
 
         {/* Screenshot Viewport with Smooth Animated Crossfade */}
         <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-black/40">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeImage.url}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="absolute inset-0"
-            >
-              <img
-                src={activeImage.url}
+          {shouldReduceMotion ? (
+            <div className="absolute inset-0">
+              <Image
+                src={optimizeCloudinaryUrl(activeImage.url, 1200)}
                 alt={activeImage.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 1200px"
                 className="w-full h-full object-cover object-top"
-                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeImage.url}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.45, ease: 'easeInOut' }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={optimizeCloudinaryUrl(activeImage.url, 1200)}
+                  alt={activeImage.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1200px"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
+              </motion.div>
+            </AnimatePresence>
+          )}
 
           {/* Screenshot Overlay Caption */}
           <div className="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between pointer-events-none">
@@ -229,9 +246,11 @@ function ProductCardImageCarousel({
                 Close ✕
               </button>
             </div>
-            <img
-              src={activeImage.url}
+            <Image
+              src={optimizeCloudinaryUrl(activeImage.url, 1600)}
               alt={activeImage.title}
+              width={1600}
+              height={900}
               className="w-full max-h-[75vh] object-contain bg-black"
             />
           </div>
@@ -306,7 +325,7 @@ export default function StackedProductShowcase({ products }: StackedProductShowc
           return (
             <div
               key={product.slug}
-              className="sticky rounded-3xl p-6 sm:p-9 lg:p-11 border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)]/80 bg-[var(--theme-bg-surface)] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] transition-all duration-300"
+              className="sticky rounded-3xl p-6 sm:p-9 lg:p-11 border-t-2 border-t-[var(--theme-accent)]/80 mrm-glass-strong transition-all duration-300"
               style={{
                 top: `calc(84px + ${index * 26}px)`,
                 zIndex: 10 + index,

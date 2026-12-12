@@ -39,7 +39,7 @@ export function TestimonialsSectionSettings() {
       try {
         await fetch('/api/revalidate', { method: 'POST' });
       } catch {
-        /* public cache expires on its own within 60s */
+        /* non-fatal: public cache expires on its own within 24h (revalidate 86400) — or purge now from AdminHeader */
       }
       setMessage({ type: 'ok', text: 'Homepage testimonials section saved.' });
     } catch (err: unknown) {

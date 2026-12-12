@@ -12,6 +12,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/start-project",
 });
 
+export const revalidate = 3600;
+
 export default async function StartProjectPage() {
   const services = await PublicApiService.getServices('en');
 

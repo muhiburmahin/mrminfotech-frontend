@@ -19,7 +19,7 @@ import type { TestimonialItem } from '@/lib/api/types';
 import { getHomepageConfig } from '@/lib/api/public';
 import { AmbientSection } from '@/components/ui/AmbientSection';
 import { CTAButton } from '@/components/ui/design-system/CTAButton';
-import { ScrollReveal, CountUp, TiltCard, InfiniteMarquee } from '@/components/ui/animations';
+import { ScrollReveal, CountUp, InfiniteMarquee } from '@/components/ui/animations';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   title: { absolute: 'MRM InfoTech | Custom Software & Web Development Company' },
 };
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
@@ -170,28 +170,49 @@ interface PublishedFaq {
   category?: string | null;
 }
 
-async function fetchBackendList<T = unknown>(endpoint: string): Promise<T[]> {
+interface HomepageResponse {
+  products: PublishedProductRaw[];
+  services: PublishedServiceRaw[];
+  projects: PublishedProject[];
+  team: PublishedTeamMember[];
+  blog: PublishedBlogPost[];
+  faqs: PublishedFaq[];
+  testimonials: TestimonialItem[];
+}
+
+async function fetchHomepage(): Promise<HomepageResponse> {
+  const empty: HomepageResponse = {
+    products: [],
+    services: [],
+    projects: [],
+    team: [],
+    blog: [],
+    faqs: [],
+    testimonials: [],
+  };
   try {
-    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const res = await fetch(`${API_BASE_URL}/homepage?locale=en`, {
       headers: { Accept: 'application/json' },
-      next: { revalidate: 60, tags: ['homepage', endpoint.split('?')[0].replace('/', '')] },
+      next: { revalidate: 86400, tags: ['homepage'] },
       signal: AbortSignal.timeout(6000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) return empty;
     const json = await res.json();
-    const unwrapped =
+    const data =
       json && typeof json === 'object' && 'success' in json && 'data' in json
-        ? json.data
-        : json;
-    if (Array.isArray(unwrapped)) return unwrapped as T[];
-    if (unwrapped && typeof unwrapped === 'object') {
-      const obj = unwrapped as Record<string, unknown>;
-      if (Array.isArray(obj.items)) return obj.items as T[];
-      if (Array.isArray(obj.data)) return obj.data as T[];
-    }
-    return [];
+        ? (json.data as Partial<HomepageResponse>)
+        : (json as Partial<HomepageResponse>);
+    return {
+      products: Array.isArray(data.products) ? data.products : [],
+      services: Array.isArray(data.services) ? data.services : [],
+      projects: Array.isArray(data.projects) ? data.projects : [],
+      team: Array.isArray(data.team) ? data.team : [],
+      blog: Array.isArray(data.blog) ? data.blog : [],
+      faqs: Array.isArray(data.faqs) ? data.faqs : [],
+      testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
+    };
   } catch {
-    return [];
+    return empty;
   }
 }
 
@@ -378,24 +399,17 @@ const ENTERPRISE_MARQUEE_ITEMS: EnterpriseMarqueeItem[] = [
 
 export default async function HomePage() {
   const [
-    apiProducts,
-    apiServices,
-    apiProjects,
-    apiTeam,
-    apiBlogPosts,
-    apiFaqs,
-    apiTestimonials,
+    {
+      products: apiProducts,
+      services: apiServices,
+      projects: apiProjects,
+      team: apiTeam,
+      blog: apiBlogPosts,
+      faqs: apiFaqs,
+      testimonials: apiTestimonials,
+    },
     homepageConfig,
-  ] = await Promise.all([
-    fetchBackendList<PublishedProductRaw>('/products?placement=homepage'),
-    fetchBackendList<PublishedServiceRaw>('/services?placement=homepage'),
-    fetchBackendList<PublishedProject>('/projects?locale=en'),
-    fetchBackendList<PublishedTeamMember>('/team?locale=en'),
-    fetchBackendList<PublishedBlogPost>('/blog?locale=en'),
-    fetchBackendList<PublishedFaq>('/faqs'),
-    fetchBackendList<TestimonialItem>('/testimonials?locale=en'),
-    getHomepageConfig(),
-  ]);
+  ] = await Promise.all([fetchHomepage(), getHomepageConfig()]);
 
   const sortedApiProducts = [...apiProducts].sort(
     (a, b) =>
@@ -566,18 +580,6 @@ export default async function HomePage() {
           - Fully dynamic theme tokens: --theme-bg-canvas, --theme-accent, etc.
           ===================================================================== */}
       <AmbientSection id="hero" variant="hero-rays" className="pt-12 pb-20 lg:pt-16 lg:pb-28">
-        {/* Volumetric Aurora Beam (Intense vertical glow from bottom up) */}
-        <div
-          aria-hidden="true"
-          className="hero-aurora-beam pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] h-[580px] rounded-full z-0 opacity-95"
-        />
-
-        {/* Cyber Light Rays Texture (Vertical light rays shooting upward) */}
-        <div
-          aria-hidden="true"
-          className="hero-light-rays pointer-events-none absolute inset-0 z-0 opacity-85"
-        />
-
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Top 2-Column Hero: Left Editorial Copy & Right Ecosystem Glass Card */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -590,7 +592,7 @@ export default async function HomePage() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-[var(--theme-text-primary)]">
                 We Turn Ideas Into <br className="hidden sm:inline" />
-                <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                <span className="corporate-gradient-text">
                   Technology{' '}
                 </span>
                 That Moves Businesses Forward.
@@ -613,7 +615,7 @@ export default async function HomePage() {
 
                 <Link
                   href="#products"
-                  className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm sm:text-base font-bold text-[var(--theme-text-primary)] border border-white/20 bg-white/[0.04] backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all duration-200"
+                  className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm sm:text-base font-bold text-[var(--theme-text-primary)] border border-[var(--theme-border)] bg-[var(--theme-bg-surface)] hover:bg-[var(--theme-bg-surface-hover)] hover:border-[var(--theme-border-strong)] transition-all duration-200"
                 >
                   Explore Our Products
                 </Link>
@@ -630,81 +632,79 @@ export default async function HomePage() {
 
             {/* Right Column: Original MRM Ecosystem Floating Card (Refined with Clear Frosted Glass) */}
             <div className="lg:col-span-5 relative">
-              <TiltCard maxTilt={5} glareEffect={true}>
-                <div className="clear-glass rounded-3xl p-6 sm:p-7 relative z-10 animate-mrm-float shadow-2xl">
-                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                    <div>
-                      <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--theme-accent)]">
-                        MRM InfoTech Ecosystem
-                      </span>
-                      <h2 className="text-lg font-extrabold text-[var(--theme-text-primary)] mt-0.5">
-                        Products &amp; Custom Engineering
-                      </h2>
-                    </div>
-                    <div className="w-10 h-10 rounded-xl bg-[var(--theme-accent)] text-[var(--theme-accent-text)] flex items-center justify-center font-black text-lg shadow-md shadow-[var(--theme-accent-glow)]">
-                      M
-                    </div>
-                  </div>
-
-                  <div className="space-y-3.5">
-                    <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
-                      <div className="p-2.5 rounded-xl bg-white/10 text-[var(--theme-text-primary)] shrink-0">
-                        <Layers className="w-5 h-5 text-[var(--theme-accent)]" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Education Platforms</h3>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
-                            EduManage BD
-                          </span>
-                        </div>
-                        <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
-                          Academic operations &amp; Multi-Institution Website Platform.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
-                      <div className="p-2.5 rounded-xl bg-white/10 text-[var(--theme-text-primary)] shrink-0">
-                        <Cpu className="w-5 h-5 text-[var(--theme-accent)]" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Healthcare Systems</h3>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
-                            MediSheba BD
-                          </span>
-                        </div>
-                        <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
-                          Diagnostic centre &amp; healthcare service management software.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
-                      <div className="p-2.5 rounded-xl bg-white/10 text-[var(--theme-text-primary)] shrink-0">
-                        <Code2 className="w-5 h-5 text-[var(--theme-accent)]" />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Client Digital Solutions</h3>
-                        <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
-                          Custom software, web applications, SaaS &amp; digital marketing.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[var(--theme-text-secondary)]">
-                    <span>Architecture &amp; Security</span>
-                    <span className="text-[var(--theme-accent)] font-bold font-mono">
-                      PostgreSQL • NestJS • Next.js
+              <div className="clear-glass rounded-3xl p-6 sm:p-7 relative z-10 shadow-2xl">
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--theme-border)]/40">
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--theme-accent)]">
+                      MRM InfoTech Ecosystem
                     </span>
+                    <h2 className="text-lg font-extrabold text-[var(--theme-text-primary)] mt-0.5">
+                      Products &amp; Custom Engineering
+                    </h2>
+                  </div>
+                  <div className="w-10 h-10 rounded-xl bg-[var(--theme-accent)] text-[var(--theme-accent-text)] flex items-center justify-center font-black text-lg shadow-md shadow-[var(--theme-accent-glow)]">
+                    M
                   </div>
                 </div>
-              </TiltCard>
+
+                <div className="space-y-3.5">
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Layers className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Education Platforms</h3>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
+                          EduManage BD
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Academic operations &amp; Multi-Institution Website Platform.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Cpu className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Healthcare Systems</h3>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
+                          MediSheba BD
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Diagnostic centre &amp; healthcare service management software.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Code2 className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Client Digital Solutions</h3>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Custom software, web applications, SaaS &amp; digital marketing.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[var(--theme-border)]/40 flex items-center justify-between text-xs font-semibold text-[var(--theme-text-secondary)]">
+                  <span>Architecture &amp; Security</span>
+                  <span className="text-[var(--theme-accent)] font-bold font-mono">
+                    PostgreSQL • NestJS • Next.js
+                  </span>
+                </div>
+              </div>
 
               {/* Floating Secondary Clear Glass Badge */}
-              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 z-20 clear-glass-pill rounded-2xl px-4 py-3 flex items-center gap-3 animate-mrm-float-delayed shadow-xl">
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 z-20 clear-glass-pill rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl">
                 <div className="w-8 h-8 rounded-xl bg-[var(--theme-accent)]/20 text-[var(--theme-accent)] flex items-center justify-center">
                   <Sparkles className="w-4 h-4" />
                 </div>

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { AnalyticsLoader } from '@/components/AnalyticsLoader';
+import { ConsentBanner } from '@/components/ConsentBanner';
 import { DesignSystemProvider } from '@/components/providers/DesignSystemProvider';
 import { DEFAULT_THEME_ID, isValidThemeId, ThemeId } from '@/lib/theme/themes';
 
@@ -107,7 +109,8 @@ async function getActiveTheme(): Promise<ThemeId> {
       process.env.NEXT_PUBLIC_API_URL ||
       'http://localhost:5000/api/v1';
     const res = await fetch(`${apiUrl}/site-settings`, {
-      next: { revalidate: 30 },
+      next: { revalidate: 3600, tags: ['site-settings'] },
+      signal: AbortSignal.timeout(4000),
     });
     if (res.ok) {
       const json = await res.json();
@@ -149,6 +152,14 @@ export default async function RootLayout({
         suppressHydrationWarning
         className="min-h-screen flex flex-col bg-[var(--theme-bg-canvas)] text-[var(--theme-text-primary)] font-sans antialiased selection:bg-[var(--theme-accent)] selection:text-[var(--theme-accent-text)] transition-colors duration-150"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--theme-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <AnalyticsLoader />
+        <ConsentBanner />
         <ThemeProvider initialThemeId={initialTheme}>
           <DesignSystemProvider>
             <LanguageProvider>

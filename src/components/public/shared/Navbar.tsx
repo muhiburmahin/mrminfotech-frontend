@@ -24,7 +24,6 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
-import { PublicApiService } from '@/services/public-api.service';
 
 
 const ABOUT_MENU_ITEMS = [
@@ -130,12 +129,12 @@ const PRODUCTS_DATA: NavProductItem[] = [
 ];
 
 const SERVICES_DATA: NavServiceItem[] = [
-  { name: 'Web Application Development', desc: 'Modern, reactive web systems', href: '/services/web-development', icon: Code2 },
+  { name: 'Web Application Development', desc: 'Modern, reactive web systems', href: '/services/web-application-development', icon: Code2 },
   { name: 'Custom Software Development', desc: 'Bespoke enterprise engineering', href: '/services/custom-software-development', icon: Cpu },
-  { name: 'SaaS & Cloud Platforms', desc: 'Multi-tenant scalable architectures', href: '/services/saas-development', icon: Layers },
-  { name: 'Mobile App Development', desc: 'High-performance iOS & Android', href: '/services/mobile-apps', icon: Smartphone },
+  { name: 'Cloud & DevOps Infrastructure', desc: 'Multi-tenant scalable architectures', href: '/services/cloud-devops-infrastructure', icon: Layers },
+  { name: 'Mobile App Development', desc: 'High-performance iOS & Android', href: '/services/mobile-app-development', icon: Smartphone },
   { name: 'UI/UX & Product Design', desc: 'User-centric wireframes & interfaces', href: '/services/ui-ux-design', icon: Layout },
-  { name: 'Cybersecurity & Compliance', desc: 'Data protection & security audits', href: '/services/cybersecurity', icon: ShieldCheck },
+  { name: 'Cybersecurity & Compliance', desc: 'Data protection & security audits', href: '/services/cybersecurity-compliance', icon: ShieldCheck },
 ];
 
 const PROJECTS_DATA = [
@@ -145,7 +144,12 @@ const PROJECTS_DATA = [
   { name: 'Enterprise Systems', desc: 'Mission-critical software systems', href: '/projects?category=software', icon: Cpu },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  initialProducts?: NavProductItem[] | null;
+  initialServices?: RawNavService[] | null;
+}
+
+export function Navbar({ initialProducts, initialServices }: NavbarProps = {}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -178,41 +182,36 @@ export function Navbar() {
     return Layers;
   };
 
-  // Dynamic Navigation Products from CMS
-  const [dynamicProducts, setDynamicProducts] = useState<NavProductItem[]>(PRODUCTS_DATA);
+  // Dynamic Navigation Products from CMS or fallback
+  const dynamicProducts: NavProductItem[] =
+    Array.isArray(initialProducts) && initialProducts.length > 0 ? initialProducts : PRODUCTS_DATA;
 
-  // Dynamic Navigation Services from CMS
-  const [dynamicServices, setDynamicServices] = useState<NavServiceItem[]>(SERVICES_DATA);
+  // Dynamic Navigation Services from CMS or fallback
+  const dynamicServices: NavServiceItem[] =
+    Array.isArray(initialServices) && initialServices.length > 0
+      ? initialServices.map((s) => ({
+          name: s.title || s.name || s.slug,
+          desc: s.tagline || s.shortDescription || 'Enterprise digital engineering',
+          href: `/services/${s.slug}`,
+          icon: getServiceNavIcon(s.icon, s.slug),
+        }))
+      : SERVICES_DATA;
 
+  // Scroll lock when mobile menu is open
   useEffect(() => {
-    let active = true;
-    PublicApiService.getProducts<NavProductItem[]>({ placement: 'nav' })
-      .then((items) => {
-        if (active && Array.isArray(items) && items.length > 0) {
-          setDynamicProducts(items);
-        }
-      })
-      .catch(() => { });
-
-    PublicApiService.getServices<RawNavService[]>({ placement: 'nav' })
-      .then((items) => {
-        if (active && Array.isArray(items) && items.length > 0) {
-          setDynamicServices(
-            items.map((s) => ({
-              name: s.title || s.name || s.slug,
-              desc: s.tagline || s.shortDescription || 'Enterprise digital engineering',
-              href: `/services/${s.slug}`,
-              icon: getServiceNavIcon(s.icon, s.slug),
-            }))
-          );
-        }
-      })
-      .catch(() => { });
-
+    if (typeof document !== 'undefined') {
+      if (mobileOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
     return () => {
-      active = false;
+      if (typeof document !== 'undefined') {
+        document.body.style.overflow = '';
+      }
     };
-  }, []);
+  }, [mobileOpen]);
 
   // Scroll detection
   useEffect(() => {
@@ -288,11 +287,7 @@ export function Navbar() {
       )}
       <header
         ref={navRef}
-        className={`sticky top-0 z-[90] w-full transition-all duration-300 ease-in-out ${
-          isScrolled
-            ? 'bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl border-b border-[var(--theme-border-glass)] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)]'
-            : 'bg-[var(--theme-bg-surface)]/80 backdrop-blur-xl border-b border-[var(--theme-border-glass)]/60'
-        }`}
+        className={`sticky top-0 z-[90] w-full transition-all duration-300 ease-in-out mrm-glass-nav`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
@@ -351,7 +346,7 @@ export function Navbar() {
                     onMouseEnter={() => handleMouseEnter('about')}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="w-[380px] rounded-2xl bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl shadow-2xl p-4 border border-[var(--theme-border-glass)] shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                    <div className="w-[380px] rounded-2xl mrm-glass-strong p-4">
                       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--theme-border-glass)] px-2">
                         <div>
                           <h4 className="text-[11px] font-bold uppercase tracking-wider text-[var(--theme-accent)]">
@@ -445,7 +440,7 @@ export function Navbar() {
                     onMouseEnter={() => handleMouseEnter('products')}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="w-[720px] rounded-2xl bg-[var(--theme-bg-surface)]/98 backdrop-blur-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] p-5 border border-[var(--theme-border-glass)] ring-1 ring-white/10">
+                    <div className="w-[720px] rounded-2xl mrm-glass-strong p-5 ring-1 ring-white/10">
                       <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--theme-border-glass)]">
                         <div>
                           <h4 className="text-[11px] font-bold uppercase tracking-wider text-[var(--theme-accent)]">
@@ -555,7 +550,7 @@ export function Navbar() {
                     onMouseEnter={() => handleMouseEnter('services')}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="w-[520px] rounded-2xl bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl shadow-2xl p-4 border border-[var(--theme-border-glass)] shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                    <div className="w-[520px] rounded-2xl mrm-glass-strong p-4">
                       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--theme-border-glass)]">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--theme-accent)]">
                           Client Engineering Services
@@ -630,7 +625,7 @@ export function Navbar() {
                     onMouseEnter={() => handleMouseEnter('projects')}
                     onMouseLeave={handleMouseLeave}
                   >
-                    <div className="w-[300px] rounded-2xl bg-[var(--theme-bg-surface)]/95 backdrop-blur-2xl shadow-2xl p-3 border border-[var(--theme-border-glass)] shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                    <div className="w-[300px] rounded-2xl mrm-glass-strong p-3">
                       <div className="pb-2 mb-2 border-b border-[var(--theme-border-glass)] px-2">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--theme-accent)]">
                           Portfolio &amp; Proof

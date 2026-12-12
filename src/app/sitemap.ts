@@ -56,15 +56,16 @@ async function dynamicPaths(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mrminfotech.com').replace(/\/$/, '');
 
-  const [projects, services, products, posts] = await Promise.all([
+  const [projects, services, products, posts, careers] = await Promise.all([
     dynamicPaths(() => PublicApiService.getProjects('en'), '/projects', 0.8),
     dynamicPaths(() => PublicApiService.getServices({ placement: 'catalog' }), '/services', 0.85),
     dynamicPaths(() => PublicApiService.getProducts(), '/products', 0.85),
     dynamicPaths(() => PublicApiService.getBlogPosts('en'), '/blog', 0.7),
+    dynamicPaths(() => PublicApiService.getCareers('en'), '/careers', 0.7),
   ]);
 
   const now = new Date();
-  const entries: Entry[] = [...STATIC_ROUTES, ...services, ...products, ...projects, ...posts];
+  const entries: Entry[] = [...STATIC_ROUTES, ...services, ...products, ...projects, ...posts, ...careers];
   return entries.map((r) => ({
     url: `${baseUrl}${r.path}`,
     lastModified: r.lastModified && !Number.isNaN(r.lastModified.getTime()) ? r.lastModified : now,

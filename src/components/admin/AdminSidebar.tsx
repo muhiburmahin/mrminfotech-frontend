@@ -116,7 +116,7 @@ export function AdminSidebar({ onCloseMobile }: { onCloseMobile?: () => void }) 
           label: 'Settings & Brand',
           href: '/admin/dashboard/settings',
           icon: Sliders,
-          permission: 'setting:read',
+          permission: 'settings:write',
         },
       ],
     },

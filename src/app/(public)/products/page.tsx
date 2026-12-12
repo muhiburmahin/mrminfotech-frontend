@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/products",
 });
 
-export const revalidate = 60; // ISR revalidation every 60 seconds
+export const revalidate = 3600;
 
 export default async function ProductsPage() {
   const [rawProducts, rawCategories, rawCaseStudies] = await Promise.all([

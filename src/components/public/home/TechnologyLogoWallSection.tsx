@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { CorporateReveal } from '@/components/ui/animations';
 import { Cpu, Layers, Database, Cloud, Terminal } from 'lucide-react';
 
 interface TechCategory {
@@ -92,13 +92,10 @@ export function TechnologyLogoWallSection() {
           {TECH_CATEGORIES.map((category, idx) => {
             const Icon = category.icon;
             return (
-              <motion.div
+              <CorporateReveal
                 key={category.name}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="p-5 rounded-2xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[var(--theme-accent)]/40 transition-colors"
+                delay={Math.min(idx * 0.05, 0.15)}
+                className="p-5 rounded-2xl mrm-glass-card flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors"
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-3 md:w-64 shrink-0">
@@ -117,7 +114,7 @@ export function TechnologyLogoWallSection() {
                   {category.stacks.map((tech) => (
                     <div
                       key={tech.name}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--theme-bg-canvas)] border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/50 hover:bg-[var(--theme-bg-surface)] transition-all flex items-center gap-2 group cursor-default"
+                      className="px-3 py-1.5 rounded-xl mrm-glass-pill hover:bg-[var(--theme-bg-surface)] transition-all flex items-center gap-2 group cursor-default"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] group-hover:scale-125 transition-transform" />
                       <span className="text-xs font-bold text-[var(--theme-text-primary)] font-mono">
@@ -129,7 +126,7 @@ export function TechnologyLogoWallSection() {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </CorporateReveal>
             );
           })}
         </div>

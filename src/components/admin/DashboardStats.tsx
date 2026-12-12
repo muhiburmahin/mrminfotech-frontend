@@ -127,7 +127,7 @@ export function DashboardStats() {
           return (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-white dark:bg-[#071A35] border border-slate-200 dark:border-[#1E3557] space-y-3 shadow-xs transition-all duration-150 hover:shadow-md"
+              className="p-5 rounded-2xl bg-white/80 dark:bg-[#071A35]/80 backdrop-blur-md border border-slate-200 dark:border-[#1E3557] space-y-3 shadow-xs transition-all duration-150 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">

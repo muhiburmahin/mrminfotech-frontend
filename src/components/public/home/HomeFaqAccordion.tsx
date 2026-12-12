@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 export interface FaqItemData {
   id?: string;
@@ -41,6 +41,7 @@ const DEFAULT_FAQS: FaqItemData[] = [
 export default function HomeFaqAccordion({ items }: { items?: FaqItemData[] }) {
   const list = items && items.length > 0 ? items : DEFAULT_FAQS;
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="space-y-4 max-w-3xl mx-auto">
@@ -49,10 +50,8 @@ export default function HomeFaqAccordion({ items }: { items?: FaqItemData[] }) {
         return (
           <div
             key={faq.id || idx}
-            className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-              isOpen
-                ? 'bg-gradient-to-b from-white/[0.08] to-white/[0.03] backdrop-blur-xl border-[var(--theme-accent)]/50 shadow-[0_0_25px_var(--theme-accent-glow)]'
-                : 'bg-white/[0.03] backdrop-blur-md border-[var(--theme-border-glass)] hover:border-white/20'
+            className={`rounded-2xl mrm-glass-card no-lift transition-all duration-300 overflow-hidden ${
+              isOpen ? 'is-open shadow-md' : ''
             }`}
           >
             <button
@@ -68,27 +67,34 @@ export default function HomeFaqAccordion({ items }: { items?: FaqItemData[] }) {
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
                   isOpen
                     ? 'rotate-180 bg-[var(--theme-accent)] text-[var(--theme-accent-text)] border-[var(--theme-accent)] shadow-sm'
-                    : 'text-[var(--theme-text-secondary)] border-white/15 bg-white/[0.05]'
+                    : 'text-[var(--theme-text-secondary)] border-[var(--theme-border)] bg-[var(--theme-bg-canvas)]'
                 }`}
               >
                 <ChevronDown className="w-4 h-4" />
               </span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
+            {isOpen &&
+              (shouldReduceMotion ? (
+                <div className="overflow-hidden">
                   <div className="px-6 pb-6 pt-2 text-sm sm:text-base text-[var(--theme-text-secondary)] leading-relaxed border-t border-[var(--theme-border)]/40">
                     {faq.answer}
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              ) : (
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-6 pb-6 pt-2 text-sm sm:text-base text-[var(--theme-text-secondary)] leading-relaxed border-t border-[var(--theme-border)]/40">
+                      {faq.answer}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              ))}
           </div>
         );
       })}
