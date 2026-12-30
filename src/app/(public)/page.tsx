@@ -253,6 +253,28 @@ const INTERIM_FAQS: FaqEntry[] = [
   },
 ];
 
+const ALLOWED_IMAGE_HOSTS = new Set([
+  'res.cloudinary.com',
+  'mrminfotech.com',
+  'www.mrminfotech.com',
+  'api.mrminfotech.com',
+  'localhost',
+  '127.0.0.1',
+]);
+
+function safeImageUrl(url?: string | null): string {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return ALLOWED_IMAGE_HOSTS.has(parsed.hostname) ? trimmed : '';
+  } catch {
+    return '';
+  }
+}
+
 function getHonestWorkLabel(slug: string, title: string): string {
   const s = `${slug} ${title}`.toLowerCase();
   if (s.includes('reina')) return 'Live demo';
@@ -277,7 +299,7 @@ export default async function HomePage() {
   const workItems =
     bundle.projects.length > 0
       ? bundle.projects.slice(0, 4).map((p) => {
-          const img = p.thumbnailUrl || p.images?.[0] || p.mediaItems?.[0]?.url || '';
+          const img = safeImageUrl(p.thumbnailUrl || p.images?.[0] || p.mediaItems?.[0]?.url);
           const title = p.title || p.slug;
           return {
             slug: p.slug,
@@ -305,7 +327,7 @@ export default async function HomePage() {
   const founderBio =
     bundle.founder?.bio ||
     'I lead architecture and day-to-day engineering at MRM InfoTech from Sylhet, Bangladesh. Every client project goes directly through me from initial scope to weekly staging builds and launch.';
-  const founderPhoto = bundle.founder?.photo || null;
+  const founderPhoto = safeImageUrl(bundle.founder?.photo) || null;
 
   const replyPromise =
     typeof bundle.homepageConfig?.replyPromise === 'string' &&
@@ -570,7 +592,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {finalProducts.map((product) => {
               const title = product.title || product.name || product.slug;
-              const img = product.mediaItems?.[0]?.url || product.images?.[0] || '';
+              const img = safeImageUrl(product.mediaItems?.[0]?.url || product.images?.[0]);
               return (
                 <div
                   key={product.slug}
