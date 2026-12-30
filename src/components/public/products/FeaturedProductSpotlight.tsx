@@ -11,7 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
-  Compass,
+  Sparkles,
   Layers,
   GraduationCap,
   HeartPulse,
@@ -74,7 +74,7 @@ export default function FeaturedProductSpotlight({ product }: FeaturedProductSpo
         {/* Section Header */}
         <div className="flex items-center gap-2 mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-xs font-bold uppercase tracking-wider text-[var(--theme-accent)]">
-            <Compass className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Featured Product Spotlight</span>
           </div>
           <span className="h-px flex-1 bg-[var(--theme-border-glass)]" />
@@ -220,14 +220,14 @@ export default function FeaturedProductSpotlight({ product }: FeaturedProductSpo
                   <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 flex items-center justify-between pointer-events-none">
                     <button
                       onClick={handlePrev}
-                      className="p-2 rounded-xl bg-black/60 text-white border border-white/20 hover:bg-black/90 transition-all pointer-events-auto"
+                      className="p-2 rounded-xl bg-black/60 backdrop-blur-md text-white border border-white/20 hover:bg-black/90 transition-all pointer-events-auto"
                       aria-label="Previous screenshot"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                     <button
                       onClick={handleNext}
-                      className="p-2 rounded-xl bg-black/60 text-white border border-white/20 hover:bg-black/90 transition-all pointer-events-auto"
+                      className="p-2 rounded-xl bg-black/60 backdrop-blur-md text-white border border-white/20 hover:bg-black/90 transition-all pointer-events-auto"
                       aria-label="Next screenshot"
                     >
                       <ChevronRight className="w-4 h-4" />

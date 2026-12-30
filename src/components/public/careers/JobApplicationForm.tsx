@@ -173,7 +173,7 @@ export function JobApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; job
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+8801XXXXXXXXX"
+              placeholder="+8801700000000"
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[var(--theme-bg-surface)] border border-slate-300 dark:border-[var(--theme-border-glass)] text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[var(--theme-accent)]"
             />
           <FieldError id="job-phone-error" message={fieldErrors.phone} />

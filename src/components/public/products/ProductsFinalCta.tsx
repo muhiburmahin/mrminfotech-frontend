@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, MessageSquare, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowRight, MessageSquare, Sparkles, ShieldCheck } from 'lucide-react';
 
 export default function ProductsFinalCta() {
   return (
@@ -10,7 +10,7 @@ export default function ProductsFinalCta() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 text-xs font-bold uppercase tracking-wider text-[var(--theme-accent)]">
-          <Compass className="w-3.5 h-3.5" />
+          <Sparkles className="w-3.5 h-3.5" />
           <span>Enterprise Onboarding & Custom Deployment</span>
         </div>
 

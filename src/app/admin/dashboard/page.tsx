@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Package, Mail, ShieldCheck, FileText, ArrowRight } from 'lucide-react';
 import { DashboardStats } from '@/components/admin/DashboardStats';
+import { ThemeManagement } from '@/components/admin/ThemeManagement';
 
 export const metadata: Metadata = {
   title: 'Dashboard Overview | MRM InfoTech Admin',
@@ -67,7 +68,7 @@ export default function DashboardOverviewPage() {
               <Link
                 key={idx}
                 href={action.href}
-                className="group p-5 rounded-2xl bg-white/80 dark:bg-[#071A35]/80 border border-slate-200 dark:border-[#1E3557] hover:border-[#0052CC] dark:hover:border-[#20B8D5] transition-all duration-150 shadow-xs hover:shadow-md flex flex-col justify-between space-y-3"
+                className="group p-5 rounded-2xl bg-white/80 dark:bg-[#071A35]/80 backdrop-blur-md border border-slate-200 dark:border-[#1E3557] hover:border-[#0052CC] dark:hover:border-[#20B8D5] transition-all duration-150 shadow-xs hover:shadow-md flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-2">
                   <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#07162C] text-[#0052CC] dark:text-[#20B8D5] flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -91,6 +92,14 @@ export default function DashboardOverviewPage() {
             );
           })}
         </div>
+      </div>
+
+      {/* Appearance & Theme Configurator */}
+      <div className="space-y-3">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+          Brand Appearance & Theme System
+        </h2>
+        <ThemeManagement />
       </div>
     </div>
   );

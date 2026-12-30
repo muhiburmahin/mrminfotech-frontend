@@ -58,8 +58,8 @@ export async function fetchApi<T>(
     headers,
     credentials: 'include',
     signal: controller.signal,
-    // By default, revalidate every 3600s (1h) for Next.js ISR unless explicitly overridden
-    next: customConfig.next ?? { revalidate: 3600 },
+    // By default, revalidate every 60s for Next.js ISR unless explicitly overridden
+    next: customConfig.next ?? { revalidate: 60 },
   };
 
   try {

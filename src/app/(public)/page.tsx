@@ -1,738 +1,1072 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { HomeFaqAccordion, type FaqEntry } from '@/components/public/home/HomeFaqAccordion';
-import { ProcessOverlapStrip } from '@/components/public/home/ProcessOverlapStrip';
-import { MobileStickyCta } from '@/components/public/home/MobileStickyCta';
-import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
-import type { CompanyProfile } from '@/lib/api/public';
-
-export const revalidate = 3600;
+import { ArrowRight, Layers, Cpu, Code2, Sparkles, ShieldCheck, Zap, Lock } from 'lucide-react';
+import HomeFaqAccordion from '@/components/public/home/HomeFaqAccordion';
+import StackedProductShowcase from '@/components/public/home/StackedProductShowcase';
+import { ModernServicesSection } from '@/components/public/home/ModernServicesSection';
+import { MrmHeroShowcaseTriad } from '@/components/public/home/MrmHeroShowcaseTriad';
+import { CompanyIntroductionSection } from '@/components/public/home/CompanyIntroductionSection';
+import { HorizontalWhatWeSolveSection } from '@/components/public/home/HorizontalWhatWeSolveSection';
+import { WhyChooseMrmSection } from '@/components/public/home/WhyChooseMrmSection';
+import { FeaturedProjectsPortfolioSection } from '@/components/public/home/FeaturedProjectsPortfolioSection';
+import { HorizontalWorkflowSection } from '@/components/public/home/HorizontalWorkflowSection';
+import { TechnologyLogoWallSection } from '@/components/public/home/TechnologyLogoWallSection';
+import { InsightsEditorialSection } from '@/components/public/home/InsightsEditorialSection';
+import { ExecutiveTeamShowcase } from '@/components/public/team/ExecutiveTeamShowcase';
+import { ClientTestimonials } from '@/components/home/ClientTestimonials';
+import type { TestimonialItem } from '@/lib/api/types';
+import { getHomepageConfig } from '@/lib/api/public';
+import { AmbientSection } from '@/components/ui/AmbientSection';
+import { CTAButton } from '@/components/ui/design-system/CTAButton';
+import { ScrollReveal, CountUp, InfiniteMarquee } from '@/components/ui/animations';
+import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'MRM InfoTech — Custom Websites, Booking Systems & Software Studio',
-  description:
-    'Engineering studio in Sylhet, Bangladesh building hand-coded websites, e-commerce, booking systems, and custom software for businesses in the US, UK, Canada, and Australia.',
-  alternates: {
-    canonical: 'https://mrminfotech.com',
-  },
+  ...buildMetadata({
+    title: 'Custom Software & Web Development Company',
+    description:
+      'MRM InfoTech is a custom software and web development company building cloud SaaS platforms, web applications and enterprise digital solutions.',
+    path: '/',
+  }),
+  title: { absolute: 'MRM InfoTech | Custom Software & Web Development Company' },
 };
 
+export const revalidate = 86400;
+
 const API_BASE_URL =
-  process.env.INTERNAL_API_URL?.replace(/\/$/, '') ||
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
   'http://localhost:5000/api/v1';
 
-interface ApiProduct {
+interface PublishedProductRaw {
   slug: string;
   title?: string;
   name?: string;
   tagline?: string;
-  summary?: string;
   description?: string;
-  stage?: string;
-  images?: string[];
-  mediaItems?: Array<{ url?: string; altText?: string }>;
-}
-
-interface ApiService {
-  slug: string;
-  title?: string;
-  name?: string;
   summary?: string;
-  description?: string;
-}
-
-interface ApiProject {
-  slug: string;
-  title?: string;
-  summary?: string;
-  challenge?: string;
-  solution?: string;
+  shortDescription?: string;
   categoryName?: string;
-  liveUrl?: string;
-  thumbnailUrl?: string;
+  productType?: string;
   images?: string[];
-  mediaItems?: Array<{ url?: string; alt?: string; title?: string }>;
+  mediaItems?: Array<{ url: string; title?: string; isPrimary?: boolean }>;
+  features?: Array<{ title: string; shortDescription?: string }>;
+  integrations?: string[];
+  liveUrl?: string | null;
+  caseStudy?: string | null;
+  sourceCodeUrl?: string | null;
+  isSourcePrivate?: boolean;
+  stage?: string;
+  sortOrder?: number;
+  homepageOrder?: number;
+  displayOrder?: number;
+  isFeatured?: boolean;
+  translations?: Array<{
+    title?: string;
+    name?: string;
+    tagline?: string;
+    description?: string;
+    summary?: string;
+  }>;
 }
 
-interface ApiFounder {
+interface ProductItem {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  images?: string[];
+  features?: string[];
+  integrations?: string[];
+  liveUrl: string | null;
+  caseStudy?: string | null;
+  sourceCodeUrl?: string | null;
+  isSourcePrivate?: boolean;
+  stage?: string;
+  ctaLabel: string;
+  sortOrder?: number;
+  isFeatured?: boolean;
+}
+
+interface PublishedServiceRaw {
+  slug: string;
+  name?: string;
+  title?: string;
+  summary?: string;
+  description?: string;
+  icon?: string | null;
+  sortOrder?: number;
+  order?: number;
+  homepageOrder?: number;
+  displayOrder?: number;
+  translations?: Array<{
+    name?: string;
+    title?: string;
+    summary?: string;
+    description?: string;
+  }>;
+}
+
+interface ServiceItem {
+  slug: string;
+  title: string;
+  summary: string;
+  sortOrder?: number;
+  order?: number;
+  icon?: string | null;
+}
+
+interface PublishedProject {
+  id?: string;
+  slug: string;
+  title?: string;
+  summary?: string;
+  projectWorkStatus?: string;
+  frontendTechSummary?: string[];
+  backendTechSummary?: string[];
+  liveUrl?: string | null;
+  translations?: Array<{
+    title?: string;
+    summary?: string;
+  }>;
+}
+
+interface PublishedTeamMember {
+  id?: string;
+  slug?: string;
   name?: string;
   role?: string;
-  bio?: string;
   photo?: string | null;
+  photoUrl?: string | null;
+  bio?: string | null;
+  email?: string | null;
+  linkedinUrl?: string | null;
+  githubUrl?: string | null;
+  order?: number;
+  sortOrder?: number;
+  department?: string;
+  isActive?: boolean;
+  translations?: Array<{
+    name?: string;
+    role?: string;
+  }>;
 }
 
-interface HomepageBundle {
-  products: ApiProduct[];
-  services: ApiService[];
-  projects: ApiProject[];
-  faqs: FaqEntry[];
-  company: CompanyProfile | null;
-  founder: ApiFounder | null;
-  homepageConfig: Record<string, unknown> | null;
+interface PublishedBlogPost {
+  id?: string;
+  slug: string;
+  title?: string;
+  excerpt?: string;
+  translations?: Array<{
+    title?: string;
+    excerpt?: string;
+  }>;
 }
 
-async function fetchHomepage(): Promise<HomepageBundle> {
-  const empty: HomepageBundle = {
+interface PublishedFaq {
+  id?: string;
+  question: string;
+  answer: string;
+  category?: string | null;
+}
+
+interface HomepageResponse {
+  products: PublishedProductRaw[];
+  services: PublishedServiceRaw[];
+  projects: PublishedProject[];
+  team: PublishedTeamMember[];
+  blog: PublishedBlogPost[];
+  faqs: PublishedFaq[];
+  testimonials: TestimonialItem[];
+}
+
+async function fetchHomepage(): Promise<HomepageResponse> {
+  const empty: HomepageResponse = {
     products: [],
     services: [],
     projects: [],
+    team: [],
+    blog: [],
     faqs: [],
-    company: null,
-    founder: null,
-    homepageConfig: null,
+    testimonials: [],
   };
   try {
     const res = await fetch(`${API_BASE_URL}/homepage?locale=en`, {
       headers: { Accept: 'application/json' },
-      next: { revalidate: 3600, tags: ['homepage'] },
+      next: { revalidate: 86400, tags: ['homepage'] },
       signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) return empty;
     const json = await res.json();
     const data =
       json && typeof json === 'object' && 'success' in json && 'data' in json
-        ? (json.data as Partial<HomepageBundle>)
-        : (json as Partial<HomepageBundle>);
+        ? (json.data as Partial<HomepageResponse>)
+        : (json as Partial<HomepageResponse>);
     return {
       products: Array.isArray(data.products) ? data.products : [],
       services: Array.isArray(data.services) ? data.services : [],
       projects: Array.isArray(data.projects) ? data.projects : [],
+      team: Array.isArray(data.team) ? data.team : [],
+      blog: Array.isArray(data.blog) ? data.blog : [],
       faqs: Array.isArray(data.faqs) ? data.faqs : [],
-      company: data.company ?? null,
-      founder: data.founder ?? null,
-      homepageConfig:
-        data.homepageConfig && typeof data.homepageConfig === 'object'
-          ? (data.homepageConfig as Record<string, unknown>)
-          : null,
+      testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
     };
   } catch {
     return empty;
   }
 }
 
-const INTERIM_SERVICES: ApiService[] = [
-  {
-    slug: 'websites',
-    title: 'Websites',
-    summary: 'Fast, custom-coded company sites without page builders or templates.',
-  },
-  {
-    slug: 'ecommerce',
-    title: 'E-commerce',
-    summary: 'Online stores with clean product catalogues, guest checkout, and payment integration.',
-  },
-  {
-    slug: 'booking-systems',
-    title: 'Booking systems',
-    summary: 'Appointment and service scheduling built around your real calendar.',
-  },
-  {
-    slug: 'custom-software',
-    title: 'Custom software',
-    summary: 'Internal operations portals and workflow tools built for your exact process.',
-  },
-  {
-    slug: 'saas-platforms',
-    title: 'SaaS',
-    summary: 'Multi-tenant web products with billing, roles, and clean admin dashboards.',
-  },
-  {
-    slug: 'website-redesign',
-    title: 'Redesign',
-    summary: 'Rebuilding slow or dated sites into clear, mobile-first storefronts.',
-  },
-];
-
-const INTERIM_WORK = [
-  {
-    slug: 'cooking-with-reina',
-    name: 'Cooking With Reina',
-    category: 'Recipe & Booking Site',
-    label: 'Live demo',
-    outcome: 'Slow template blog → fast editorial recipe site with class booking flow.',
-    caption: 'Recipe index and class booking flow — guest checkout, no account needed.',
-    liveUrl: 'https://cookingwithreina.com',
-    image: '',
-  },
-  {
-    slug: 'crown-media-house',
-    name: 'Crown Media House',
-    category: 'Agency Portfolio',
-    label: 'Concept demo',
-    outcome: 'Generic agency deck → case-led portfolio built for client inquiries.',
-    caption: 'Case study layout with clear scope and direct inquiry path.',
-    liveUrl: '',
-    image: '',
-  },
-  {
-    slug: 'edumanage-bd',
-    name: 'EduManage BD',
-    category: 'Education SaaS',
-    label: 'Our product',
-    outcome: 'Paper registers and manual fee ledgers → unified school operations portal.',
-    caption: 'Fee reconciliation and student attendance dashboard.',
-    liveUrl: '/products/edumanage-bd',
-    image: '',
-  },
-  {
-    slug: 'medisheba-bd',
-    name: 'MediSheba BD',
-    category: 'Healthcare SaaS',
-    label: 'Our product',
-    outcome: 'Fragmented clinic queues → integrated patient, lab, and billing workflow.',
-    caption: 'Diagnostic report queue and appointment desk.',
-    liveUrl: '/products/medisheba-bd',
-    image: '',
-  },
-];
-
-const INTERIM_PRODUCTS: ApiProduct[] = [
+const FALLBACK_PRODUCTS: ProductItem[] = [
   {
     slug: 'edumanage-bd',
     title: 'EduManage BD',
+    category: 'Education Management Software',
+    description:
+      'Cloud-native educational management ecosystem designed for Bangladeshi schools, colleges, and universities with grading, biometric attendance & fees.',
+    ctaLabel: 'Explore Product',
+    liveUrl: null,
     stage: 'LIVE',
-    summary: 'School, college, and madrasa management platform for admissions, attendance, exams, and fee collection.',
   },
   {
     slug: 'medisheba-bd',
     title: 'MediSheba BD',
+    category: 'Healthcare & Diagnostic Management',
+    description:
+      'Clinical, diagnostic, and pharmacy automation system with automated barcode report dispatching and secure patient records.',
+    ctaLabel: 'Explore Product',
+    liveUrl: null,
     stage: 'LIVE',
-    summary: 'Clinic and diagnostic center platform for patient queues, test reports, and billing.',
+  },
+  {
+    slug: 'multi-institution-platform',
+    title: 'Multi-Institution Website Platform',
+    category: 'Institutional SaaS Infrastructure',
+    description:
+      'Centralized multi-tenant management portal allowing educational clusters and chain organizations to manage individual institutional websites.',
+    ctaLabel: 'Explore Platform',
+    liveUrl: null,
+    stage: 'ENTERPRISE',
   },
 ];
 
-const PROCESS_STEPS = [
+const FALLBACK_SERVICES: ServiceItem[] = [
   {
-    num: '01',
-    title: 'Discover',
-    mrm: 'Map your workflow, scope, and fixed quote.',
-    client: 'Share goals, existing tools, and priorities.',
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
+    summary: 'Tailor-made software solutions designed to solve complex business problems.',
+    sortOrder: 1,
   },
   {
-    num: '02',
-    title: 'Design',
-    mrm: 'Design page structure around real copy and screens.',
-    client: 'Review structure and confirm brand assets.',
+    slug: 'web-application-development',
+    title: 'Web Application Development',
+    summary: 'High-performance, secure, and scalable web apps built with modern tech stacks.',
+    sortOrder: 2,
   },
   {
-    num: '03',
-    title: 'Build',
-    mrm: 'Ship TypeScript code with a weekly staging link.',
-    client: 'Test the weekly link and share direct feedback.',
+    slug: 'mobile-app-development',
+    title: 'Mobile App Development',
+    summary: 'Native and cross-platform mobile apps for iOS and Android devices.',
+    sortOrder: 3,
   },
   {
-    num: '04',
-    title: 'Launch & support',
-    mrm: 'Deploy to production, verify speed, and maintain.',
-    client: 'Sign off on launch checks and domain access.',
+    slug: 'enterprise-erp-solutions',
+    title: 'Enterprise ERP Solutions',
+    summary: 'Modular, integrated ERP software streamlining organizational operations.',
+    sortOrder: 4,
+  },
+  {
+    slug: 'cloud-devops-infrastructure',
+    title: 'Cloud & DevOps Infrastructure',
+    summary: 'Resilient cloud architecture, CI/CD automation, and Kubernetes orchestration.',
+    sortOrder: 5,
+  },
+  {
+    slug: 'ai-machine-learning-solutions',
+    title: 'AI & Machine Learning Solutions',
+    summary: 'Intelligent automation, predictive models, and LLM integrations.',
+    sortOrder: 6,
+  },
+  {
+    slug: 'ui-ux-design',
+    title: 'UI/UX Design',
+    summary: 'User-centric product design, wireframing, and interactive digital interfaces.',
+    sortOrder: 7,
+  },
+  {
+    slug: 'cybersecurity-compliance',
+    title: 'Cybersecurity & Compliance',
+    summary: 'Vulnerability assessment, penetration testing, and security auditing.',
+    sortOrder: 8,
+  },
+  {
+    slug: 'database-architecture-migration',
+    title: 'Database Architecture & Migration',
+    summary: 'High-availability database design, optimization, and seamless cloud migration.',
+    sortOrder: 9,
   },
 ];
 
-const INTERIM_FAQS: FaqEntry[] = [
-  {
-    id: 'faq-1',
-    question: 'Do you use templates, WordPress, or Shopify?',
-    answer:
-      'No. Everything is hand-built in TypeScript, Next.js, and PostgreSQL so you own clean, maintainable code without bloated plugins.',
-  },
-  {
-    id: 'faq-2',
-    question: 'How does pricing work?',
-    answer:
-      'We provide a fixed project quote after a short discovery call. You know the exact deliverables and total cost before build starts.',
-  },
-  {
-    id: 'faq-3',
-    question: 'How do we communicate across time zones?',
-    answer:
-      'We work from Sylhet, Bangladesh with daily overlap hours for London and New York, plus a live weekly staging link every week.',
-  },
-];
-
-function getHonestWorkLabel(slug: string, title: string): string {
-  const s = `${slug} ${title}`.toLowerCase();
-  if (s.includes('reina')) return 'Live demo';
-  if (s.includes('crown')) return 'Concept demo';
-  if (s.includes('edumanage') || s.includes('medisheba') || s.includes('multi-institution')) {
-    return 'Our product';
-  }
-  return 'Selected work';
+interface HeroTickerItem {
+  id: string;
+  type: 'company' | 'product' | 'service';
+  label: string;
+  href: string;
 }
 
+function buildOrderedHeroTicker(
+  products: ProductItem[],
+  services: ServiceItem[]
+): HeroTickerItem[] {
+  const prodList = products.length > 0 ? products : FALLBACK_PRODUCTS;
+  const servList = services.length > 0 ? services : FALLBACK_SERVICES;
+
+  const items: HeroTickerItem[] = [];
+
+  // Strictly enforced sequence requested:
+  // 1. Company Name -> 2. Product -> 3. Service A -> 4. Service B
+  // Repeats until all products and all services are covered.
+  const targetCycles = Math.max(
+    Math.ceil(servList.length / 2),
+    prodList.length,
+    4
+  );
+
+  let pIdx = 0;
+  let sIdx = 0;
+
+  for (let c = 0; c < targetCycles; c++) {
+    // 1. Company Name
+    items.push({
+      id: `company-${c}`,
+      type: 'company',
+      label: 'MRM InfoTech',
+      href: '/#hero',
+    });
+
+    // 2. Product
+    const currentProd = prodList[pIdx % prodList.length];
+    items.push({
+      id: `prod-${c}-${currentProd.slug}`,
+      type: 'product',
+      label: currentProd.title,
+      href: `/products/${currentProd.slug}`,
+    });
+    pIdx++;
+
+    // 3. Service 1 of this cycle
+    const currentServA = servList[sIdx % servList.length];
+    items.push({
+      id: `serv-${c}-a-${currentServA.slug}`,
+      type: 'service',
+      label: currentServA.title,
+      href: `/services/${currentServA.slug}`,
+    });
+    sIdx++;
+
+    // 4. Service 2 of this cycle
+    const currentServB = servList[sIdx % servList.length];
+    items.push({
+      id: `serv-${c}-b-${currentServB.slug}`,
+      type: 'service',
+      label: currentServB.title,
+      href: `/services/${currentServB.slug}`,
+    });
+    sIdx++;
+  }
+
+  return items;
+}
+
+interface EnterpriseMarqueeItem {
+  label: string;
+  isBrand?: boolean;
+}
+
+const ENTERPRISE_MARQUEE_ITEMS: EnterpriseMarqueeItem[] = [
+  { label: '✦ MRM INFOTECH', isBrand: true },
+  { label: 'Next.js', isBrand: false },
+  { label: 'NestJS', isBrand: false },
+  { label: '✦ IDEAS • PRODUCTS • IMPACT', isBrand: true },
+  { label: 'PostgreSQL', isBrand: false },
+  { label: 'Prisma ORM', isBrand: false },
+  { label: '✦ CLOUD & SAAS PLATFORMS', isBrand: true },
+  { label: 'TypeScript', isBrand: false },
+  { label: 'Docker', isBrand: false },
+  { label: '✦ EDUMANAGE BD & MEDISHEBA BD', isBrand: true },
+  { label: 'REST APIs', isBrand: false },
+  { label: 'Role-Based Access Control', isBrand: false },
+];
+
 export default async function HomePage() {
-  const bundle = await fetchHomepage();
+  const [
+    {
+      products: apiProducts,
+      services: apiServices,
+      projects: apiProjects,
+      team: apiTeam,
+      blog: apiBlogPosts,
+      faqs: apiFaqs,
+      testimonials: apiTestimonials,
+    },
+    homepageConfig,
+  ] = await Promise.all([fetchHomepage(), getHomepageConfig()]);
 
-  const servicesList = (bundle.services.length > 0 ? bundle.services : INTERIM_SERVICES).slice(0, 6);
-  const productsList = (
-    bundle.products.length > 0
-      ? bundle.products.filter((p) => p.slug === 'edumanage-bd' || p.slug === 'medisheba-bd')
-      : INTERIM_PRODUCTS
-  ).slice(0, 2);
-  const finalProducts = productsList.length > 0 ? productsList : INTERIM_PRODUCTS;
+  const sortedApiProducts = [...apiProducts].sort(
+    (a, b) =>
+      (a.homepageOrder ?? a.displayOrder ?? a.sortOrder ?? 999) -
+      (b.homepageOrder ?? b.displayOrder ?? b.sortOrder ?? 999)
+  );
 
-  const workItems =
-    bundle.projects.length > 0
-      ? bundle.projects.slice(0, 4).map((p) => {
-          const img = p.thumbnailUrl || p.images?.[0] || p.mediaItems?.[0]?.url || '';
-          const title = p.title || p.slug;
+  const products: ProductItem[] =
+    sortedApiProducts.length > 0
+      ? sortedApiProducts.map((p) => ({
+          slug: p.slug,
+          title:
+            p.title ||
+            p.name ||
+            p.translations?.[0]?.name ||
+            p.translations?.[0]?.title ||
+            p.slug,
+          category:
+            p.categoryName ||
+            p.productType ||
+            p.tagline ||
+            p.translations?.[0]?.tagline ||
+            'Software Product',
+          description:
+            p.shortDescription ||
+            p.description ||
+            p.summary ||
+            p.translations?.[0]?.description ||
+            p.translations?.[0]?.summary ||
+            '',
+          images:
+            Array.isArray(p.images) && p.images.length > 0
+              ? p.images
+              : Array.isArray(p.mediaItems)
+              ? p.mediaItems.map((m) => m.url)
+              : [],
+          features: Array.isArray(p.features) ? p.features.map((f) => f.title) : [],
+          integrations: Array.isArray(p.integrations) ? p.integrations : [],
+          liveUrl: p.liveUrl || null,
+          caseStudy: p.caseStudy || null,
+          sourceCodeUrl: p.sourceCodeUrl || null,
+          isSourcePrivate: Boolean(p.isSourcePrivate),
+          stage: p.stage || 'LIVE',
+          ctaLabel:
+            p.slug === 'multi-institution-platform'
+              ? 'Explore Platform'
+              : 'Explore Product',
+          sortOrder: p.homepageOrder ?? p.displayOrder ?? p.sortOrder,
+          isFeatured: Boolean(p.isFeatured),
+        }))
+      : FALLBACK_PRODUCTS;
+
+  const sortedApiServices = [...apiServices].sort((a, b) => {
+    const orderA = a.homepageOrder ?? a.displayOrder ?? a.sortOrder ?? a.order ?? 999;
+    const orderB = b.homepageOrder ?? b.displayOrder ?? b.sortOrder ?? b.order ?? 999;
+    return orderA - orderB;
+  });
+
+  const services: ServiceItem[] =
+    sortedApiServices.length > 0
+      ? sortedApiServices.map((s, index) => {
+          const rawTitle =
+            s.title ||
+            s.name ||
+            s.translations?.[0]?.name ||
+            s.translations?.[0]?.title ||
+            s.slug
+              .split('-')
+              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+              .join(' ');
+          const rawSummary =
+            s.summary ||
+            s.translations?.[0]?.summary ||
+            s.description ||
+            '';
+          const finalOrder =
+            typeof s.sortOrder === 'number'
+              ? s.sortOrder
+              : typeof s.order === 'number'
+              ? s.order
+              : index + 1;
           return {
-            slug: p.slug,
-            name: title,
-            category: p.categoryName || 'Software & Web',
-            label: getHonestWorkLabel(p.slug, title),
-            outcome: p.summary || p.solution || p.challenge || 'Custom web and software delivery.',
-            caption: p.mediaItems?.[0]?.alt || p.mediaItems?.[0]?.title || '',
-            liveUrl: p.liveUrl || `/projects/${p.slug}`,
-            image: img,
+            slug: s.slug,
+            title: rawTitle,
+            summary: rawSummary,
+            sortOrder: finalOrder,
+            order: finalOrder,
+            icon: s.icon,
           };
         })
-      : INTERIM_WORK;
+      : FALLBACK_SERVICES;
 
-  const heroWork = workItems.find((w) => Boolean(w.image)) || workItems[0];
-  const faqsList = (bundle.faqs.length > 0 ? bundle.faqs : INTERIM_FAQS).slice(0, 3);
+  const featuredProjects: PublishedProject[] = apiProjects.slice(0, 6);
+  const activeTeam: PublishedTeamMember[] = [...apiTeam]
+    .filter((m) => m.isActive !== false)
+    .sort((a, b) => (a.order ?? a.sortOrder ?? 999) - (b.order ?? b.sortOrder ?? 999))
+    .slice(0, 4);
+  const latestPosts: PublishedBlogPost[] = apiBlogPosts.slice(0, 3);
+  const heroTickerItems = buildOrderedHeroTicker(products, services);
 
-  const companyEmail =
-    bundle.company?.email && bundle.company.email !== 'contact@mrminfotech.com'
-      ? bundle.company.email
-      : null;
-
-  const founderName = bundle.founder?.name || 'Muhibur Mahin';
-  const founderRole = bundle.founder?.role || 'Founder & Lead Engineer';
-  const founderBio =
-    bundle.founder?.bio ||
-    'I lead architecture and day-to-day engineering at MRM InfoTech from Sylhet, Bangladesh. Every client project goes directly through me from initial scope to weekly staging builds and launch.';
-  const founderPhoto = bundle.founder?.photo || null;
-
-  const replyPromise =
-    typeof bundle.homepageConfig?.replyPromise === 'string' &&
-    bundle.homepageConfig.replyPromise.trim().length > 0
-      ? bundle.homepageConfig.replyPromise.trim()
-      : null;
+  // Only real, CMS-backed figures are shown; a tile disappears when its count is zero.
+  const technologyCount = new Set(
+    apiProjects.flatMap((p) => [...(p.frontendTechSummary ?? []), ...(p.backendTechSummary ?? [])]),
+  ).size;
+  const statTiles = [
+    { value: apiProducts.length, label: 'Software Products', caption: 'Platforms we build and operate', suffix: '' },
+    { value: apiServices.length, label: 'Service Lines', caption: 'Web, software, cloud and design', suffix: '' },
+    { value: apiProjects.length, label: 'Projects Showcased', caption: 'Documented in our portfolio', suffix: '' },
+    { value: technologyCount, label: 'Technologies', caption: 'Used across delivered projects', suffix: '' },
+  ].filter((tile) => tile.value > 0);
 
   return (
-    <div className="bg-[#F7F5F0] text-[#0A1628]">
-      {/* 1. HERO */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <div className="lg:col-span-8 space-y-5">
-            <p className="editorial-label hero-reveal">
-              Sylhet, Bangladesh · building for US / UK / Canada / Australia
-            </p>
-            <h1 className="editorial-h1 hero-reveal">
-              Websites and software that help businesses take bookings, sell online, and run operations.
-            </h1>
-          </div>
-
-          <div className="lg:col-span-4 space-y-6">
-            <p className="text-base sm:text-lg text-[#5B6779] leading-relaxed">
-              Hand-built custom code—no templates, no Shopify, no WordPress.
-            </p>
-            <div className="flex flex-wrap items-center gap-5">
-              <Link
-                href="/start-project"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-semibold px-7 min-h-[48px] transition-colors"
-              >
-                <span>Start a project</span>
-                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-              </Link>
-              <Link href="#work" className="editorial-link text-base min-h-[44px]">
-                <span>See our work</span>
-                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Real work screenshot strip entering viewport */}
-        {heroWork && (
-          <div className="mt-10 sm:mt-14 border border-[#D8DEE8] rounded-[16px] bg-white overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#D8DEE8] flex items-center justify-between text-xs font-mono text-[#5B6779]">
-              <span className="truncate">
-                {heroWork.liveUrl?.startsWith('http')
-                  ? heroWork.liveUrl
-                  : `https://mrminfotech.com/projects/${heroWork.slug}`}
-              </span>
-              <span className="shrink-0 ml-3">{heroWork.label}</span>
-            </div>
-            {heroWork.image ? (
-              <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-[#F7F5F0] overflow-hidden">
-                <Image
-                  src={optimizeCloudinaryUrl(heroWork.image, 1400)}
-                  alt={`${heroWork.name} — ${heroWork.category}`}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 1320px"
-                  className="object-cover object-top"
-                />
+    <div className="min-h-screen bg-[var(--theme-bg-canvas)] text-[var(--theme-text-primary)] overflow-x-clip selection:bg-[var(--theme-accent)] selection:text-[var(--theme-accent-text)]">
+      {/* Schema.org Organization, WebSite & ProfessionalService Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Organization',
+                '@id': 'https://mrminfotech.com/#organization',
+                name: 'MRM InfoTech',
+                url: 'https://mrminfotech.com',
+                logo: 'https://mrminfotech.com/logo.png',
+                description:
+                  'Global custom software and web development company engineering scalable cloud SaaS platforms, web applications, and enterprise digital solutions.',
+                email: 'contact.mrminfotech@gmail.com',
+                sameAs: [
+                  'https://linkedin.com/company/mrminfotech',
+                  'https://github.com/mrminfotech',
+                  'https://facebook.com/mrminfotech',
+                ],
+              },
+              {
+                '@type': 'WebSite',
+                '@id': 'https://mrminfotech.com/#website',
+                url: 'https://mrminfotech.com',
+                name: 'MRM InfoTech',
+                publisher: { '@id': 'https://mrminfotech.com/#organization' },
+                inLanguage: 'en-US',
+              },
+              {
+                '@type': 'ProfessionalService',
+                '@id': 'https://mrminfotech.com/#service',
+                name: 'MRM InfoTech Software & Web Development',
+                url: 'https://mrminfotech.com/services',
+                parentOrganization: { '@id': 'https://mrminfotech.com/#organization' },
+                serviceType: [
+                  'Custom Software Development',
+                  'Web Development',
+                  'SaaS Development',
+                  'Full Stack Engineering',
+                ],
+                areaServed: ['United States', 'United Kingdom', 'Australia', 'Bangladesh'],
+              },
+            ],
+          }),
+        }}
+      />
+      {/* =====================================================================
+          SECTION 01 — HERO (ORIGINAL MRM CONTENT WITH LUMINOUS AURORA BEAM & TRIAD)
+          - Original 2-column structure & data preserved with 100% precision
+          - Radiant volumetric light beam (.hero-aurora-beam) & cyber rays (.hero-light-rays)
+          - Clear frosted glassmorphic cards (clear-glass & clear-glass-card)
+          - 3 Luminous interactive showcase cards (MrmHeroShowcaseTriad)
+          - Fully dynamic theme tokens: --theme-bg-canvas, --theme-accent, etc.
+          ===================================================================== */}
+      <AmbientSection id="hero" variant="hero-rays" className="pt-12 pb-20 lg:pt-16 lg:pb-28">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Top 2-Column Hero: Left Editorial Copy & Right Ecosystem Glass Card */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Original Editorial Copy & Actions */}
+            <ScrollReveal direction="up" delay={0.08} duration={0.65} className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full clear-glass-pill text-xs font-extrabold tracking-widest uppercase text-[var(--theme-text-primary)] shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] animate-pulse" />
+                <span>SOFTWARE PRODUCTS &amp; DIGITAL SOLUTIONS</span>
               </div>
-            ) : (
-              <div className="px-6 py-8 sm:px-10 sm:py-10 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#5B6779]">
-                    {heroWork.category}
-                  </p>
-                  <p className="text-xl sm:text-2xl font-semibold text-[#0A1628] mt-1">
-                    {heroWork.name}
-                  </p>
-                </div>
-                <p className="text-sm sm:text-base text-[#5B6779] max-w-md">
-                  {heroWork.caption || heroWork.outcome}
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-      </section>
 
-      {/* 2. TWO DOORS */}
-      <section className="border-t border-[#D8DEE8] bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 md:divide-x md:divide-[#D8DEE8]">
-            <div className="md:pr-10 space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0A1628]">
-                Website, e-commerce &amp; booking
-              </h2>
-              <p className="text-base text-[#5B6779] leading-relaxed">
-                Fast storefronts, service websites, and direct booking flows built to convert without monthly app bloat.
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-[var(--theme-text-primary)]">
+                We Turn Ideas Into <br className="hidden sm:inline" />
+                <span className="corporate-gradient-text">
+                  Technology{' '}
+                </span>
+                That Moves Businesses Forward.
+              </h1>
+
+              <p className="text-base sm:text-lg text-[var(--theme-text-secondary)] max-w-2xl leading-relaxed">
+                We build innovative software products and deliver custom digital
+                solutions that help businesses and organizations simplify
+                operations, solve real-world challenges, and grow with technology.
               </p>
-              <div className="pt-1">
-                <Link href="/services" className="editorial-link text-sm min-h-[44px]">
-                  <span>Explore web &amp; booking</span>
-                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
 
-            <div className="md:pl-10 space-y-3 pt-8 md:pt-0 border-t md:border-t-0 border-[#D8DEE8]">
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0A1628]">
-                Custom software &amp; SaaS
-              </h2>
-              <p className="text-base text-[#5B6779] leading-relaxed">
-                Operations portals, multi-tenant platforms, and workflow software engineered around your business rules.
-              </p>
-              <div className="pt-1">
-                <Link href="/services" className="editorial-link text-sm min-h-[44px]">
-                  <span>Explore software &amp; SaaS</span>
-                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SELECTED WORK */}
-      <section id="work" className="border-t border-[#D8DEE8] bg-[#F7F5F0]">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="editorial-h2">Selected work</h2>
-            <Link href="/projects" className="editorial-link text-base min-h-[44px]">
-              <span>View all work</span>
-              <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="space-y-12">
-            {workItems.map((item, idx) => {
-              const isReversed = idx % 2 === 1;
-              const isExternal = item.liveUrl.startsWith('http');
-              return (
-                <article
-                  key={item.slug}
-                  className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center border-t border-[#D8DEE8] pt-8"
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <CTAButton
+                  size="lg"
+                  href="/start-project"
+                  className="shadow-[0_0_24px_var(--theme-accent-glow)]"
                 >
-                  <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : ''}`}>
-                    <div className="border border-[#D8DEE8] rounded-[16px] bg-white overflow-hidden">
-                      <div className="px-4 py-2 border-b border-[#D8DEE8] flex items-center justify-between text-xs font-mono text-[#5B6779]">
-                        <span className="truncate">
-                          {isExternal ? item.liveUrl : `mrminfotech.com/projects/${item.slug}`}
-                        </span>
-                        <span className="shrink-0 ml-2">{item.label}</span>
-                      </div>
-                      {item.image ? (
-                        <div className="relative aspect-[16/10] w-full bg-[#F7F5F0] overflow-hidden">
-                          <Image
-                            src={optimizeCloudinaryUrl(item.image, 1200)}
-                            alt={`${item.name} screenshot`}
-                            fill
-                            loading="lazy"
-                            sizes="(max-width: 1024px) 100vw, 760px"
-                            className="object-cover object-top work-image-zoom"
-                          />
-                        </div>
-                      ) : (
-                        <div className="px-6 py-12 bg-white">
-                          <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#5B6779]">
-                            {item.category}
-                          </p>
-                          <p className="text-xl font-semibold text-[#0A1628] mt-1">{item.name}</p>
-                        </div>
-                      )}
-                    </div>
-                    {item.caption && (
-                      <p className="mt-2.5 text-sm text-[#5B6779]">{item.caption}</p>
-                    )}
-                  </div>
+                  Start a Project <ArrowRight className="w-4 h-4 ml-1 inline-block" />
+                </CTAButton>
 
-                  <div className={`lg:col-span-5 space-y-3 ${isReversed ? 'lg:order-1' : ''}`}>
-                    <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5B6779]">
-                      <span>{item.category}</span>
-                      <span>·</span>
-                      <span className="text-[#0A1628]">{item.label}</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0A1628]">
-                      {item.name}
-                    </h3>
-                    <p className="text-base text-[#5B6779] leading-relaxed">{item.outcome}</p>
-                    <div className="pt-1">
-                      {isExternal ? (
-                        <a
-                          href={item.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link text-sm min-h-[44px]"
-                        >
-                          <span>Open live site</span>
-                          <ArrowUpRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <Link href={item.liveUrl || `/projects/${item.slug}`} className="editorial-link text-sm min-h-[44px]">
-                          <span>View details</span>
-                          <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. SERVICES INDEX (Top 6 of real 8) */}
-      <section className="border-t border-[#D8DEE8] bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="editorial-h2">Services</h2>
-            <Link href="/services" className="editorial-link text-base min-h-[44px]">
-              <span>View all services</span>
-              <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-[#D8DEE8] border-t border-b border-[#D8DEE8]">
-            {servicesList.map((service, idx) => {
-              const title = service.title || service.name || service.slug;
-              return (
                 <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="group py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#F7F5F0]/60 transition-colors px-2 -mx-2"
+                  href="#products"
+                  className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm sm:text-base font-bold text-[var(--theme-text-primary)] border border-[var(--theme-border)] bg-[var(--theme-bg-surface)] hover:bg-[var(--theme-bg-surface-hover)] hover:border-[var(--theme-border-strong)] transition-all duration-200"
                 >
-                  <span className="md:col-span-1 font-mono text-xs text-[#2563EB]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="md:col-span-4 text-lg sm:text-xl font-semibold text-[#0A1628]">
-                    {title}
-                  </h3>
-                  <p className="md:col-span-6 text-base text-[#5B6779]">
-                    {service.summary || service.description}
-                  </p>
-                  <span className="md:col-span-1 md:text-right inline-flex items-center justify-end text-[#2563EB]">
-                    <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                  </span>
+                  Explore Our Products
                 </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* 5. OWN PRODUCTS */}
-      <section className="border-t border-[#D8DEE8] bg-[#F7F5F0]">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="editorial-label">Our products</p>
-              <h2 className="editorial-h2">Software we run ourselves</h2>
-            </div>
-            <Link href="/products" className="editorial-link text-base min-h-[44px]">
-              <span>Explore products</span>
-              <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-            </Link>
-          </div>
+              <div className="pt-4 flex items-center gap-3 text-xs font-extrabold tracking-[0.22em] uppercase text-[var(--theme-text-secondary)]/60">
+                <span className="text-[var(--theme-text-primary)]">IDEAS</span>
+                <span className="text-[var(--theme-accent)] font-black">•</span>
+                <span className="text-[var(--theme-text-primary)]">PRODUCTS</span>
+                <span className="text-[var(--theme-accent)] font-black">•</span>
+                <span className="text-[var(--theme-text-primary)]">IMPACT</span>
+              </div>
+            </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {finalProducts.map((product) => {
-              const title = product.title || product.name || product.slug;
-              const img = product.mediaItems?.[0]?.url || product.images?.[0] || '';
-              return (
-                <div
-                  key={product.slug}
-                  className="bg-white border border-[#D8DEE8] rounded-[16px] overflow-hidden flex flex-col justify-between"
-                >
-                  {img && (
-                    <div className="relative aspect-[16/9] w-full bg-[#F7F5F0] border-b border-[#D8DEE8] overflow-hidden">
-                      <Image
-                        src={optimizeCloudinaryUrl(img, 1000)}
-                        alt={product.mediaItems?.[0]?.altText || `${title} dashboard`}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 640px"
-                        className="object-cover object-top"
-                      />
+            {/* Right Column: Original MRM Ecosystem Floating Card (Refined with Clear Frosted Glass) */}
+            <div className="lg:col-span-5 relative">
+              <div className="clear-glass rounded-3xl p-6 sm:p-7 relative z-10 shadow-2xl">
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--theme-border)]/40">
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--theme-accent)]">
+                      MRM InfoTech Ecosystem
+                    </span>
+                    <h2 className="text-lg font-extrabold text-[var(--theme-text-primary)] mt-0.5">
+                      Products &amp; Custom Engineering
+                    </h2>
+                  </div>
+                  <div className="w-10 h-10 rounded-xl bg-[var(--theme-accent)] text-[var(--theme-accent-text)] flex items-center justify-center font-black text-lg shadow-md shadow-[var(--theme-accent-glow)]">
+                    M
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Layers className="w-5 h-5" />
                     </div>
-                  )}
-                  <div className="p-7 space-y-4">
-                    <div className="flex items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5B6779]">
-                      <span>Our product · Bangladesh</span>
-                      <span className="text-[#0A1628]">{product.stage || 'LIVE'}</span>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Education Platforms</h3>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
+                          EduManage BD
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Academic operations &amp; Multi-Institution Website Platform.
+                      </p>
                     </div>
-                    <h3 className="text-2xl font-semibold tracking-tight text-[#0A1628]">
-                      {title}
-                    </h3>
-                    <p className="text-base text-[#5B6779] leading-relaxed">
-                      {product.summary || product.description || product.tagline}
-                    </p>
-                    <div className="pt-2 flex flex-wrap items-center gap-6">
-                      <Link
-                        href={`/products/${product.slug}`}
-                        className="editorial-link text-sm min-h-[44px]"
-                      >
-                        <span>View product</span>
-                        <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href={`/start-project?subject=${encodeURIComponent(`Demo request: ${title}`)}`}
-                        className="text-sm font-medium text-[#5B6779] hover:text-[#0A1628] min-h-[44px] inline-flex items-center"
-                      >
-                        Request demo
-                      </Link>
+                  </div>
+
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Cpu className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Healthcare Systems</h3>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
+                          MediSheba BD
+                        </span>
+                      </div>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Diagnostic centre &amp; healthcare service management software.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="clear-glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] shrink-0">
+                      <Code2 className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-[var(--theme-text-primary)]">Client Digital Solutions</h3>
+                      <p className="text-xs text-[var(--theme-text-secondary)] mt-1">
+                        Custom software, web applications, SaaS &amp; digital marketing.
+                      </p>
                     </div>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="mt-5 pt-4 border-t border-[var(--theme-border)]/40 flex items-center justify-between text-xs font-semibold text-[var(--theme-text-secondary)]">
+                  <span>Architecture &amp; Security</span>
+                  <span className="text-[var(--theme-accent)] font-bold font-mono">
+                    PostgreSQL • NestJS • Next.js
+                  </span>
+                </div>
+              </div>
+
+              {/* Floating Secondary Clear Glass Badge */}
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 z-20 clear-glass-pill rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl">
+                <div className="w-8 h-8 rounded-xl bg-[var(--theme-accent)]/20 text-[var(--theme-accent)] flex items-center justify-center">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-extrabold text-[var(--theme-text-primary)]">
+                    SaaS Products + Client Solutions
+                  </p>
+                  <p className="text-[11px] text-[var(--theme-text-secondary)]">
+                    Engineered for real-world business impact
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Hero Section Live Ecosystem Marquee: Company -> Product -> Service 1 -> Service 2 (Flows Right to Left) */}
+          <div className="w-full pt-1 pb-1">
+            <InfiniteMarquee speed={38} direction="left" pauseOnHover={true}>
+              {heroTickerItems.map((item) => {
+                if (item.type === 'company') {
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className="group inline-flex items-center gap-2 px-4 py-2 rounded-full shrink-0 transition-all duration-200 bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-600 text-white font-black text-xs shadow-[0_0_18px_rgba(37,99,235,0.45)] border border-blue-400/50 hover:scale-105 hover:shadow-[0_0_24px_rgba(34,211,238,0.6)] cursor-pointer"
+                      title="MRM InfoTech — Dual-Engine Technology Company"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                      <span className="text-cyan-200 text-xs drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]">✦</span>
+                      <span className="tracking-wider uppercase font-black">{item.label}</span>
+                    </Link>
+                  );
+                }
+
+                if (item.type === 'product') {
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className="group inline-flex items-center gap-2 px-4 py-2 rounded-full shrink-0 transition-all duration-200 bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-extrabold text-xs shadow-[0_0_16px_rgba(29,78,216,0.35)] border border-blue-400/60 hover:scale-105 hover:shadow-[0_0_22px_rgba(59,130,246,0.55)] cursor-pointer"
+                      title={`Explore Product: ${item.label}`}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
+                      <span className="text-amber-300 text-xs drop-shadow-[0_0_6px_rgba(252,211,77,0.7)]">★</span>
+                      <span className="tracking-wide font-bold uppercase">{item.label}</span>
+                    </Link>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 px-4 py-2 rounded-full shrink-0 transition-all duration-200 clear-glass-pill bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] hover:text-[var(--theme-accent)] font-semibold text-xs border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)] shadow-xs hover:scale-105 hover:shadow-[0_0_16px_var(--theme-accent-subtle)] cursor-pointer"
+                    title={`Explore Service: ${item.label}`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
+                    <span className="text-[var(--theme-accent)] text-xs">✦</span>
+                    <span className="tracking-normal font-semibold">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </InfiniteMarquee>
+          </div>
+
+          {/* Lower Hero: The 3 Radiant Showcase Glass Cards (Sitting inside the glowing light beam) */}
+          <MrmHeroShowcaseTriad />
+        </div>
+      </AmbientSection>
+
+      {/* =====================================================================
+          SECTION 02 — ENTERPRISE TELEMETRY & TECH MARQUEE
+          ===================================================================== */}
+      <AmbientSection variant="horizon" className="py-14 z-10">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          {statTiles.length >= 2 && (
+            <div
+              className={`grid grid-cols-2 ${statTiles.length >= 4 ? 'md:grid-cols-4' : statTiles.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-5 pb-10 border-b border-[var(--theme-border)]/50`}
+            >
+              {statTiles.map((tile) => (
+                <div
+                  key={tile.label}
+                  className="p-6 rounded-3xl bg-[var(--theme-bg-surface)]/70 backdrop-blur-2xl border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)]/40 hover:shadow-[0_0_25px_var(--theme-accent-subtle)] transition-all group"
+                >
+                  <div className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] font-mono">
+                    <CountUp end={tile.value} suffix={tile.suffix} />
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--theme-accent)] mt-2">{tile.label}</p>
+                  <p className="text-[11px] text-[var(--theme-text-secondary)]/70 mt-0.5">{tile.caption}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="pt-8">
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--theme-text-secondary)]/60 mb-5 text-center">
+              ENGINEERED WITH MODERN ENTERPRISE TECH STACKS &amp; STANDARDS
+            </div>
+            <InfiniteMarquee speed={32} direction="left" pauseOnHover={true}>
+              {ENTERPRISE_MARQUEE_ITEMS.map((item, idx) => (
+                <div
+                  key={`${item.label}-${idx}`}
+                  className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full shrink-0 transition-all ${
+                    item.isBrand
+                      ? 'bg-[var(--theme-accent)] text-[var(--theme-accent-text)] font-black shadow-[0_0_16px_var(--theme-accent-glow)] border border-[var(--theme-accent)]'
+                      : 'clear-glass-pill text-[var(--theme-text-primary)]/90 border border-[var(--theme-border-glass)] hover:border-[var(--theme-accent)] hover:shadow-[0_0_14px_var(--theme-accent-subtle)]'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      item.isBrand ? 'bg-white animate-pulse' : 'bg-[var(--theme-accent)]'
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </InfiniteMarquee>
           </div>
         </div>
-      </section>
+      </AmbientSection>
 
-      {/* 6. PROCESS */}
-      <section className="border-t border-[#D8DEE8] bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="editorial-h2">How we work</h2>
-            <Link href="/process" className="editorial-link text-base min-h-[44px]">
-              <span>Full process</span>
-              <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+      {/* =====================================================================
+          SECTION 02 — COMPANY INTRODUCTION (EDITORIAL / ASYMMETRIC LAYOUT)
+          ===================================================================== */}
+      <CompanyIntroductionSection />
+
+      {/* =====================================================================
+          SECTION 03 — WHAT WE SOLVE (HORIZONTAL FEATURE BLOCKS)
+          ===================================================================== */}
+      <HorizontalWhatWeSolveSection />
+
+      {/* =====================================================================
+          SECTION 04 — OUR PRODUCTS (PRESERVED: STICKY STACKING PLATE CARDS)
+          Sticky Overlapping / Stacking Plate Cards System
+          ===================================================================== */}
+      <AmbientSection id="products" variant="dual-side" overflow="visible" className="py-24">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-text-primary)] tracking-widest uppercase border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
+                PROPRIETARY SAAS ECOSYSTEM
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] tracking-tight">
+                Our Flagship{' '}
+                <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                  Software Products
+                </span>
+              </h2>
+              <p className="text-base text-[var(--theme-text-secondary)]">
+                Purpose-built digital platforms solving real-world challenges in education, healthcare, and multi-institutional governance.
+              </p>
+            </div>
+
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[var(--theme-text-secondary)] hover:text-[var(--theme-accent)] hover:gap-3 transition-all"
+            >
+              <span>Explore All Products</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {PROCESS_STEPS.map((step) => (
-              <div key={step.num} className="border-t border-[#D8DEE8] pt-5 space-y-2.5">
-                <span className="font-mono text-xs text-[#2563EB]">{step.num}</span>
-                <h3 className="text-xl font-semibold text-[#0A1628]">{step.title}</h3>
-                <p className="text-sm text-[#0A1628] leading-relaxed">{step.mrm}</p>
-                <p className="text-sm text-[#5B6779] leading-relaxed">
-                  You provide: {step.client}
-                </p>
+          {/* Sticky Stacking Plate Cards Container with Live Screenshot Carousel */}
+          <StackedProductShowcase products={products} />
+        </div>
+      </AmbientSection>
+
+      {/* =====================================================================
+          SECTION 05 — OUR SERVICES (#services)
+          Strictly first 6 services as requested, followed by prominent CTA banner
+          ===================================================================== */}
+      <AmbientSection id="services" variant="top-spotlight" className="py-24">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-text-primary)] tracking-widest uppercase border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
+                OUR SERVICES
               </div>
-            ))}
+              <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] tracking-tight leading-tight">
+                From Digital Ideas to{' '}
+                <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                  Fully Built
+                </span>{' '}
+                Solutions.
+              </h2>
+              <p className="text-base text-[var(--theme-text-secondary)]">
+                Whether you need a modern website, custom software, a scalable web application, or support for your digital growth, we turn your requirements into practical solutions.
+              </p>
+            </div>
+
+            <CTAButton
+              href="/services"
+              className="shrink-0 shadow-[0_0_20px_var(--theme-accent-glow)]"
+            >
+              Explore All Services <ArrowRight className="w-4 h-4 ml-1 inline-block" />
+            </CTAButton>
           </div>
 
-          <ProcessOverlapStrip />
+          {/* Modern Interactive Services Bento Grid with Bespoke Micro-Graphics */}
+          <ModernServicesSection services={services} />
         </div>
-      </section>
+      </AmbientSection>
 
-      {/* 7. FOUNDER STRIP */}
-      <section className="border-t border-[#D8DEE8] bg-[#F7F5F0]">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            {founderPhoto && (
-              <div className="md:col-span-3">
-                <div className="relative aspect-[4/5] w-44 sm:w-56 rounded-[16px] overflow-hidden border border-[#D8DEE8] bg-white">
-                  <Image
-                    src={optimizeCloudinaryUrl(founderPhoto, 600)}
-                    alt={`${founderName}, ${founderRole}`}
-                    fill
-                    loading="lazy"
-                    sizes="224px"
-                    className="object-cover"
-                  />
+      {/* =====================================================================
+          SECTION 06 — FEATURED PROJECTS / EDITORIAL PORTFOLIO GRID
+          ===================================================================== */}
+      <FeaturedProjectsPortfolioSection projects={featuredProjects} />
+
+      {/* =====================================================================
+          CLIENT TESTIMONIALS & VERIFIED ENDORSEMENTS
+          Positioned between Featured Projects / Case Studies and Why Choose MRM
+          ===================================================================== */}
+      {homepageConfig.testimonials.enabled && apiTestimonials && apiTestimonials.length > 0 && (
+        <ClientTestimonials
+          testimonials={[...apiTestimonials]
+            .sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)))
+            .slice(0, Math.min(12, Math.max(1, homepageConfig.testimonials.maxItems || 6)))}
+          eyebrow={homepageConfig.testimonials.eyebrow}
+          heading={homepageConfig.testimonials.heading}
+          description={homepageConfig.testimonials.description}
+        />
+      )}
+
+      {/* =====================================================================
+          SECTION 07 — WHY CHOOSE MRM INFOTECH (SPLIT LAYOUT WITH FEATURE LIST)
+          ===================================================================== */}
+      <WhyChooseMrmSection />
+
+      {/* =====================================================================
+          SECTION 08 — HOW WE WORK (6-STEP SEQUENTIAL TIMELINE)
+          ===================================================================== */}
+      <HorizontalWorkflowSection />
+
+      {/* =====================================================================
+          SECTION 09 — TECHNOLOGY & EXPERTISE (MINIMAL TECHNOLOGY LOGO WALL)
+          ===================================================================== */}
+      <TechnologyLogoWallSection />
+
+      {/* =====================================================================
+          SECTION 10 — OUR TEAM & LEADERSHIP
+          First 4 real team members, rank-ordered, with link to full roster
+          ===================================================================== */}
+      {activeTeam && activeTeam.length > 0 && (
+        <AmbientSection id="team" variant="dual-side" className="py-24">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+              <div className="max-w-2xl space-y-3">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-text-primary)] tracking-widest uppercase border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-pulse" />
+                  THE MINDS BEHIND THE CODE
                 </div>
-              </div>
-            )}
-            <div className={`${founderPhoto ? 'md:col-span-9' : 'md:col-span-10'} space-y-3`}>
-              <p className="editorial-label">
-                {founderName} · {founderRole} · Sylhet
-              </p>
-              <p className="text-xl sm:text-2xl font-medium text-[#0A1628] leading-snug max-w-3xl">
-                {founderBio}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. FAQ (3 Q+A) + FINAL CTA (Night Panel) */}
-      <section className="border-t border-[#D8DEE8] bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            <div className="lg:col-span-4 space-y-2">
-              <p className="editorial-label">Questions</p>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0A1628]">
-                Before we start
-              </h2>
-            </div>
-            <div className="lg:col-span-8">
-              <HomeFaqAccordion items={faqsList} />
-            </div>
-          </div>
-
-          <div className="bg-[#071426] text-[#F7F5F0] rounded-[16px] p-8 sm:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#94A3B8]">
-                Direct with {founderName} · Get a quote
-              </p>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-[#F7F5F0]">
-                Have a website or software project to scope?
-              </h2>
-              {companyEmail && (
-                <p className="text-base text-[#94A3B8]">
-                  Email directly:{' '}
-                  <a
-                    href={`mailto:${companyEmail}`}
-                    className="text-[#F7F5F0] underline underline-offset-4"
-                  >
-                    {companyEmail}
-                  </a>
+                <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] tracking-tight">
+                  Driven by Ideas.{' '}
+                  <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                    United by Vision.
+                  </span>
+                </h2>
+                <p className="text-base text-[var(--theme-text-secondary)]">
+                  Meet the engineers, architects, and product builders driving MRM InfoTech.
                 </p>
-              )}
-              {replyPromise && (
-                <p className="text-sm text-[#94A3B8]">{replyPromise}</p>
-              )}
-            </div>
+              </div>
 
-            <div className="shrink-0">
               <Link
-                href="/start-project"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-base font-semibold px-8 min-h-[48px] transition-colors"
+                href="/team"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[var(--theme-accent)] hover:underline shrink-0"
               >
-                <span>Start a project</span>
-                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                <span>View Full Team Roster</span>
+                <ArrowRight className="w-4 h-4 ml-1 inline-block" />
               </Link>
             </div>
+
+            <ExecutiveTeamShowcase members={activeTeam.slice(0, 4)} variant="home" />
+          </div>
+        </AmbientSection>
+      )}
+
+      {/* =====================================================================
+          SECTION 11 — INSIGHTS & UPDATES (EDITORIAL BLOG LAYOUT)
+          ===================================================================== */}
+      <InsightsEditorialSection posts={latestPosts} />
+
+      {/* =====================================================================
+          COMMON QUESTIONS ACCORDION
+          ===================================================================== */}
+      {apiFaqs && apiFaqs.length > 0 && (
+        <AmbientSection variant="center-orb" className="py-24">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-text-primary)] tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
+                COMMON QUESTIONS
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] tracking-tight">
+                Questions Before We{' '}
+                <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                  Get Started?
+                </span>
+              </h2>
+              <p className="text-base text-[var(--theme-text-secondary)]">
+                Find answers to common questions about our products, services, development approach, and working with MRM InfoTech.
+              </p>
+            </div>
+
+            <HomeFaqAccordion items={apiFaqs} />
+          </div>
+        </AmbientSection>
+      )}
+
+      {/* =====================================================================
+          SECTION 11 — FINAL CALL TO ACTION (FULL-WIDTH PREMIUM CTA)
+          ===================================================================== */}
+      <AmbientSection variant="dual-side" className="py-24 sm:py-32">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="rounded-3xl border border-[var(--theme-border-glass)] bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-2xl p-8 sm:p-16 text-center max-w-4xl mx-auto shadow-2xl space-y-6">
+            <span className="inline-block px-4 py-1.5 rounded-full clear-glass-pill text-[var(--theme-accent)] text-xs font-extrabold uppercase tracking-widest">
+              LET&apos;S CREATE SOMETHING MEANINGFUL
+            </span>
+
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[var(--theme-text-primary)] tracking-tight leading-tight">
+              Have a Project in Mind? <br className="hidden sm:inline" />
+              <span className="font-serif italic font-normal text-[var(--theme-accent)] neon-text-glow">
+                Let&apos;s Build It Together.
+              </span>
+            </h2>
+
+            <p className="text-[var(--theme-text-secondary)] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+              Let&apos;s build something meaningful together. Turn your ideas into powerful digital solutions with MRM InfoTech.
+            </p>
+
+            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <CTAButton
+                size="lg"
+                href="/start-project"
+                className="shadow-[0_0_32px_var(--theme-accent-glow)]"
+              >
+                Start a Project <ArrowRight className="w-4 h-4 ml-1 inline-block" />
+              </CTAButton>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-xl px-8 py-3.5 text-sm font-bold text-[var(--theme-text-primary)] border border-white/20 bg-white/[0.04] backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all duration-200"
+              >
+                Contact Us
+              </Link>
+            </div>
+
+            {/* Enterprise Trust Badges */}
+            <div className="pt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[var(--theme-text-secondary)] border-t border-[var(--theme-border-glass)]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)]">
+                <Zap className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> 24hr Direct Architect Response
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)]">
+                <Lock className="w-3.5 h-3.5 text-emerald-400" /> Strict Enterprise NDA &amp; IP Protection
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--theme-accent)]" /> Sovereign BD Infrastructure
+              </span>
+            </div>
           </div>
         </div>
-      </section>
-
-      <MobileStickyCta />
+      </AmbientSection>
     </div>
   );
 }

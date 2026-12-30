@@ -357,7 +357,7 @@ export function TeamForm({ initialData, onSaved, onCancel }: TeamFormProps) {
         <div className="flex flex-col sm:flex-row items-center gap-6 pt-2">
           {/* Circular Photo Container */}
           <div className="relative group shrink-0">
-            <div className="w-28 h-28 rounded-full p-1 bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] shadow-lg shadow-[#087FC4]/15 flex items-center justify-center">
+            <div className="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-[#087FC4] to-[#20B8D5] shadow-lg shadow-[#087FC4]/15 flex items-center justify-center">
               <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-[#0B1E3B] flex items-center justify-center relative">
                 {photo ? (
                   <img
@@ -400,7 +400,7 @@ export function TeamForm({ initialData, onSaved, onCancel }: TeamFormProps) {
               type="button"
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white text-xs font-bold shadow-md shadow-[#087FC4]/20 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white text-xs font-bold shadow-md shadow-[#087FC4]/20 transition-all cursor-pointer disabled:opacity-50"
             >
               {isUploading ? (
                 <>
@@ -607,7 +607,7 @@ export function TeamForm({ initialData, onSaved, onCancel }: TeamFormProps) {
         <button
           type="submit"
           disabled={isSubmitting || isUploading}
-          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white text-xs font-black shadow-md shadow-[#087FC4]/25 transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white text-xs font-black shadow-md shadow-[#087FC4]/25 transition-all cursor-pointer disabled:opacity-50"
         >
           {isSubmitting ? (
             <>

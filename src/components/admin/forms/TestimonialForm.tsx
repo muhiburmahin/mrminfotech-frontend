@@ -617,7 +617,7 @@ export function TestimonialForm({ initialData, onSaved, onCancel }: TestimonialF
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center gap-2 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-6 py-2.5 text-xs font-bold text-white shadow-md transition-all disabled:opacity-60 cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-6 py-2.5 text-xs font-bold text-white shadow-md transition-all disabled:opacity-60 cursor-pointer"
           >
             {isSubmitting ? (
               <>

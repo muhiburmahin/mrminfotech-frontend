@@ -70,7 +70,7 @@ function ProjectVisual({ project, priority = false }: { project: ProjectItem; pr
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--theme-bg-surface)] from-[var(--theme-accent)]/15 to-transparent"
+          className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[var(--theme-accent)]/15 to-transparent"
         >
           <FolderGit2 className="h-9 w-9 text-[var(--theme-accent)]" />
           <span className="px-6 text-center text-xs font-bold uppercase tracking-widest text-[var(--theme-text-muted)]">

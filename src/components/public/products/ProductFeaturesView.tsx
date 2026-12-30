@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Compass, Users, Activity, CreditCard, Layers, Shield, Smartphone, Globe, Palette, FileText, Settings } from 'lucide-react';
+import { Sparkles, Users, Activity, CreditCard, Layers, Shield, Smartphone, Globe, Palette, FileText, Settings } from 'lucide-react';
 import type { ProductFeatureItem } from '@/types/product.types';
 
 interface ProductFeaturesViewProps {
@@ -49,7 +49,7 @@ export default function ProductFeaturesView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-xs font-bold uppercase tracking-wider text-[var(--theme-accent)] mb-3">
-            <Compass className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Architecture Capabilities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-[var(--theme-text-primary)] tracking-tight">

@@ -335,7 +335,7 @@ export default function BlogPostReadingView({ post, recentPosts }: BlogPostReadi
               </h3>
               <p className="text-xs text-[var(--theme-text-secondary)] leading-relaxed">
                 The engineering team at MRM InfoTech designs high-performance cloud applications, multi-tenant databases,
-                and scalable software solutions for institutional enterprises in Sylhet, Bangladesh.
+                and scalable software solutions for institutional enterprises in Dhaka, Bangladesh.
               </p>
               <div className="pt-2 flex items-center justify-center sm:justify-start gap-3">
                 <Link

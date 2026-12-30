@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Users, Plus, RefreshCw, ArrowUp, ArrowDown, Edit, Trash2, CheckCircle2, Compass, Mail, ShieldCheck, Eye, EyeOff } from 'lucide-react';
+import { Users, Plus, RefreshCw, ArrowUp, ArrowDown, Edit, Trash2, CheckCircle2, Sparkles, Mail, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '@/components/public/shared/SocialIcons';
 import {
   getAdminTeamMembers,
@@ -207,7 +207,7 @@ export default function AdminTeamPage() {
           <button
             type="button"
             onClick={handleAddNew}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white text-xs font-bold shadow-md shadow-[#087FC4]/20 hover:opacity-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] text-white text-xs font-bold shadow-md shadow-[#087FC4]/20 hover:opacity-95 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Member</span>
@@ -269,7 +269,7 @@ export default function AdminTeamPage() {
         <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1E3557] flex items-center justify-between">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#087FC4] dark:text-[#20B8D5]" />
+              <Sparkles className="w-4 h-4 text-[#087FC4] dark:text-[#20B8D5]" />
               Team Roster ({teamMembers.length})
             </h2>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -334,7 +334,7 @@ export default function AdminTeamPage() {
                     </div>
 
                     {/* Circular Avatar with Gradient Ring */}
-                    <div className="w-14 h-14 rounded-full p-0.5 bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] shrink-0 shadow-sm flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-[#087FC4] to-[#20B8D5] shrink-0 shadow-sm flex items-center justify-center">
                       <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-[#0B1E3B] flex items-center justify-center">
                         {photo ? (
                           <img src={photo} alt={name} className="w-full h-full object-cover rounded-full" />

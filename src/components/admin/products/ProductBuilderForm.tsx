@@ -516,7 +516,7 @@ export function ProductBuilderForm({
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden mb-10 animate-in fade-in duration-200">
       {/* Builder Header Bar */}
-      <div className="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 sticky top-0 z-20">
+      <div className="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 backdrop-blur-md sticky top-0 z-20">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20">

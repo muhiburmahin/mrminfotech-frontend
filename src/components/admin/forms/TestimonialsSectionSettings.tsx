@@ -124,7 +124,7 @@ export function TestimonialsSectionSettings() {
           type="button"
           onClick={save}
           disabled={saving}
-          className="flex items-center gap-2 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#103B68] px-4 py-2 text-xs font-bold text-white disabled:opacity-60 cursor-pointer"
+          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#103B68] px-4 py-2 text-xs font-bold text-white disabled:opacity-60 cursor-pointer"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           Save Section

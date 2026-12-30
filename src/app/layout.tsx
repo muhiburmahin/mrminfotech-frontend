@@ -1,42 +1,40 @@
 import type { Metadata } from 'next';
-import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { AnalyticsLoader } from '@/components/AnalyticsLoader';
 import { ConsentBanner } from '@/components/ConsentBanner';
+import { DesignSystemProvider } from '@/components/providers/DesignSystemProvider';
+import { DEFAULT_THEME_ID, isValidThemeId, ThemeId } from '@/lib/theme/themes';
 
-const interTight = Inter_Tight({
-  variable: '--font-inter-tight',
+const geistSans = Geist({
+  variable: '--font-geist-sans',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
   subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mrminfotech.com'),
   title: {
-    default: 'MRM InfoTech — Custom Websites, Booking Systems & Software Studio',
+    default: 'MRM InfoTech — IDEAS • PRODUCTS • IMPACT | Enterprise Software & Cloud Platforms',
     template: '%s | MRM InfoTech',
   },
   description:
-    'MRM InfoTech is an engineering studio in Sylhet, Bangladesh building custom websites, booking systems, e-commerce, and SaaS platforms for businesses in the US, UK, Canada, and Australia.',
+    'MRM InfoTech develops cloud SaaS platforms (EduManage BD, MediSheba BD) and engineers mission-critical enterprise software solutions in Bangladesh.',
   keywords: [
     'MRM InfoTech',
-    'Custom Websites',
-    'Booking Systems',
-    'E-commerce Development',
-    'Custom Software',
     'EduManage BD',
     'MediSheba BD',
-    'Sylhet Bangladesh Software Studio',
+    'Enterprise Software Bangladesh',
+    'Custom Software Development',
+    'NestJS Next.js Engineering',
+    'SaaS Architecture',
+    'ERP Systems Dhaka',
   ],
   authors: [{ name: 'MRM InfoTech', url: 'https://mrminfotech.com' }],
   creator: 'MRM InfoTech',
@@ -57,37 +55,89 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://mrminfotech.com',
     siteName: 'MRM InfoTech',
-    title: 'MRM InfoTech — Custom Websites, Booking Systems & Software Studio',
+    title: 'MRM InfoTech — IDEAS • PRODUCTS • IMPACT',
     description:
-      'Hand-built websites, e-commerce, booking systems, and custom software from Sylhet, Bangladesh.',
+      'Proprietary cloud SaaS platforms and mission-critical enterprise engineering in Bangladesh.',
     images: [{ url: '/banner.jpg', width: 1024, height: 390, alt: 'MRM InfoTech' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MRM InfoTech — Custom Websites, Booking Systems & Software Studio',
+    title: 'MRM InfoTech — IDEAS • PRODUCTS • IMPACT',
     description:
-      'Hand-built websites, e-commerce, booking systems, and custom software from Sylhet, Bangladesh.',
+      'Proprietary cloud SaaS platforms and mission-critical enterprise engineering in Bangladesh.',
     images: ['/banner.jpg'],
   },
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/logo-icon.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/favicon.svg',
+    shortcut: '/favicon-32x32.png',
     apple: '/apple-touch-icon.png',
   },
 };
 
-export default function RootLayout({
+// Immediate blocking script to prevent FOUC (Flash of Unstyled Content)
+const themeInitScript = `
+  (function() {
+    try {
+      var savedTheme = localStorage.getItem('mrm_active_theme_id');
+      var validThemes = ['mrm-brand-cyan', 'midnight-lime', 'classic-navy-coral', 'forest-purple', 'it-blue'];
+      if (savedTheme && validThemes.indexOf(savedTheme) !== -1) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } else {
+        document.documentElement.setAttribute('data-theme', 'it-blue');
+      }
+      var savedMode = localStorage.getItem('mrm_theme_mode');
+      if (savedMode === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.documentElement.setAttribute('data-mode', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+        document.documentElement.setAttribute('data-mode', 'dark');
+      }
+    } catch (e) {}
+  })();
+`;
+
+async function getActiveTheme(): Promise<ThemeId> {
+  try {
+    const apiUrl =
+      process.env.INTERNAL_API_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      'http://localhost:5000/api/v1';
+    const res = await fetch(`${apiUrl}/site-settings`, {
+      next: { revalidate: 3600, tags: ['site-settings'] },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const settings = Array.isArray(json.data) ? json.data : Array.isArray(json) ? json : [];
+      const themeSetting = settings.find((s: { key: string }) => s.key === 'theme.active');
+      if (themeSetting?.value && isValidThemeId(themeSetting.value)) {
+        return themeSetting.value as ThemeId;
+      }
+    }
+  } catch {
+    // Backend offline or building statically
+  }
+  return DEFAULT_THEME_ID;
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialTheme = await getActiveTheme();
+
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+      data-theme={initialTheme}
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
       suppressHydrationWarning
     >
       <head>
@@ -96,22 +146,27 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://mrm-backend.vercel.app" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://mrm-backend.vercel.app" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#0A1628] font-sans antialiased selection:bg-[#2563EB] selection:text-white"
+        className="min-h-screen flex flex-col bg-[var(--theme-bg-canvas)] text-[var(--theme-text-primary)] font-sans antialiased selection:bg-[var(--theme-accent)] selection:text-[var(--theme-accent-text)] transition-colors duration-150"
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--theme-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to main content
         </a>
         <AnalyticsLoader />
         <ConsentBanner />
-        <LanguageProvider>
-          <ThemeProvider>{children}</ThemeProvider>
-        </LanguageProvider>
+        <ThemeProvider initialThemeId={initialTheme}>
+          <DesignSystemProvider>
+            <LanguageProvider>
+              {children}
+            </LanguageProvider>
+          </DesignSystemProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

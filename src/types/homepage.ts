@@ -45,6 +45,19 @@ export interface ProductsSectionConfig {
   enabled: boolean;
 }
 
+export interface WhyChoosePoint {
+  title: string;
+  desc: string;
+}
+
+export interface WhyChooseUsConfig {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  points: WhyChoosePoint[];
+  enabled: boolean;
+}
+
 export interface FeaturedProjectsConfig {
   eyebrow: string;
   heading: string;
@@ -128,6 +141,7 @@ export interface HomepageConfig {
   companyIntro: CompanyIntroConfig;
   services: ServicesSectionConfig;
   products: ProductsSectionConfig;
+  whyChooseUs: WhyChooseUsConfig;
   featuredProjects: FeaturedProjectsConfig;
   workProcess: WorkProcessConfig;
   techExpertise: TechExpertiseConfig;
@@ -199,6 +213,39 @@ export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
       'We develop technology products that address practical needs across different industries, helping organizations manage their operations and deliver better experiences.',
     ctaText: 'Explore All Products',
     ctaUrl: '/products',
+    enabled: true,
+  },
+  whyChooseUs: {
+    eyebrow: 'WHY MRM INFOTECH',
+    heading: 'A Practical Approach to Better Digital Solutions.',
+    description:
+      'We focus on understanding real requirements, choosing suitable technologies, and building solutions that deliver practical value.',
+    points: [
+      {
+        title: 'Purpose-Driven Solutions',
+        desc: 'Built specifically around your core operational challenges.',
+      },
+      {
+        title: 'Quality-Focused Development',
+        desc: 'Clean code architecture, automated testing, and long-term maintainability.',
+      },
+      {
+        title: 'Modern Technology',
+        desc: 'Battle-tested TypeScript, Next.js, NestJS, and PostgreSQL.',
+      },
+      {
+        title: 'Client-Focused Approach',
+        desc: 'Transparent milestones, regular updates, and direct technical communication.',
+      },
+      {
+        title: 'Scalable Thinking',
+        desc: 'Engineered to support organizational growth without brittle rewrites.',
+      },
+      {
+        title: 'Continuous Improvement',
+        desc: 'Proactive maintenance, SLA guarantees, and ongoing support.',
+      },
+    ],
     enabled: true,
   },
   featuredProjects: {

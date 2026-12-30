@@ -7,7 +7,7 @@ import {
   Cpu,
   TrendingUp,
   GraduationCap,
-  Compass,
+  Sparkles,
   ShieldCheck,
   Briefcase,
   CheckCircle2,
@@ -67,7 +67,7 @@ export default async function CareersPage() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
-              <Compass className="w-3.5 h-3.5 animate-pulse" />
+              <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span>CAREERS AT MRM INFOTECH • ENGINEERING CULTURE</span>
             </div>
 
@@ -167,7 +167,7 @@ export default async function CareersPage() {
               {jobs.map((job: { slug: string; title?: string; type?: string; location?: string; department?: string }) => {
                 const title = job.title || 'Engineering Role';
                 const type = job.type || 'FULL_TIME';
-                const location = job.location || 'Sylhet, Bangladesh';
+                const location = job.location || 'Dhaka, Bangladesh';
                 const dept = job.department || 'Engineering';
 
                 return (

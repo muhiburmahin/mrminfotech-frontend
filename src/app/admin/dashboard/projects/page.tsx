@@ -16,7 +16,7 @@ import {
   AdminProjectPayload,
   ProjectScreenshotItem,
 } from '@/lib/api/admin';
-import { FolderGit2, ExternalLink, Edit, Trash2, Plus, RefreshCw, Code2, CheckCircle2, Compass, ArrowUp, ArrowDown, Save, XCircle, Loader2, Upload, Image as ImageIcon, Calendar, Cpu, Search, Eye, Star, Check, X, FileText, Filter } from 'lucide-react';
+import { FolderGit2, ExternalLink, Edit, Trash2, Plus, RefreshCw, Code2, CheckCircle2, Sparkles, ArrowUp, ArrowDown, Save, XCircle, Loader2, Upload, Image as ImageIcon, Calendar, Cpu, Search, Eye, Star, Check, X, FileText, Filter } from 'lucide-react';
 
 interface ProjectTranslationRecord {
   locale?: string;
@@ -699,7 +699,7 @@ export default function AdminProjectsPage() {
               resetForm();
               formRef.current?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="px-4 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white font-bold text-xs shadow-md inline-flex items-center gap-1.5 hover:opacity-95 transition-opacity"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] text-white font-bold text-xs shadow-md inline-flex items-center gap-1.5 hover:opacity-95 transition-opacity"
           >
             <Plus className="w-4 h-4" />
             <span>New Project Showcase</span>
@@ -831,7 +831,7 @@ export default function AdminProjectsPage() {
         <div className="px-6 py-4 border-b border-slate-200 dark:border-[#1E3557] flex items-center justify-between">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#087FC4] dark:text-[#20B8D5]" />
+              <Sparkles className="w-4 h-4 text-[#087FC4] dark:text-[#20B8D5]" />
               Projects Catalog ({filteredProjects.length} of {projects.length})
             </h2>
             <p className="text-[11px] text-slate-400 mt-0.5">
@@ -904,7 +904,7 @@ export default function AdminProjectsPage() {
                       </button>
                     </div>
 
-                    <div className="w-12 h-12 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#087FC4] to-[#20B8D5] text-white flex items-center justify-center shrink-0 shadow-sm">
                       <FolderGit2 className="w-6 h-6" />
                     </div>
 
@@ -1074,7 +1074,7 @@ export default function AdminProjectsPage() {
               { id: 4, label: `4. Gallery (${screenshots.length})`, icon: ImageIcon },
               { id: 5, label: '5. Tech Stack', icon: Cpu },
               { id: 6, label: '6. Case Study & Metrics', icon: FileText },
-              { id: 7, label: '7. SEO & Publish', icon: Compass },
+              { id: 7, label: '7. SEO & Publish', icon: Sparkles },
             ].map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -1085,7 +1085,7 @@ export default function AdminProjectsPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white shadow-xs'
+                      ? 'bg-gradient-to-r from-[#087FC4] to-[#20B8D5] text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#07162C]'
                   }`}
                 >
@@ -1157,7 +1157,7 @@ export default function AdminProjectsPage() {
                     type="text"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    placeholder="e.g. Sylhet Education Board / Private Enterprise"
+                    placeholder="e.g. Dhaka Education Board / Private Enterprise"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-[#087FC4]"
                   />
                 </div>
@@ -1228,7 +1228,7 @@ export default function AdminProjectsPage() {
                       type="url"
                       value={coverImageUrl}
                       onChange={(e) => setCoverImageUrl(e.target.value)}
-                      placeholder="https://cdn.mrminfotech.com/preview.png"
+                      placeholder="https://images.unsplash.com/..."
                       className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B1E3B] border border-slate-200 dark:border-[#1E3557] text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#087FC4]"
                     />
                   </div>
@@ -1470,7 +1470,7 @@ export default function AdminProjectsPage() {
                     type="button"
                     disabled={isUploadingScreenshots}
                     onClick={() => multiFileInputRef.current?.click()}
-                    className="px-4 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white text-xs font-bold shadow-xs hover:opacity-95 transition-opacity inline-flex items-center gap-2"
+                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] text-white text-xs font-bold shadow-xs hover:opacity-95 transition-opacity inline-flex items-center gap-2"
                   >
                     {isUploadingScreenshots ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -2124,7 +2124,7 @@ export default function AdminProjectsPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#087FC4]/25 hover:opacity-95 disabled:opacity-50 inline-flex items-center gap-2 cursor-pointer transition-all"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#087FC4]/25 hover:opacity-95 disabled:opacity-50 inline-flex items-center gap-2 cursor-pointer transition-all"
               >
                 {isSubmitting ? (
                   <>

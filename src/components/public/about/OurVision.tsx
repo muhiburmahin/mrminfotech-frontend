@@ -31,7 +31,7 @@ export default function OurVision() {
           {/* Ambient Inner Gradient Accent */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-[var(--theme-bg-surface)] from-transparent via-[var(--theme-accent)] to-transparent opacity-80"
+            className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[var(--theme-accent)] to-transparent opacity-80"
           />
 
           {/* Left Column: Vision Statement & Strategic Horizons (8 cols) */}

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Compass, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import { ArrowRight, Sparkles, ShieldCheck, Cpu, Layers } from 'lucide-react';
 import { CorporateReveal, CorporateStaggerGrid, CorporateStaggerItem } from '@/components/ui/animations';
 
 export default function WhoWeAre() {
@@ -21,7 +21,7 @@ export default function WhoWeAre() {
           {/* Left Column: Editorial Headline, Story & Metrics */}
           <CorporateReveal direction="up" delay={0.05} className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/80 text-[var(--theme-accent)] text-xs font-bold tracking-widest uppercase shadow-sm">
-              <Compass className="w-3.5 h-3.5 animate-pulse" />
+              <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span>ABOUT MRM INFOTECH • DUAL-ENGINE ARCHITECTURE</span>
             </div>
 
@@ -99,7 +99,7 @@ export default function WhoWeAre() {
               {/* Outer Decorative Glow Border */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-3xl bg-[var(--theme-bg-surface)] from-[var(--theme-accent)]/20 to-transparent blur-xl opacity-70"
+                className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[var(--theme-accent)]/20 to-transparent blur-xl opacity-70"
               />
 
               <div className="p-7 sm:p-9 rounded-3xl mrm-glass-card relative z-10 space-y-6">

@@ -10,7 +10,7 @@ import {
   Maximize2,
   X,
   Layers,
-  Compass,
+  Sparkles,
 } from 'lucide-react';
 import type { ProductMediaItem } from '@/types/product.types';
 
@@ -93,17 +93,17 @@ export default function ProductInteractiveGallery({
         />
 
         {/* Ambient Gradient Overlay */}
-        <div className="absolute inset-0 bg-[var(--theme-bg-surface)] from-black/80 via-transparent to-black/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
 
         {/* Top Badges */}
         <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-black/60 text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 border border-emerald-500/30">
+          <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 border border-emerald-500/30">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse" />
             {stage}
           </span>
           {currentItem.mediaType && (
-            <span className="px-3 py-1 rounded-full bg-[var(--theme-accent)]/90 text-[11px] font-bold text-[var(--theme-accent-text)] shadow-sm flex items-center gap-1.5">
-              <Compass className="w-3 h-3" />
+            <span className="px-3 py-1 rounded-full bg-[var(--theme-accent)]/90 backdrop-blur-md text-[11px] font-bold text-[var(--theme-accent-text)] shadow-sm flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3" />
               <span>{currentItem.mediaType}</span>
             </span>
           )}
@@ -111,13 +111,13 @@ export default function ProductInteractiveGallery({
 
         {/* Top Right Controls (Counter & Fullscreen) */}
         <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-mono border border-white/10">
+          <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-mono border border-white/10">
             {selectedIndex + 1} / {normalizedItems.length}
           </span>
           <button
             type="button"
             onClick={() => setIsLightboxOpen(true)}
-            className="p-2 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors cursor-pointer border border-white/10"
+            className="p-2 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-md text-white transition-colors cursor-pointer border border-white/10"
             title="Expand Fullscreen"
           >
             <Maximize2 className="w-4 h-4" />
@@ -130,7 +130,7 @@ export default function ProductInteractiveGallery({
             <button
               type="button"
               onClick={handlePrev}
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all cursor-pointer border border-white/15 shadow-xl z-10"
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/15 shadow-xl z-10"
               aria-label="Previous screenshot"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -138,7 +138,7 @@ export default function ProductInteractiveGallery({
             <button
               type="button"
               onClick={handleNext}
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all cursor-pointer border border-white/15 shadow-xl z-10"
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md border border-white/15 shadow-xl z-10"
               aria-label="Next screenshot"
             >
               <ChevronRight className="w-6 h-6" />
@@ -180,7 +180,7 @@ export default function ProductInteractiveGallery({
       {/* Fullscreen Lightbox Modal */}
       {isLightboxOpen && (
         <div
-          className="fixed inset-0 z-[120] bg-black/95 flex flex-col items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[120] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
           onClick={() => setIsLightboxOpen(false)}
         >
           <button

@@ -132,7 +132,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
 
     return (
       <div className="liquid-glass rounded-2xl p-8 sm:p-12 space-y-6 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-[var(--theme-bg-surface)] from-[#087FC4]/20 to-[#20B8D5]/20 text-[#0052CC] dark:text-[#20B8D5] flex items-center justify-center mx-auto shadow-inner">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#087FC4]/20 to-[#20B8D5]/20 text-[#0052CC] dark:text-[#20B8D5] flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 className="w-8 h-8 text-emerald-500" />
         </div>
 
@@ -224,7 +224,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Md. Tariqul Islam"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
             />
           <FieldError id="project-name-error" message={fieldErrors.name} />
           </div>
@@ -247,7 +247,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="tariqul@enterprise.com"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
             />
           <FieldError id="project-email-error" message={fieldErrors.email} />
           </div>
@@ -269,8 +269,8 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+8801XXXXXXXXX"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+              placeholder="+8801700000000"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
             />
           <FieldError id="project-phone-error" message={fieldErrors.phone} />
           </div>
@@ -288,7 +288,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="e.g. Apex Health Systems"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
             />
           </div>
         </div>
@@ -302,7 +302,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
         <select
           value={serviceInterested}
           onChange={(e) => setServiceInterested(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+          className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
         >
           <option value="">Select a discipline or platform (optional)</option>
           <option value="edumanage-bd">EduManage BD (School / University ERP)</option>
@@ -326,7 +326,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
           <select
             value={budgetRange}
             onChange={(e) => setBudgetRange(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           >
             {budgetOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -343,7 +343,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
           <select
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           >
             {timelineOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -371,7 +371,7 @@ export function StartProjectForm({ services = [] }: StartProjectFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Describe the problem, target audience, core features, or current technology stack..."
-          className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+          className="w-full px-4 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-xs text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
         />
           <FieldError id="project-message-error" message={fieldErrors.message} />
       </div>

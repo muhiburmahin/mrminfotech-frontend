@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Quote, Plus, RefreshCw, ArrowUp, ArrowDown, Edit, Trash2, CheckCircle2, Compass, ExternalLink, ShieldCheck, Eye, EyeOff, Star, Building } from 'lucide-react';
+import { Quote, Plus, RefreshCw, ArrowUp, ArrowDown, Edit, Trash2, CheckCircle2, Sparkles, ExternalLink, ShieldCheck, Eye, EyeOff, Star, Building } from 'lucide-react';
 import {
   getAdminTestimonials,
   updateAdminTestimonial,
@@ -262,7 +262,7 @@ export default function AdminTestimonialsPage() {
 
           <button
             onClick={handleAddNew}
-            className="flex items-center gap-2 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Testimonial</span>
@@ -489,7 +489,7 @@ export default function AdminTestimonialsPage() {
                       }`}
                       title="Click to toggle featured spotlight"
                     >
-                      <Compass className="h-3 w-3" />
+                      <Sparkles className="h-3 w-3" />
                       <span>{item.isFeatured ? 'Featured' : 'Not Featured'}</span>
                     </button>
 

@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, ChevronRight, CheckCircle2, Users, Target, Compass, Layers, GraduationCap, HeartPulse, Building2, BookOpen, Smartphone, Globe } from 'lucide-react';
+import { ArrowRight, ExternalLink, ChevronRight, CheckCircle2, Users, Target, Compass, Layers, GraduationCap, HeartPulse, Building2, BookOpen, Smartphone, Globe, Sparkles } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
 import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 import type { ProductRecord } from '@/types/product.types';
@@ -564,7 +564,7 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
       <section className="py-20 sm:py-28 bg-[var(--theme-bg-canvas)] border-t border-[var(--theme-border-glass)] relative overflow-hidden transition-colors duration-150 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/20 text-xs font-bold uppercase tracking-wider text-[var(--theme-accent)]">
-            <Compass className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Enterprise Onboarding</span>
           </div>
 

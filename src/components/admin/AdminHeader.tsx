@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Menu, Search, ShieldCheck, LogOut, ChevronDown, RotateCw, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { ThemeToggle } from '@/components/public/shared/ThemeToggle';
 
 export function AdminHeader({ onToggleMobileMenu }: { onToggleMobileMenu?: () => void }) {
   const router = useRouter();
@@ -52,7 +53,7 @@ export function AdminHeader({ onToggleMobileMenu }: { onToggleMobileMenu?: () =>
   const userInitial = userName.charAt(0).toUpperCase();
 
   return (
-    <header className="h-16 bg-white/80 dark:bg-[#071A35]/80 border-b border-slate-200 dark:border-[#1E3557] px-4 sm:px-6 flex items-center justify-between transition-colors duration-150 shrink-0 select-none z-10">
+    <header className="h-16 bg-white/80 dark:bg-[#071A35]/80 backdrop-blur-md border-b border-slate-200 dark:border-[#1E3557] px-4 sm:px-6 flex items-center justify-between transition-colors duration-150 shrink-0 select-none z-10">
       {/* Left Section: Mobile Menu Toggle & Search Bar */}
       <div className="flex items-center gap-3 flex-1 max-w-md">
         {onToggleMobileMenu && (
@@ -100,6 +101,8 @@ export function AdminHeader({ onToggleMobileMenu }: { onToggleMobileMenu?: () =>
           </span>
         </button>
 
+        <ThemeToggle />
+
         {/* User Profile Pill & Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
@@ -108,7 +111,7 @@ export function AdminHeader({ onToggleMobileMenu }: { onToggleMobileMenu?: () =>
             className="flex items-center gap-2.5 p-1 sm:pl-2.5 sm:pr-2 sm:py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-[#07162C] border border-transparent hover:border-slate-200 dark:hover:border-[#1E3557] transition-all cursor-pointer"
             aria-label="Admin user menu"
           >
-            <div className="w-8 h-8 rounded-lg bg-[var(--theme-bg-surface)] from-[#0052CC] to-[#087FC4] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0052CC] to-[#087FC4] text-white flex items-center justify-center font-bold text-xs shadow-sm">
               {userInitial}
             </div>
             <div className="text-left hidden sm:block">

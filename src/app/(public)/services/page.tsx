@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Cpu, Layers, Compass, ArrowRight, ShieldCheck, Users, Zap, Globe, GraduationCap, HeartPulse, Building2, Lock, ChevronDown, HelpCircle } from 'lucide-react';
+import { Cpu, Layers, Sparkles, ArrowRight, ShieldCheck, Users, Zap, Globe, GraduationCap, HeartPulse, Building2, Lock, ChevronDown, HelpCircle } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
 import type { ServiceRecord, ServiceCategory } from '@/types/service.types';
 import { ServicesShowcaseClient } from '@/components/public/services/ServicesShowcaseClient';
@@ -25,8 +25,8 @@ export default async function ServicesPage() {
   const services: ServiceRecord[] = Array.isArray(rawServices) ? rawServices : [];
   const categories: ServiceCategory[] = Array.isArray(rawCategories) ? rawCategories : [];
 
-  // 6 Core Engineering Pillars
-  const engineeringPillars = [
+  // Why Choose MRM - 6 Core Engineering Pillars
+  const whyChooseUs = [
     {
       title: 'Architectural Autonomy',
       desc: 'Clean code built on NestJS, Next.js, and PostgreSQL without legacy technical debt or fragile third-party hacks.',
@@ -84,7 +84,7 @@ export default async function ServicesPage() {
     {
       name: 'Startups & SaaS Platforms',
       desc: 'Multi-tenant cloud architecture, subscription billing, interactive dashboards, and rapid MVPs.',
-      icon: Compass,
+      icon: Sparkles,
     },
     {
       name: 'FinTech & Transactions',
@@ -165,7 +165,7 @@ export default async function ServicesPage() {
 
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10 text-[var(--theme-accent)] text-xs font-bold tracking-widest uppercase mb-6 shadow-sm">
-            <Compass className="w-3.5 h-3.5 animate-pulse" />
+            <Sparkles className="w-3.5 h-3.5 animate-pulse" />
             <span>CLIENT DIGITAL SERVICES • ENTERPRISE ENGINEERING</span>
           </div>
 
@@ -283,7 +283,7 @@ export default async function ServicesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {engineeringPillars.map((pillar, idx) => {
+            {whyChooseUs.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div
@@ -444,7 +444,7 @@ export default async function ServicesPage() {
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="p-8 sm:p-12 lg:p-16 rounded-3xl bg-[var(--theme-bg-surface)] border border-[var(--theme-border-glass)] border-t-2 border-t-[var(--theme-accent)] shadow-2xl text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold text-[var(--theme-accent)] uppercase tracking-widest border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
-              <Compass className="w-3.5 h-3.5" />
+              <Sparkles className="w-3.5 h-3.5" />
               <span>LET&apos;S BUILD TOGETHER</span>
             </div>
 

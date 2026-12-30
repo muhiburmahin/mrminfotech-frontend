@@ -5,6 +5,7 @@ import React, { useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { Star, ShieldCheck, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { TestimonialItem } from '@/lib/api/types';
+import { AmbientSection } from '@/components/ui/AmbientSection';
 import { CorporateReveal } from '@/components/ui/animations';
 import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
 
@@ -224,12 +225,8 @@ export function ClientTestimonials({
   }
 
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className="border-b border-[var(--theme-border-glass)] bg-[var(--theme-bg-canvas)] py-24"
-    >
+    <AmbientSection id={id} variant="dual-side" className="border-b border-[var(--theme-border-glass)] py-24">
       {body}
-    </section>
+    </AmbientSection>
   );
 }
