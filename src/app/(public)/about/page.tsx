@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, Compass } from 'lucide-react';
 import { PublicApiService } from '@/services/public-api.service';
 import { ExecutiveTeamShowcase } from '@/components/public/team/ExecutiveTeamShowcase';
 
@@ -11,7 +11,6 @@ import WhatWeDo from '@/components/public/about/WhatWeDo';
 import OurMission from '@/components/public/about/OurMission';
 import OurVision from '@/components/public/about/OurVision';
 import CoreValues from '@/components/public/about/CoreValues';
-import { TechnologyLogoWallSection } from '@/components/public/home/TechnologyLogoWallSection';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
@@ -89,7 +88,7 @@ export default async function AboutPage() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
-              <Sparkles className="w-3.5 h-3.5" />
+              <Compass className="w-3.5 h-3.5" />
               <span>OUR JOURNEY &amp; EVOLUTION</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-[var(--theme-text-primary)] tracking-tight">
@@ -211,13 +210,6 @@ export default async function AboutPage() {
       </section>
 
       {/* =====================================================================
-          7.5 TECHNOLOGY WALL ANCHOR
-          ===================================================================== */}
-      <div id="technology">
-        <TechnologyLogoWallSection />
-      </div>
-
-      {/* =====================================================================
           8. LEADERSHIP & TALENT TEAM
           ===================================================================== */}
       <section id="team" className="py-20 lg:py-28 bg-[var(--theme-bg-surface)]/40 border-t border-[var(--theme-border-glass)] transition-colors duration-200">
@@ -254,7 +246,7 @@ export default async function AboutPage() {
       <section className="py-20 lg:py-24 bg-[var(--theme-bg-surface)] text-[var(--theme-text-primary)] border-t border-[var(--theme-border-glass)] transition-colors duration-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-[var(--theme-accent)] text-xs font-bold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5" />
             <span>LET&apos;S BUILD SOMETHING EXTRAORDINARY</span>
           </div>
 

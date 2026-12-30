@@ -78,7 +78,7 @@ export function FunnyLoginCharacters({
       />
 
       {/* Status Speech Pill */}
-      <div className="absolute top-6 left-6 flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur-md">
+      <div className="absolute top-6 left-6 flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/80">
         <span
           className={`h-2 w-2 rounded-full ${
             hasError

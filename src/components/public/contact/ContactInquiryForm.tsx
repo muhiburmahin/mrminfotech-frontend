@@ -118,7 +118,7 @@ export function ContactInquiryForm() {
           <button
             type="button"
             onClick={() => copyReference(refNum)}
-            className="p-2 rounded-lg text-[var(--theme-text-muted)] hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-bg-surface)]/60 backdrop-blur-md transition-colors"
+            className="p-2 rounded-lg text-[var(--theme-text-muted)] hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-bg-surface)]/60 transition-colors"
             title="Copy Reference Number"
           >
             {copiedRef ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -182,7 +182,7 @@ export function ContactInquiryForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Md. Tanvir Ahmed"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           />
           <FieldError id="contact-name-error" message={fieldErrors.name} />
         </div>
@@ -201,7 +201,7 @@ export function ContactInquiryForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="tanvir@company.com"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           />
           <FieldError id="contact-email-error" message={fieldErrors.email} />
         </div>
@@ -220,8 +220,8 @@ export function ContactInquiryForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+8801700000000"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            placeholder="+8801XXXXXXXXX"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           />
           <FieldError id="contact-phone-error" message={fieldErrors.phone} />
         </div>
@@ -235,7 +235,7 @@ export function ContactInquiryForm() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="e.g. Enterprise ERP inquiry"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
           />
         </div>
       </div>
@@ -256,7 +256,7 @@ export function ContactInquiryForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Briefly describe your requirements, current tech stack, or questions..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 backdrop-blur-md text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)]/60 text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-muted)] text-xs focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
         />
           <FieldError id="contact-message-error" message={fieldErrors.message} />
       </div>

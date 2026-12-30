@@ -16,6 +16,8 @@ import type {
   BlogTag,
 } from './types';
 
+export type { CompanyProfile };
+
 // ==========================================
 // AUTHENTIC SEEDED MRM INFOTECH FALLBACKS
 // ==========================================
@@ -23,23 +25,16 @@ import type {
 export const FALLBACK_COMPANY_PROFILE: CompanyProfile = {
   name: 'MRM InfoTech',
   legalName: 'MRM InfoTech',
-  tagline: 'IDEAS • PRODUCTS • IMPACT',
+  tagline: 'Editorial Engineering Studio',
   email: 'contact.mrminfotech@gmail.com',
-  phone: '+8801700000000',
   website: 'https://mrminfotech.com',
   description:
-    'Leading software architecture and enterprise technology provider delivering scalable digital products and custom engineering solutions.',
-  headquarters: 'Dhaka, Bangladesh',
-  address: 'Dhaka, Bangladesh',
-  supportEmail: 'contact.mrminfotech@gmail.com',
-  whatsapp: '+8801700000000',
+    'Editorial engineering studio building custom websites, booking systems, e-commerce, and SaaS platforms.',
+  headquarters: 'Sylhet, Bangladesh',
+  address: 'Sylhet, Bangladesh',
+  phone: '',
   foundedYear: 2024,
-  facebookUrl: 'https://facebook.com/mrminfotech',
-  linkedinUrl: 'https://linkedin.com/company/mrminfotech',
-  instagramUrl: 'https://instagram.com/mrminfotech',
-  githubUrl: 'https://github.com/mrminfotech',
-  twitterUrl: 'https://x.com/mrminfotech',
-  youtubeUrl: 'https://youtube.com/@mrminfotech',
+  supportEmail: 'contact.mrminfotech@gmail.com',
   copyrightText: 'MRM InfoTech. All rights reserved.',
 };
 
@@ -640,11 +635,6 @@ export async function getHomepageConfig(): Promise<HomepageConfig> {
           companyIntro: { ...DEFAULT_HOMEPAGE_CONFIG.companyIntro, ...(val.companyIntro || {}) },
           services: { ...DEFAULT_HOMEPAGE_CONFIG.services, ...(val.services || {}) },
           products: { ...DEFAULT_HOMEPAGE_CONFIG.products, ...(val.products || {}) },
-          whyChooseUs: {
-            ...DEFAULT_HOMEPAGE_CONFIG.whyChooseUs,
-            ...(val.whyChooseUs || {}),
-            points: val.whyChooseUs?.points || DEFAULT_HOMEPAGE_CONFIG.whyChooseUs.points,
-          },
           featuredProjects: {
             ...DEFAULT_HOMEPAGE_CONFIG.featuredProjects,
             ...(val.featuredProjects || {}),

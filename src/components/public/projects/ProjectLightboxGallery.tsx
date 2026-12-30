@@ -154,7 +154,7 @@ export function ProjectLightboxGallery({
               className="group relative rounded-2xl overflow-hidden border border-[var(--theme-border-glass)] bg-[var(--theme-bg-surface)] shadow-lg hover:border-[var(--theme-accent)]/80 hover:shadow-2xl hover:shadow-[var(--theme-accent-glow)] transition-all duration-300 cursor-pointer flex flex-col"
             >
               {/* Window Frame Mockup Header */}
-              <div className="px-4 py-2.5 bg-black/60 backdrop-blur-md border-b border-white/10 flex items-center justify-between z-10">
+              <div className="px-4 py-2.5 bg-black/60 border-b border-white/10 flex items-center justify-between z-10">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -186,7 +186,7 @@ export function ProjectLightboxGallery({
 
                 {/* Subtle Hover Action Pill */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold shadow-xl backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 text-slate-900 text-xs font-bold shadow-xl">
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span>View High-Res Lightbox</span>
                   </span>
@@ -214,7 +214,7 @@ export function ProjectLightboxGallery({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-between p-4 sm:p-6 animate-in fade-in duration-200"
           onClick={closeLightbox}
         >
           {/* Top Bar */}
@@ -258,7 +258,7 @@ export function ProjectLightboxGallery({
                   e.stopPropagation();
                   prevImage();
                 }}
-                className="absolute left-2 sm:left-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[var(--theme-accent)] text-white hover:text-[var(--theme-accent-text)] transition-all cursor-pointer backdrop-blur-md border border-white/10 shadow-2xl"
+                className="absolute left-2 sm:left-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[var(--theme-accent)] text-white hover:text-[var(--theme-accent-text)] transition-all cursor-pointer border border-white/10 shadow-2xl"
                 aria-label="Previous Screenshot"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -282,7 +282,7 @@ export function ProjectLightboxGallery({
                   e.stopPropagation();
                   nextImage();
                 }}
-                className="absolute right-2 sm:right-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[var(--theme-accent)] text-white hover:text-[var(--theme-accent-text)] transition-all cursor-pointer backdrop-blur-md border border-white/10 shadow-2xl"
+                className="absolute right-2 sm:right-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[var(--theme-accent)] text-white hover:text-[var(--theme-accent-text)] transition-all cursor-pointer border border-white/10 shadow-2xl"
                 aria-label="Next Screenshot"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -292,7 +292,7 @@ export function ProjectLightboxGallery({
 
           {/* Bottom Caption Pill */}
           <div
-            className="w-full max-w-3xl text-center py-2 px-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-white/90 text-xs leading-relaxed"
+            className="w-full max-w-3xl text-center py-2 px-6 rounded-2xl bg-white/10 border border-white/15 text-white/90 text-xs leading-relaxed"
             onClick={(e) => e.stopPropagation()}
           >
             {currentScreenshot.caption || currentScreenshot.subtitle || currentScreenshot.title}

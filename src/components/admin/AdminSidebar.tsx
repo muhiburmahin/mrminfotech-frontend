@@ -108,11 +108,6 @@ export function AdminSidebar({ onCloseMobile }: { onCloseMobile?: () => void }) 
           badge: user?.twoFactorEnabled ? '2FA On' : undefined,
         },
         {
-          label: 'Theme Management',
-          href: '/admin/dashboard/theme',
-          icon: Palette,
-        },
-        {
           label: 'Settings & Brand',
           href: '/admin/dashboard/settings',
           icon: Sliders,
@@ -141,7 +136,7 @@ export function AdminSidebar({ onCloseMobile }: { onCloseMobile?: () => void }) 
           >
             <div className="w-8 h-8 rounded-lg overflow-hidden bg-[#07162C] ring-1 ring-slate-900/10 dark:ring-white/15 shrink-0 flex items-center justify-center">
               <Image
-                src="/logo-icon.png"
+                src="/favicon.svg"
                 alt="MRM InfoTech Emblem"
                 width={32}
                 height={32}

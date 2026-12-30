@@ -7,7 +7,7 @@ import {
   TrendingUp,
   Users,
   CheckCircle2,
-  Sparkles,
+  Compass,
 } from 'lucide-react';
 import { CorporateReveal, CorporateStaggerGrid, CorporateStaggerItem } from '@/components/ui/animations';
 
@@ -18,7 +18,7 @@ export default function CoreValues() {
         {/* Section Header */}
         <CorporateReveal direction="up" delay={0.05} className="max-w-3xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full clear-glass-pill text-xs font-bold text-[var(--theme-accent)] tracking-widest uppercase border border-[var(--theme-accent)]/30 bg-[var(--theme-accent)]/10">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5" />
             <span>OUR GUIDING PRINCIPLES</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">

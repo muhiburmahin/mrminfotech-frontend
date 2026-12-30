@@ -3,7 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ExternalLink, CheckCircle2, ArrowLeft, ArrowRight, Layers, Cpu, Database, Sparkles, Server, Building2, Monitor } from 'lucide-react';
+import { ExternalLink, CheckCircle2, ArrowLeft, ArrowRight, Layers, Cpu, Database, Compass, Server, Building2, Monitor } from 'lucide-react';
 import { GithubIcon } from '@/components/public/shared/SocialIcons';
 import { PublicApiService } from '@/services/public-api.service';
 import { optimizeCloudinaryUrl } from '@/lib/media/cloudinary';
@@ -185,7 +185,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             {project.isFeatured && (
               <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3" />
+                <Compass className="w-3 h-3" />
                 <span>FLAGSHIP PORTFOLIO</span>
               </span>
             )}
@@ -253,7 +253,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="py-8 bg-[var(--theme-bg-surface)]/20 border-b border-[var(--theme-border-glass)]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="relative rounded-3xl overflow-hidden border border-[var(--theme-border-glass)] shadow-2xl bg-black">
-              <div className="px-5 py-3 bg-black/75 backdrop-blur-md border-b border-white/10 flex items-center justify-between">
+              <div className="px-5 py-3 bg-black/75 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-rose-500/80" />
                   <span className="w-3 h-3 rounded-full bg-amber-500/80" />

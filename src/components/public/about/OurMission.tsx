@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Target, Compass, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function OurMission() {
@@ -50,7 +50,7 @@ export default function OurMission() {
         {/* Section Pill Label */}
         <div className="mb-6">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--theme-accent)]/15 border border-[var(--theme-accent)]/30 text-[var(--theme-accent)] text-xs font-mono font-bold uppercase tracking-[0.25em]">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Compass className="w-3.5 h-3.5" />
             OUR MISSION STATEMENT
           </span>
         </div>

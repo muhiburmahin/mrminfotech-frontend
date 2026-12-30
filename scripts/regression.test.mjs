@@ -113,9 +113,9 @@ test('testimonials: public API client builds a valid query string (regression fo
   assert.match(read('src/lib/api/public.ts'), /`\/testimonials\?\$\{params\.toString\(\)\}`/);
 });
 
-test('testimonials: homepage section is gated by the CMS flag and uses theme tokens', () => {
+test('testimonials: homepage does not render unverified testimonials', () => {
   const home = read('src/app/(public)/page.tsx');
-  assert.match(home, /homepageConfig\.testimonials\.enabled/);
+  assert.doesNotMatch(home, /ClientTestimonials/);
   const component = read('src/components/home/ClientTestimonials.tsx');
   assert.match(component, /var\(--theme-accent\)/);
   assert.match(component, /aria-label="Next testimonials"/);

@@ -189,7 +189,7 @@ export function ExecutiveTeamShowcase({ members, variant = 'home' }: ExecutiveTe
                   <div className="relative group-hover:scale-105 transition-transform duration-300">
                     <div
                       aria-hidden="true"
-                      className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[var(--theme-accent)] via-cyan-400 to-blue-500 opacity-40 blur-xs group-hover:opacity-90 group-hover:blur-sm transition-all duration-300"
+                      className="absolute -inset-1.5 rounded-full bg-[var(--theme-bg-surface)] from-[var(--theme-accent)] via-cyan-400 to-blue-500 opacity-40 blur-xs group-hover:opacity-90 group-hover:blur-sm transition-all duration-300"
                     />
 
                     <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden p-1.5 bg-[var(--theme-bg-canvas)] ring-2 ring-[var(--theme-accent)]/80 shadow-lg shadow-[var(--theme-accent-glow)]/20">
@@ -202,7 +202,7 @@ export function ExecutiveTeamShowcase({ members, variant = 'home' }: ExecutiveTe
                           className="w-full h-full object-cover object-center rounded-full"
                         />
                       ) : (
-                        <div className="w-full h-full rounded-full flex flex-col items-center justify-center bg-gradient-to-br from-[var(--theme-accent)]/20 via-[var(--theme-bg-surface)] to-[var(--theme-bg-canvas)] text-[var(--theme-accent)] font-black text-3xl">
+                        <div className="w-full h-full rounded-full flex flex-col items-center justify-center bg-[var(--theme-bg-surface)] from-[var(--theme-accent)]/20 via-[var(--theme-bg-surface)] to-[var(--theme-bg-canvas)] text-[var(--theme-accent)] font-black text-3xl">
                           {memberName.charAt(0).toUpperCase()}
                         </div>
                       )}

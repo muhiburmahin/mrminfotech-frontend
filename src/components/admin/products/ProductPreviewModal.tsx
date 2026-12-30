@@ -28,10 +28,10 @@ export function ProductPreviewModal({ product, isOpen, onClose }: ProductPreview
     product.mediaItems?.[0]?.url ||
     product.images?.[0] ||
     product.thumbnailUrl ||
-    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop';
+    'https://cdn.mrminfotech.com/preview.png';
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/90 animate-in fade-in duration-150">
       {/* Top Preview Control Bar */}
       <header className="h-16 px-6 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">

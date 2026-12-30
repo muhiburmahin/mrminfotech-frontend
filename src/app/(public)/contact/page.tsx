@@ -19,7 +19,7 @@ export default async function ContactPage() {
 
   const officialEmail = company?.email || 'contact.mrminfotech@gmail.com';
   const officialPhone = company?.phone;
-  const officialLocation = company?.address || company?.headquarters || 'Dhaka, Bangladesh';
+  const officialLocation = company?.address || company?.headquarters || 'Sylhet, Bangladesh';
   const officialWebsite = company?.website || 'https://mrminfotech.com';
 
   return (

@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   AlertCircle,
   RotateCcw,
-  Sparkles,
+  Compass,
 } from 'lucide-react';
 import {
   FacebookIcon,
@@ -276,7 +276,7 @@ export function CompanyProfileForm() {
                   type="text"
                   value={formData.phone || ''}
                   onChange={(e) => handleChange('phone', e.target.value)}
-                  placeholder="+8801700000000"
+                  placeholder="+8801XXXXXXXXX"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] text-slate-900 dark:text-white font-medium focus:outline-none focus:border-[#087FC4] dark:focus:border-[#20B8D5]"
                 />
               </div>
@@ -292,7 +292,7 @@ export function CompanyProfileForm() {
                   type="text"
                   value={formData.whatsapp || ''}
                   onChange={(e) => handleChange('whatsapp', e.target.value)}
-                  placeholder="+8801700000000"
+                  placeholder="+8801XXXXXXXXX"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] text-slate-900 dark:text-white font-medium focus:outline-none focus:border-[#087FC4] dark:focus:border-[#20B8D5]"
                 />
               </div>
@@ -313,7 +313,7 @@ export function CompanyProfileForm() {
                     handleChange('address', e.target.value);
                     handleChange('headquarters', e.target.value);
                   }}
-                  placeholder="Dhaka, Bangladesh"
+                  placeholder="Sylhet, Bangladesh"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] text-slate-900 dark:text-white font-medium focus:outline-none focus:border-[#087FC4] dark:focus:border-[#20B8D5]"
                 />
               </div>
@@ -492,7 +492,7 @@ export function CompanyProfileForm() {
           <button
             type="submit"
             disabled={isSaving}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white font-bold text-sm shadow-md shadow-[#087FC4]/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            className="px-6 py-3 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#20B8D5] hover:opacity-95 text-white font-bold text-sm shadow-md shadow-[#087FC4]/25 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
           >
             {isSaving ? (
               <>
@@ -513,7 +513,7 @@ export function CompanyProfileForm() {
       <div className="p-6 rounded-2xl mrm-glass-strong border border-[#087FC4]/20 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#087FC4] dark:text-[#20B8D5]">
-            <Sparkles className="w-4 h-4" /> Live Footer Appearance Preview
+            <Compass className="w-4 h-4" /> Live Footer Appearance Preview
           </div>
           <span className="text-[11px] text-slate-500">Real-time simulation</span>
         </div>

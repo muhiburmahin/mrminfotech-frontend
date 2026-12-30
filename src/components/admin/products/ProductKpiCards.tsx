@@ -73,7 +73,7 @@ export function ProductKpiCards({ kpi, selectedFilter, onSelectFilter }: Product
             key={card.id}
             type="button"
             onClick={() => onSelectFilter(card.id)}
-            className={`text-left p-4 rounded-xl border transition-all cursor-pointer bg-slate-900/60 backdrop-blur-md hover:bg-slate-900/90 ${
+            className={`text-left p-4 rounded-xl border transition-all cursor-pointer bg-slate-900/60 hover:bg-slate-900/90 ${
               isActive ? card.activeBorder : 'border-slate-800 hover:border-slate-700'
             }`}
           >

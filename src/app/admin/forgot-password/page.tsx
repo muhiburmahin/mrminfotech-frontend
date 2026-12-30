@@ -17,7 +17,6 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { forgotPasswordAction, resetPasswordOtpAction } from '@/actions/auth.actions';
-import { ThemeToggle } from '@/components/public/shared/ThemeToggle';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -107,14 +106,13 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#071A35] border border-slate-200 dark:border-[#1E3557] shadow-2xl relative">
         {/* Top Controls */}
         <div className="absolute top-5 right-5 flex items-center gap-2">
-          <ThemeToggle />
         </div>
 
         {/* Brand Header */}
         <div className="text-center space-y-3 mb-8">
           <div className="inline-flex p-3 rounded-2xl bg-slate-50 dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] shadow-inner mb-1">
             <Image
-              src="/logo-icon.png"
+              src="/favicon.svg"
               alt="MRM InfoTech Emblem"
               width={40}
               height={40}

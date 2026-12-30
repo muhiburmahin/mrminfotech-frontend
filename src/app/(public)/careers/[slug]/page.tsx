@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   return buildMetadata({
     title: `${job.title} — Careers`,
-    description: `Join MRM InfoTech as ${job.title}. Based in Dhaka, Bangladesh.`,
+    description: `Join MRM InfoTech as ${job.title}. Based in Sylhet, Bangladesh.`,
     path: `/careers/${slug}`,
   });
 }
@@ -36,7 +36,7 @@ export default async function JobDetailPage({ params }: PageProps) {
 
   const title = job.title || 'Engineering Opportunity';
   const type = job.type || 'Full-Time';
-  const location = job.location || 'Dhaka, Bangladesh';
+  const location = job.location || 'Sylhet, Bangladesh';
   const body = job.body || job.description || 'We are seeking passionate systems engineers to build reliable digital platforms.';
 
   return (

@@ -238,11 +238,11 @@ export default function ProductsCatalogClient({
                     )}
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-[var(--theme-bg-surface)] from-black/80 via-black/20 to-transparent pointer-events-none" />
 
                     {/* Stage Badge on Top Left */}
                     <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-400 border border-emerald-500/30">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/60 text-emerald-400 border border-emerald-500/30">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         {product.stage || 'LIVE'}
                       </span>
@@ -258,14 +258,14 @@ export default function ProductsCatalogClient({
                       <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={(e) => handlePrevImage(product.slug, totalImages, e)}
-                          className="p-1.5 rounded-lg bg-black/70 backdrop-blur-md text-white border border-white/20 hover:bg-black transition-all cursor-pointer"
+                          className="p-1.5 rounded-lg bg-black/70 text-white border border-white/20 hover:bg-black transition-all cursor-pointer"
                           aria-label="Previous image"
                         >
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={(e) => handleNextImage(product.slug, totalImages, e)}
-                          className="p-1.5 rounded-lg bg-black/70 backdrop-blur-md text-white border border-white/20 hover:bg-black transition-all cursor-pointer"
+                          className="p-1.5 rounded-lg bg-black/70 text-white border border-white/20 hover:bg-black transition-all cursor-pointer"
                           aria-label="Next image"
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export default function ProductsCatalogClient({
                         {product.categoryName || product.productType}
                       </span>
                       {totalImages > 1 && (
-                        <span className="text-[10px] font-mono text-white/70 bg-black/50 px-2 py-0.5 rounded-md backdrop-blur-xs">
+                        <span className="text-[10px] font-mono text-white/70 bg-black/50 px-2 py-0.5 rounded-md">
                           {currentImgIdx + 1}/{totalImages}
                         </span>
                       )}

@@ -29,7 +29,7 @@ export function ScrollTimelineTrack({ children, className = '' }: ScrollTimeline
         {!shouldReduceMotion ? (
           <motion.div
             style={{ scaleX, transformOrigin: '0%' }}
-            className="h-full bg-gradient-to-r from-[var(--theme-accent)]/40 via-[var(--theme-accent)] to-[var(--theme-accent)]"
+            className="h-full bg-[var(--theme-bg-surface)] from-[var(--theme-accent)]/40 via-[var(--theme-accent)] to-[var(--theme-accent)]"
           />
         ) : (
           <div className="h-full w-full bg-[var(--theme-accent)]/50" />

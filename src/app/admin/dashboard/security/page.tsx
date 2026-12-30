@@ -592,7 +592,7 @@ function SecurityManagementView() {
 
       {/* DISABLE 2FA CONFIRMATION MODAL */}
       {showDisableModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
           <div className="w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] shadow-2xl space-y-4">
             <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
               <ShieldAlert className="w-5 h-5" />
@@ -637,7 +637,7 @@ function SecurityManagementView() {
 
       {/* REGENERATE CODES CONFIRMATION MODAL */}
       {showRegenModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
           <div className="w-full max-w-md p-6 rounded-2xl bg-white dark:bg-[#07162C] border border-slate-200 dark:border-[#1E3557] shadow-2xl space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <RefreshCw className="w-5 h-5 text-[#087FC4]" />

@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { FunnyLoginCharacters } from "@/components/auth/FunnyLoginCharacters";
-import { ThemeToggle } from "@/components/public/shared/ThemeToggle";
 
 function AdminLoginForm() {
   const router = useRouter();
@@ -140,11 +139,6 @@ function AdminLoginForm() {
 
   return (
     <div className="mx-auto w-full max-w-5xl rounded-3xl bg-white dark:bg-[#10243B] border border-[#E1EAF3] dark:border-white/10 p-4 sm:p-8 lg:p-10 shadow-2xl relative transition-all">
-      {/* Top Controls: Theme Toggle */}
-      <div className="absolute top-5 right-5 z-30">
-        <ThemeToggle />
-      </div>
-
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Funny Interactive Characters Box */}
         <div className="lg:col-span-6 h-full flex flex-col justify-center">
@@ -260,7 +254,7 @@ function AdminLoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--theme-bg-surface)] from-[#087FC4] to-[#103B68] hover:from-[#0769a3] hover:to-[#071A35] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
               >
                 {loading ? (
                   <>

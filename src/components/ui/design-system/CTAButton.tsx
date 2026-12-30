@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { DESIGN_TOKENS, calculateContrastRatio } from '@/design-system/tokens';
+import { EDITORIAL_TOKENS } from '@/design-system/tokens';
 
 export interface CTAButtonProps {
   children: React.ReactNode;
@@ -37,43 +37,26 @@ export function CTAButton({
   iconPosition = 'right',
   'aria-label': ariaLabel,
 }: CTAButtonProps) {
-  // Contrast ratio verification at runtime in non-production environments
-  useMemo(() => {
-    if (process.env.NODE_ENV !== 'production') {
-      const contrast = calculateContrastRatio(
-        DESIGN_TOKENS.accent10.contrastText, // #0B0B0C
-        DESIGN_TOKENS.accent10.hex           // #C6F432
-      );
-      if (contrast < 4.5) {
-        console.warn(
-          `[CTAButton Contrast Warning]: Contrast ${contrast.toFixed(2)}:1 is below the 4.5:1 WCAG requirement.`
-        );
-      }
-    }
-  }, []);
-
   const sizeClasses = {
     sm: 'px-4 py-2 text-xs',
     md: 'px-6 py-3 text-sm',
     lg: 'px-8 py-4 text-base',
   }[size];
 
-  // Locked styling adhering rigidly to the 10% Lime Green interactive accent
   const baseClasses = `
-    inline-flex items-center justify-center font-extrabold tracking-tight select-none
-    rounded-full transition-all duration-250 cursor-pointer
+    inline-flex items-center justify-center font-semibold tracking-tight select-none
+    rounded-full transition-all duration-200 cursor-pointer
     disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
-    focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-[var(--theme-bg-canvas)]
-    active:scale-98
+    focus-visible:ring-[#2563EB]
   `;
 
-  // Dynamic styling inheriting active theme CSS variables with locked easing
+  // Editorial primary button styling
   const dynamicStyle: React.CSSProperties = {
-    backgroundColor: 'var(--theme-accent, #00E5FF)',
-    color: 'var(--theme-accent-text, #030914)',
-    transitionTimingFunction: DESIGN_TOKENS.motion.easing,
-    transitionDuration: DESIGN_TOKENS.motion.durationNormal,
+    backgroundColor: EDITORIAL_TOKENS.blue,
+    color: EDITORIAL_TOKENS.blueText,
+    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    transitionDuration: '250ms',
   };
 
   const content = (
